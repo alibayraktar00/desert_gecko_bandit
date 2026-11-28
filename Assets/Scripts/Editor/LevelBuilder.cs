@@ -4263,6 +4263,9 @@ namespace DesertGecko.EditorTools
                 cso.FindProperty("pullSound").objectReferenceValue = Audio("horoz_kurma");
                 cso.FindProperty("slamSound").objectReferenceValue = Audio("tambur_kapanma");
                 cso.FindProperty("hint").objectReferenceValue = hint;
+                // Görseldeki kafes kolunun ucu (kol nesnesinden piksel): dil buraya yapışıp aşağı çeker
+                cso.FindProperty("tipUp").vector2Value = new Vector2(-1f, 10f);
+                cso.FindProperty("tipDown").vector2Value = new Vector2(0f, -2f);
                 cso.ApplyModifiedPropertiesWithoutUndo();
                 return lift;
             }

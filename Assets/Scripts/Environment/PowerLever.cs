@@ -9,11 +9,12 @@ namespace DesertGecko.Environment
     /// Dille çekilen kol. İki iş görür: duvardaki şalter asansöre güç verir (<see cref="PoweredLift.Power"/>),
     /// kafesin içindeki kol asansörü kaldırır (<see cref="PoweredLift.TryStart"/>). Sandık gibi yalnız dil işler;
     /// mermi, kazma, dinamit kıvılcım çıkarır. Gila yaklaşınca üstünde "J + dil" ipucu belirir.
-    /// Birden inmez: dil yapışınca kol gerilir ve giderek sert titrer, kıvılcım sızar; sonra "küt" diye iner,
-    /// ezilip toparlanır, toz ve kıvılcım saçar; güç bir an sonra gelir. Collider tetikleyici: önünden geçilir.
+    /// Sandık gibi dil kolun ucuna yapışır (<see cref="ITongueLatch"/>): kol gerilir, giderek sert titrer ve biraz
+    /// aşağı esner, kıvılcım sızar; sonra "küt" diye iner, dil de onunla aşağı çekilir; kol ezilip toparlanır, toz ve
+    /// kıvılcım saçar; dil bırakınca güç bir an sonra gelir. Collider tetikleyici: önünden geçilir.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
-    public class PowerLever : MonoBehaviour, IDamageable
+    public class PowerLever : MonoBehaviour, IDamageable, ITongueLatch
     {
         public enum Role { PowerSwitch, LiftControl }
 
@@ -37,6 +38,14 @@ namespace DesertGecko.Environment
         [SerializeField] float settleTime = 0.18f;
         [Tooltip("Oturduktan sonra gücün gelmesi")]
         [SerializeField] float powerDelay = 0.35f;
+        [Tooltip("Dilin kola uzanıp yapışması (TongueAttack'ın uzanma süresi kadar)")]
+        [SerializeField] float reachTime = 0.1f;
+
+        [Header("Kolun ucu (görselin alt ortasından piksel)")]
+        [Tooltip("Dilin yapıştığı uç: kol yukarıdayken")]
+        [SerializeField] Vector2 tipUp = new Vector2(6f, 24f);
+        [Tooltip("Kol indikten sonra")]
+        [SerializeField] Vector2 tipDown = new Vector2(6f, 3f);
 
         const float Pixel = 1f / 32f;
 
@@ -45,6 +54,23 @@ namespace DesertGecko.Environment
         bool slammed, delivered;
         Vector3 hintHome, home, scaleHome;
         PlayerHealth player;
+
+        float Strain => role == Role.LiftControl ? strainTime * 0.5f : strainTime; // kafes kolu daha hafif
+
+        /// <summary>Dil kol inip oturana kadar yapışık kalır; güç dil bırakınca gelir.</summary>
+        public float TeaseDuration => reachTime + Strain + settleTime;
+
+        /// <summary>Kolun ucu: gerilirken biraz aşağı esner, inince aşağıda. Dil bu noktayı izler.</summary>
+        public Vector2 LockPoint
+        {
+            get
+            {
+                float t = animating ? Mathf.Clamp01((animTime - reachTime) / Strain) : pulled ? 1f : 0f;
+                Vector2 tip = slammed || (!animating && pulled) ? tipDown : Vector2.Lerp(tipUp, Vector2.Lerp(tipUp, tipDown, 0.3f), t * t);
+                Transform root = sprite != null ? sprite.transform : transform;
+                return (Vector2)root.position + tip / 32f;
+            }
+        }
 
         /// <summary>Çekilmiş şalter artık hedef değildir; kafes kolu asansör kalkana kadar hep çekilebilir.</summary>
         public bool IsAlive => !animating && (role == Role.PowerSwitch ? !pulled : lift != null && !lift.Running);
@@ -76,7 +102,7 @@ namespace DesertGecko.Environment
             animating = true;
             slammed = delivered = false;
             animTime = 0f;
-            nextSparkAt = 0.1f;
+            nextSparkAt = reachTime + 0.1f;
             if (role == Role.PowerSwitch)
                 pulled = true;
             return true;
@@ -104,12 +130,13 @@ namespace DesertGecko.Environment
         {
             animTime += Time.deltaTime;
             Transform t = sprite != null ? sprite.transform : transform;
-            // Kafes kolu daha hafif: kısa gerilir
-            float strain = role == Role.LiftControl ? strainTime * 0.5f : strainTime;
+            if (animTime < reachTime)
+                return; // dil daha uzanıyor
+            float strain = reachTime + Strain;
             if (animTime < strain)
             {
-                // Gerilme: giderek sertleşen titreme, aralıklı kıvılcım
-                float k = animTime / strain;
+                // Gerilme: dil asıldıkça giderek sertleşen titreme, aralıklı kıvılcım
+                float k = (animTime - reachTime) / Strain;
                 float amp = Mathf.Lerp(0.5f, 2f, k);
                 t.localPosition = home + new Vector3(Mathf.Round(Mathf.Sin(animTime * 70f) * amp) * Pixel,
                     Mathf.Round(Mathf.Cos(animTime * 53f) * amp * 0.5f) * Pixel, 0f);
