@@ -746,7 +746,8 @@ namespace DesertGecko.EditorTools
             {
                 bool right = i % 2 == 0;
                 float x0 = right ? climbL + 2f : climbL, x1 = right ? climbR : climbL + 2f;
-                p.Slab(x0, x1, shelves[i], 0.6f); // düz ince raf: kademeli kaya karnı geçişi daraltıyordu
+                // Düz ince raf (kademeli kaya karnı geçişi daraltıyordu); ucuna tutunulmaz, zıplayarak çıkılır
+                p.Slab(x0, x1, shelves[i], 0.6f, climbable: false);
                 p.Crystal((x0 + x1) / 2f, shelves[i] + 0.8f);
             }
 
@@ -2857,7 +2858,9 @@ namespace DesertGecko.EditorTools
             /// Kat döşemesi: üstünde yürünür, aynı zamanda alt katın tavanıdır (altından geçilemez).
             /// register: level akışının parçası, menzil kontrolünde yüzey sayılır.
             /// </summary>
-            public void Slab(float xMin, float xMax, float top, float thickness = 1f, bool register = false, bool fringe = true)
+            /// <param name="climbable">false: yanına yapışılmaz (parkur rafı: ucundan tutunup kestirilmesin).</param>
+            public void Slab(float xMin, float xMax, float top, float thickness = 1f, bool register = false, bool fringe = true,
+                bool climbable = true)
             {
                 xMin += OriginX;
                 xMax += OriginX;
@@ -2872,6 +2875,8 @@ namespace DesertGecko.EditorTools
                     Fringe(sr.transform, xMin, xMax, top - thickness);
                 if (register)
                     platforms.Add((xMin, xMax, top));
+                if (!climbable)
+                    sr.gameObject.AddComponent<NoClimbSurface>();
                 slabs.Add((xMin, xMax, top - thickness, top));
             }
 
