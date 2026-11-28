@@ -125,7 +125,8 @@ namespace DesertGecko.EditorTools
                 importer.SetTextureSettings(settings);
                 // Mağara arka duvarı küçük bir kaynaktan geliyor: oda boyunu kaplasın diye büyütülür. 16'da pikseller
                 // kaba kare görünüyordu; 22 oda yüksekliğine (~8.7 birim) yetiyor, pikseller daha ince.
-                if (assetPath.EndsWith("mg_arka.png"))
+                // Mağara parçaları (tools/magara_parca_yap.py) bandla aynı piksel boyunda olsun.
+                if (assetPath.EndsWith("mg_arka.png") || System.IO.Path.GetFileName(assetPath).StartsWith("mg_parca_"))
                     importer.spritePixelsPerUnit = 22;
             }
             else if (isGround)
