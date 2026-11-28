@@ -410,8 +410,8 @@ namespace DesertGecko.Player
             HitTargets(MouthPosition(), direction);
             if (latchedChest != null)
             {
-                // Sandığın kilidi: dil yapışır, sandık açılana kadar orada kalıp çekiştirir.
-                TreasureChest chest = latchedChest;
+                // Sandığın kilidi ya da şalterin kolu: dil yapışır, iş bitene kadar orada kalıp çekiştirir.
+                ITongueLatch chest = latchedChest;
                 latchedChest = null;
                 yield return HoldChest(chest);
                 FinishAttack();
@@ -528,13 +528,14 @@ namespace DesertGecko.Player
             FinishAttack();
         }
 
-        TreasureChest latchedChest; // bu saldırıda dilin açmaya başladığı sandık
+        ITongueLatch latchedChest; // bu saldırıda dilin yapıştığı sandık ya da şalter
 
         /// <summary>
-        /// Dil kilide uzanıp yapışır; sandık açılana kadar gerilip gevşeyerek çekiştirir, Gila da asılır (gövdesi
-        /// geriye yaslanıp öne gelir). Vurulursa bırakır, sandık yine de açılır. Sonunda dil hızla geri sarılır.
+        /// Dil kilide (ya da kola) uzanıp yapışır; iş bitene kadar gerilip gevşeyerek çekiştirir, Gila da asılır
+        /// (gövdesi geriye yaslanıp öne gelir). Nokta hareket ederse (inen kol) dil onu izler. Vurulursa bırakır,
+        /// sandık yine de açılır. Sonunda dil hızla geri sarılır.
         /// </summary>
-        IEnumerator HoldChest(TreasureChest chest)
+        IEnumerator HoldChest(ITongueLatch chest)
         {
             float until = Time.time + chest.TeaseDuration;
             bool guarded = health.IsInvincible;
@@ -614,8 +615,8 @@ namespace DesertGecko.Player
                     health.TakeDamage(prickly.PrickDamage, new Vector2(away == 0f ? -AttackSide() : away, 0f));
                 }
                 bool landed = target.TakeDamage(new DamageInfo(damage, direction, DamageKind.Tongue));
-                if (landed && target is TreasureChest chest)
-                    latchedChest = chest;
+                if (landed && target is ITongueLatch latch)
+                    latchedChest = latch;
             }
         }
 

@@ -20,7 +20,7 @@ namespace DesertGecko.Environment
     /// Kareler: tools/sandik_isle.py (0 kapalı, 1 kilitte parıltı, 2 aralık, 3 açık, 4 ışık patlaması, 5-7 pırıltı).
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
-    public class TreasureChest : MonoBehaviour, IDamageable
+    public class TreasureChest : MonoBehaviour, IDamageable, ITongueLatch
     {
         [SerializeField] Sprite[] frames;
         [Tooltip("Gerilim: kilit tıkırtısı, titreme, aralanıp kapanma (TeaseDuration ile aynı uzunlukta)")]

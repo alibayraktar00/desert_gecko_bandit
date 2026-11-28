@@ -139,7 +139,7 @@ namespace DesertGecko.Tests
         static readonly Dictionary<int, (string name, float xMin, float xMax, float seconds)[]> ReelMoments = new Dictionary<int, (string, float, float, float)[]>
         {
             { 0, new[] { ("kamp", 8f, 40f, 6f), ("kanyon", 165f, 215f, 7f), ("akbaba", 330f, 380f, 7f), ("son", 440f, 490f, 6f) } },
-            { 1, new[] { ("asansor", 38f, 70f, 7f), ("kaya", 135f, 165f, 6f), ("ruzgar", 240f, 270f, 7f), ("arena", 325f, 360f, 7f) } },
+            { 1, new[] { ("asansor", 38f, 70f, 7f), ("kaya", 151f, 181f, 6f), ("ruzgar", 256f, 286f, 7f), ("arena", 341f, 376f, 7f) } },
             { 2, new[] { ("ates", 30f, 60f, 5f), ("kanca", 120f, 160f, 7f), ("gayzer", 262f, 295f, 7f), ("baca", 304f, 330f, 8f), ("firtina", 345f, 410f, 9f), ("safak", 458f, 505f, 7f) } },
         };
 
