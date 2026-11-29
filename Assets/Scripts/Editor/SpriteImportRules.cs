@@ -88,7 +88,9 @@ namespace DesertGecko.EditorTools
                 importer.ReadTextureSettings(settings);
                 // tavan_ ile başlayanlar (sarkıt, kök, zincir) üst kenarından asılır.
                 bool hangs = System.IO.Path.GetFileName(assetPath).StartsWith("tavan_");
-                settings.spriteAlignment = (int)(hangs ? SpriteAlignment.TopCenter : SpriteAlignment.BottomCenter);
+                // enkaz_ ile başlayanlar (göçükte savrulan toprak topakları) fizikle döner: ortadan pivotlu.
+                bool tumbles = System.IO.Path.GetFileName(assetPath).StartsWith("enkaz_");
+                settings.spriteAlignment = (int)(tumbles ? SpriteAlignment.Center : hangs ? SpriteAlignment.TopCenter : SpriteAlignment.BottomCenter);
                 if (assetPath.EndsWith("tavan_kapi_kanat.png"))
                 {
                     // Dövüş odası kapısı odanın boyuna uzar: kirişler ve dikenler sabit, ortadaki tahtalar tekrar eder.

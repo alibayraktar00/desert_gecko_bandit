@@ -56,13 +56,36 @@ def make(img, fg, box, width, colors=20):
     return snap(sprite, palette_of([sprite], colors)), scale
 
 
+# Kafesin içindeki kol (sağ çubuğun solunda): kafesten silinip ayrı görsel olur ki şalter gibi inebilsin.
+# Kutu kafes görselinde (x0, y0, x1, y1), alt kenarı kolun mafsalı.
+LEVER_BOX = (41, 52, 48, 71)
+
+
+def cage_lever(cage):
+    """Kolu kafesten keser. Kare: mafsal ortada; yukarı karede kol üst yarıda, aşağı karede aynalanmış alt yarıda."""
+    x0, y0, x1, y1 = LEVER_BOX
+    lever = cage[y0:y1, x0:x1].copy()
+    cage[y0:y1, x0:x1] = 0
+    lh, lw = lever.shape[:2]
+    up = np.zeros((lh * 2, lw, 4), dtype=np.uint8)
+    up[:lh] = lever
+    down = np.zeros_like(up)
+    down[lh:] = lever[::-1]
+    Image.fromarray(up, "RGBA").save(OUT / "asansor_kol_yukari.png")
+    Image.fromarray(down, "RGBA").save(OUT / "asansor_kol_asagi.png")
+    h, w = cage.shape[:2]
+    print(f"asansor_kol: {lw}x{lh * 2}, kare alt ortası kafesin alt ortasından px: "
+          f"{(x0 + x1) / 2 - w / 2:.1f}, {h - y1 - lh:.1f}")
+
+
 def main():
     cage_img = np.asarray(Image.open(SRC / "asansor_kafes_ham.png").convert("RGB")).astype(np.int32)
     fg, boxes = objects(cage_img)
     box = max(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
     cage, scale = make(cage_img, fg, box, CAGE_WIDTH, 24)
-    Image.fromarray(cage, "RGBA").save(OUT / "asansor_kafes.png")
     h, w = cage.shape[:2]
+    cage_lever(cage)
+    Image.fromarray(cage, "RGBA").save(OUT / "asansor_kafes.png")
     print(f"asansor_kafes: {w}x{h}")
 
     # Tepedeki sönük lamba: üst kirişin üstünde, sağ yarıdaki leke. Yanan lamba tam bu kutunun üstüne biner:

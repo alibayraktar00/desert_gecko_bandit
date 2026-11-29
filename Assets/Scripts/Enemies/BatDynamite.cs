@@ -108,6 +108,10 @@ namespace DesertGecko.Enemies
                 player.TakeDamage(damage, new Vector2(side == 0f ? 1f : side, 0f));
                 break;
             }
+            // Patlama çatlak kayayı da kırar: yarasanın dinamiti yol açmak için kullanılabilir (Maden Şaftı'nın çatlak duvarı).
+            foreach (Collider2D c in Physics2D.OverlapCircleAll(at, blastRadius))
+                if (c.GetComponent<Environment.BreakableRock>() is Environment.BreakableRock rock && rock.IsAlive)
+                    rock.TakeDamage(new DamageInfo(1, (Vector2)rock.transform.position - at, DamageKind.Explosion));
             Remove();
         }
 

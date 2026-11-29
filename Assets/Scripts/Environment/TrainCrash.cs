@@ -203,6 +203,7 @@ namespace DesertGecko.Environment
                 {
                     playerFlying = true;
                     player.transform.SetParent(null, true);
+                    Upright(player); // devrilen kabinin eğimi Gila'nın gövdesine geçmesin (dönüş görselde)
                 }
                 if (playerFlying)
                 {
@@ -221,6 +222,7 @@ namespace DesertGecko.Environment
             if (playerVisual != null)
                 playerVisual.localRotation = Quaternion.identity;
             player.transform.SetParent(null, true);
+            Upright(player); // kazadan sonra Gila eğik kalıyordu: kabinden ayrılınca kabinin dönüşü gövdesine geçmişti
             foreach (Collider2D c in player.GetComponentsInChildren<Collider2D>(true))
                 c.enabled = true;
             Vector2 wake = wakePoint + Vector2.up * 0.3f;
@@ -262,6 +264,17 @@ namespace DesertGecko.Environment
         }
 
         /// <summary>Bekler; Gila zeminin altına kayarsa (fizik ilk karede ıskalarsa) yerine geri koyar.</summary>
+        /// <summary>Gövdeyi dik çevirir: dünya dönüşü ve fizik açısı sıfır (yön görselin aynalanmasıyla verilir).</summary>
+        static void Upright(PlayerController p)
+        {
+            p.transform.rotation = Quaternion.identity;
+            if (p.TryGetComponent(out Rigidbody2D rb))
+            {
+                rb.rotation = 0f;
+                rb.angularVelocity = 0f;
+            }
+        }
+
         IEnumerator Hold(float seconds, Vector2 wake, bool realtime)
         {
             float end = (realtime ? Time.unscaledTime : Time.time) + seconds;

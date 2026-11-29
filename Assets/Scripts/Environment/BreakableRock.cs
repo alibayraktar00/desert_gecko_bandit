@@ -27,6 +27,13 @@ namespace DesertGecko.Environment
         [SerializeField] Color rockColor = new Color32(0x94, 0x43, 0x2E, 0xFF);
         [SerializeField] Color dustColor = new Color32(0xCF, 0x8D, 0x50, 0xFF);
         [SerializeField] Color goldColor = new Color32(0xE8, 0xB8, 0x48, 0xFF);
+        [Tooltip("Kırılma animasyonu (çatlak duvar): kırılınca sırayla oynar, son kare (moloz) yerde kalır. Boşsa kaya kaybolur")]
+        [SerializeField] Sprite[] breakFrames;
+        [SerializeField] float breakFps = 12f;
+        [Tooltip("Altın pırıltısı saçılsın mı (altın damarlı kaya); düz kaya duvarında kapalı")]
+        [SerializeField] bool goldSparkle = true;
+        [Tooltip("Kırılınca her 1.2 birim boyda saçılan taş parçası (fizikli); 0: yok")]
+        [SerializeField] int debrisChunks;
 
         public bool IsAlive => hitsLeft > 0;
 
@@ -88,7 +95,8 @@ namespace DesertGecko.Environment
         {
             PixelBurst.Spawn(center, rockColor, 18, 5f, 0.6f);
             PixelBurst.Spawn(center, dustColor, 16, 3.5f, 0.7f);
-            PixelBurst.Spawn(center, goldColor, 8, 4f, 0.5f);
+            if (goldSparkle)
+                PixelBurst.Spawn(center, goldColor, 8, 4f, 0.5f);
             CameraShake.AddAt(center, 0.3f);
             if (breakSound != null)
                 OneShotSound.Play(breakSound, 0.8f);
@@ -104,8 +112,35 @@ namespace DesertGecko.Environment
                     reward.MakePermanent();
                 PixelBurst.Spawn(center + Vector2.up * 0.4f, Color.white, 10, 3.5f, 0.4f);
             }
-            sr.enabled = false;
             box.enabled = false;
+            if (debrisChunks > 0)
+            {
+                // Uzun kaya blok (göçük tıkacı): boyu boyunca fizikle saçılan taş parçaları ve toz
+                Bounds b = box.bounds;
+                for (float y = b.min.y + 0.4f; y < b.max.y; y += 1.2f)
+                {
+                    var at = new Vector2(b.center.x, y);
+                    Shatter.Chunks(at, rockColor, debrisChunks, new Vector2(Random.Range(-1f, 1f), 0f));
+                    PixelBurst.Spawn(at, dustColor, 10, 3f, 0.9f);
+                }
+                CameraShake.AddAt(center, 0.4f);
+            }
+            if (breakFrames != null && breakFrames.Length > 0)
+                StartCoroutine(PlayBreak());
+            else
+                foreach (SpriteRenderer part in GetComponentsInChildren<SpriteRenderer>())
+                    part.enabled = false; // kendisi ve üstündeki çatlak görselleri
+        }
+
+        // Kareler sırayla: çatlaklar parlar, patlar, dağılır; moloz (son kare) yerde kalır, üstünden yürünür (çarpışma yok).
+        System.Collections.IEnumerator PlayBreak()
+        {
+            var wait = new WaitForSeconds(1f / Mathf.Max(1f, breakFps));
+            foreach (Sprite frame in breakFrames)
+            {
+                sr.sprite = frame;
+                yield return wait;
+            }
         }
     }
 }
