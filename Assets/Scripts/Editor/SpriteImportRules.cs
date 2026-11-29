@@ -91,7 +91,18 @@ namespace DesertGecko.EditorTools
                 // enkaz_ ile başlayanlar (göçükte savrulan toprak topakları) fizikle döner: ortadan pivotlu.
                 bool tumbles = System.IO.Path.GetFileName(assetPath).StartsWith("enkaz_");
                 settings.spriteAlignment = (int)(tumbles ? SpriteAlignment.Center : hangs ? SpriteAlignment.TopCenter : SpriteAlignment.BottomCenter);
-                if (assetPath.EndsWith("tavan_kapi_kanat.png"))
+                if (assetPath.EndsWith("vana_dumen.png"))
+                {
+                    // Dümen çarkı kendi merkezinde döner.
+                    settings.spriteAlignment = (int)SpriteAlignment.Center;
+                }
+                else if (assetPath.EndsWith("halat_ip.png"))
+                {
+                    // Halat hattının şeridi: iki kazık arasında döndürülüp boyunca tekrar eder, ortadan pivotlu.
+                    settings.spriteAlignment = (int)SpriteAlignment.Center;
+                    settings.spriteMeshType = SpriteMeshType.FullRect;
+                }
+                else if (assetPath.EndsWith("tavan_kapi_kanat.png"))
                 {
                     // Dövüş odası kapısı odanın boyuna uzar: kirişler ve dikenler sabit, ortadaki tahtalar tekrar eder.
                     settings.spriteMeshType = SpriteMeshType.FullRect;

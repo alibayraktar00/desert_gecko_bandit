@@ -34,6 +34,9 @@ namespace DesertGecko.Player
         [Tooltip("Boşsa idle kareleri kullanılır (yan görünümde duvara bakan dik duruş)")]
         [SerializeField] Sprite[] wallFrames;
         [SerializeField] float wallFps = 8f;
+        [Tooltip("Halatta kuyruğundan asılı kayma (Gila/asili). Boşsa zirve karesi")]
+        [SerializeField] Sprite[] rideFrames;
+        [SerializeField] float rideFps = 10f;
         [Tooltip("Dikey hız bu aralıktayken zirve karesi gösterilir")]
         [SerializeField] float apexVelocityRange = 2.5f;
 
@@ -170,6 +173,11 @@ namespace DesertGecko.Player
                 case PlayerController.MoveState.Gliding:
                     frames = HasFrames(glideFrames) ? glideFrames : Single(fallFrame);
                     fps = glideFps;
+                    break;
+
+                case PlayerController.MoveState.Riding:
+                    frames = HasFrames(rideFrames) ? rideFrames : Single(apexFrame);
+                    fps = rideFps;
                     break;
 
                 default:

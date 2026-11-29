@@ -103,7 +103,7 @@ namespace DesertGecko.Player
 
         void UpdateHookTarget()
         {
-            bool canReach = !controller.IsSwinging && !controller.MovementLocked && health.IsAlive;
+            bool canReach = !controller.IsSwinging && !controller.IsRiding && !controller.MovementLocked && health.IsAlive;
             SwingPoint next = canReach ? SwingPoint.FindBest(MouthPosition(), AttackSide(), hookRange, GameLayers.GroundMask) : null;
             if (HookInReach != null && HookInReach != next)
                 HookInReach.SetTargeted(false);
@@ -115,7 +115,7 @@ namespace DesertGecko.Player
         /// <returns>Kancaya yapıştıysa true. Dilin menzilinde düşman ya da böcek varsa önce onlar vurulur.</returns>
         public bool TryLatch()
         {
-            if (HookInReach == null || IsAttacking || controller.MovementLocked || !health.IsAlive || controller.IsSwinging)
+            if (HookInReach == null || IsAttacking || controller.MovementLocked || !health.IsAlive || controller.IsSwinging || controller.IsRiding)
                 return false;
             if (TargetInTongueReach())
                 return false;

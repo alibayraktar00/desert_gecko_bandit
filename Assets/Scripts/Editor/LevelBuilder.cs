@@ -109,7 +109,7 @@ namespace DesertGecko.EditorTools
                 SceneCapture.Capture($"Temp/Screenshots/L3cikis_{x:0}.png", new Vector3(x, 26f, -10f));
             // Level 2: derin galerinin sonundaki sıcak hava bacası
             EditorSceneManager.OpenScene($"{SceneFolder}/Level_2.unity");
-            SceneCapture.Capture("Temp/Screenshots/L2baca.png", new Vector3(DerinGaleriX + 134f, 9f, -10f));
+            SceneCapture.Capture("Temp/Screenshots/L2baca.png", new Vector3(DerinGaleriX + 160f, -8f, -10f));
             EditorSceneManager.OpenScene(string.IsNullOrEmpty(previous) ? $"{SceneFolder}/Level_3.unity" : previous);
             return "tamam";
         }
@@ -317,6 +317,9 @@ namespace DesertGecko.EditorTools
             TestSceneBuilder.SetField(manager, "player", player.GetComponent<PlayerController>());
             TestSceneBuilder.SetField(manager, "cameraFollow", follow);
             TestSceneBuilder.SetField(manager, "completeUI", complete);
+            var mso = new SerializedObject(manager);
+            mso.FindProperty("killY").floatValue = painter.KillY;
+            mso.ApplyModifiedPropertiesWithoutUndo();
 
             string path = $"{SceneFolder}/{info.Scene}.unity";
             EditorSceneManager.SaveScene(scene, path);
@@ -639,7 +642,9 @@ namespace DesertGecko.EditorTools
         // İki madenin girişi de çıkışı da farklı: tahtası yıkılan kuyu / zikzak kuyu, asansörlü kapı / sıcak hava bacası.
         // Maden Şaftı'nın göçük galerisi eski koridordan bu kadar uzun: sonraki bölümler o kadar sağda.
         const float GaleriUzama = 40f;
-        const float MadenSaftiX = 100f, RuzgarGecidiX = 223f + GaleriUzama, DerinGaleriX = 311f + GaleriUzama, SonTirmanisX = 455f + GaleriUzama;
+        // Son Tırmanış bacanın hemen sağında başlar: ilk zemini Derin Galeri'nin labirentinin üstünü örter.
+        const float MadenSaftiX = 100f, RuzgarGecidiX = 223f + GaleriUzama, DerinGaleriX = 311f + GaleriUzama,
+            SonTirmanisX = DerinGaleriX + BacaR;
 
         static void Level_2(LevelPainter p)
         {
@@ -666,6 +671,9 @@ namespace DesertGecko.EditorTools
 
             // Botun geri dönmesi ya da durup beklemesi gereken yerler; dünya koordinatı.
             p.OriginX = 0f;
+            // Düşüş sınırı (KillY) labirent için -30'a indi; labirentin dışında uçurumlar eskisi gibi -14'te öldürür.
+            p.FallZone(-20f, DerinGaleriX + 92f, -14f);
+            p.FallZone(DerinGaleriX + LabirentR + SagKaya, SonTirmanisX + 150f, -14f);
             // Maden Şaftı'nın girişinde zikzak baca; üst koridor sağa, bir kat aşağı, sola, bacadan dibe.
             p.Route(115f, 3.5f, 113f, 6f, 115f, 8.5f, 113f, 11f, 115f, 13.5f, 113f, 16.5f, 118f, 19f, 129.5f, 14f, 123f, 1f, 140f, 1f, 151f, 3.8f, 153f, 6.4f, 156f, 8.8f, 214f, 8.8f, 250f, 4f, 250f, 16f, 257f, 16f, 266f, 15f, 350f, 22f, 363f, 20f, 359f, 15f, 355f, 10f, 393f, 1f);
 
@@ -675,7 +683,7 @@ namespace DesertGecko.EditorTools
                 new Vector2(168f, 4f), new Vector2(228f, 9f), new Vector2(248f, 11f), new Vector2(284f, 17f), new Vector2(306f, 19f),
                 new Vector2(338f, 20f), new Vector2(255f, 17f), new Vector2(358f, 16f), new Vector2(359f, 10f), new Vector2(361f, 5f), new Vector2(378f, 4.5f), new Vector2(390f, 5f),
                 new Vector2(422f, 5f), new Vector2(452f, 6f), new Vector2(490f, 12f),
-                new Vector2(532f, 22f), new Vector2(8f, 3f), new Vector2(116f, 10f), new Vector2(124f, 15f), new Vector2(124f, 5f), new Vector2(88f, 14f), new Vector2(270f, 17f), new Vector2(506f, 22f), new Vector2(567f, 26f),
+                new Vector2(SonTirmanisX + 37f, 22f), new Vector2(8f, 3f), new Vector2(116f, 10f), new Vector2(124f, 15f), new Vector2(124f, 5f), new Vector2(88f, 14f), new Vector2(270f, 17f), new Vector2(SonTirmanisX + 11f, 22f), new Vector2(SonTirmanisX + 72f, 26f),
             });
         }
 
@@ -743,7 +751,8 @@ namespace DesertGecko.EditorTools
             const float s = 16f; // eski düzenden kayma
             // Göçük galerisi (galleryL .. 62+t): eski koridordan GaleriUzama kadar uzun. Sonrası (asansör katı) t kadar sağda.
             const float t = s + GaleriUzama;
-            const float galleryL = 44f, galleryRoof = 12.8f, deckY = 8.8f, deckBottom = 8f;
+            // Galeri tavanı destek kirişlerinin (görünen boyu 4 birim) tepesine oturur: tünel hissi, kirişler tavanı tutar.
+            const float galleryL = 44f, galleryRoof = 11.8f, deckY = 8.8f, deckBottom = 8f;
 
             p.CaveMouth(0f, 8f, 12f, 5f);
             p.CaveWall(8f, wallR, upperRoof + 1f); // koridorlar mağaranın tavanından yüksekte: arka duvar da yükselir
@@ -934,7 +943,7 @@ namespace DesertGecko.EditorTools
             // Dinamit deposu: çıkışı kalın bir göçük tıkar. Onu ancak Gila'nın kendi attığı dinamit açar, o da depoyu
             // tutan haydutlar (çakal ve dinamitçi yarasa) ölmeden işlemez. Yarasa düşünce dinamit demeti yerde kalır:
             // al, tıkaca at. Üst kattan bu depoya düşen için göçük yarıktan buraya da dökülür: acele et.
-            p.Checkpoint(88.5f, floorA);
+            p.Checkpoint(88.5f, floorA, reach: deckBottom - floorA - 0.5f); // üstteki galeriden geçen bunu yakmasın
             GameObject jackal = p.Jackal(93f, floorA);
             GameObject depotBat = p.Yarasa(100f, deckBottom, wakeHalfWidth: 7f);
             p.Chest(96.5f, floorA, 8);
@@ -994,15 +1003,15 @@ namespace DesertGecko.EditorTools
             const float lavaY = 2.6f, swingRoof = 10.6f, shelfA = 18.5f, shelfB = 12.5f, shelfC = 6.5f, shelfThick = 1.2f;
 
             p.CaveMouth(0f, 16f, shaftTop, 7f);
-            p.CaveWall(16f, 136f, roofB);
-            p.CaveMouth(136f, 144f, 20f, 6f);
+            p.CaveWall(16f, BacaL, roofB);
+            p.CaveMouth(BacaL, BacaR, 20f, 6f);
+            p.CaveWall(BacaR, LabirentR, SonZeminAlt); // labirentin bacaya açılan geçidinin arka duvarı
             p.RockMass(16f, 42f, swingRoof, 60f); // kuyunun sağ duvarı, altı halkaların asıldığı tavan
             p.RockEdge(16f, 40f, swingRoof, -1);
             p.RockMass(42f, 88f, roofA, 60f);
-            p.RockMass(88f, 136f, roofB, 60f);
+            p.RockMass(88f, BacaL, roofB, 60f);
             p.RockEdge(88f, roofB, roofA, 1);
-            p.RockEdge(136f, 40f, roofB, 1); // kütlenin kenarı tavanda biter: galeride içinden geçilen sahte duvar olmasın
-            p.RockMass(143f, 144f, GroundBottom, 19.6f); // bacanın sağı tırmanılmaz: yukarı sadece rüzgârla çıkılır
+            p.RockEdge(BacaL, 40f, roofB, 1); // kütlenin kenarı tavanda biter: galeride içinden geçilen sahte duvar olmasın
 
             // Dikenli kuyu: raflar sırayla soldan, sağdan, soldan ve her yanları kabarık dikenli sarmaşık. Hiçbir yere
             // basılmaz: kuyunun ağzından zıplayıp süzülerek rafların arasından kıvrılarak inilir, en altta halkaya yapışılır.
@@ -1051,37 +1060,214 @@ namespace DesertGecko.EditorTools
             p.Armadillo(83f, floorA);
             p.Yarasa(71f, roofA, wakeHalfWidth: 15f); // kapılar inince odanın tavanından uyanır
 
-            // Birleşim: çürük köprü, tavandan kaya, ortada hareketli platform
-            p.Chasm(88f, 114f, floorA);
-            p.Crumble(89.33f, floorA, "tahta_ray");
-            p.Crumble(92f, floorA, "tahta_ray");
-            p.Crumble(94.67f, floorA, "tahta_ray");
-            p.Crumble(97.33f, floorA, "tahta_ray");
-            p.FallingRock(91.5f, roofB);
-            p.FallingRock(96f, roofB);
-            p.Mover(100f, 2.5f, "tahta_zincir", new Vector2(7f, 0f), 2.5f);
-            p.CrystalArc(100f, 4.5f, 107f, 4.5f, 3);
-            p.Crumble(109.33f, 2.5f, "tahta_ray");
-            p.Crumble(112f, 2.5f, "tahta_ray");
-            p.FallingRock(111f, roofB);
+            Maden_HalatVeLabirent(p, floorA, roofB);
+        }
 
-            p.CaveFloor(114f, 144f, floorB);
-            p.Checkpoint(115.5f, floorB);
-            p.Bug(118f, floorB + 1.3f);
-            p.Yarasa(121f, roofB); // galerinin tavanında uyur, yılanla birlikte iki kat baskı
-            p.Snake(123f, floorB);
-            p.Armadillo(129f, floorB);
-            p.ArrowSign(134.5f, floorB, "yukari"); // sıcak hava bacası
+        // Derin Galeri'nin sonu (yerel x 86 .. ~205). Bölüm buradan AŞAĞI iner, tırmanış yok:
+        //   HALAT HATTI: dövüş odasından birkaç adım sonra kuyunun ağzı; kenardan atlayan Gila'nın kuyruğu halata
+        //     takılır. Dört uzun (~10 birim), hafif inen (~15°) halat; aralar geniş: halatın sonunda zıplayıp öbürüne
+        //     yetişilir. 1) öne uzun atlayış, 2) biraz yukarıdaki halata (çift zıplama), 3) en uzun boşluk (zıpla + süzül).
+        //     Halatlar havada asılı değil. Düşen kuyunun dibinde ölür, kuyunun ağzındaki checkpoint'ten tekrar dener.
+        //   YÜRÜYÜŞ YOLU: son halat uzun bir yola bırakır; yolun sonunda ölü baca (içine girilir, sıcak hava yok).
+        //     Bacada Ustabaşı'nın notu: okununca yolun ortasındaki gizli kapak toprağın altından belirir.
+        //   KAPAK: dille halkasından çekilip kaldırılır; deliği de kapak kalkınca görünür. Altı labirent (yer altında,
+        //     yatay, 3 kat): dışarıdan düz toprak, içinde yalnız Gila'nın etrafı aydınlık. Yol: kapaktan sola, A'nın
+        //     sol ucundan B'ye, B'den C'ye düş; C'de sağa (solu çıkmaz), B'ye çık; B'de sağa (solu A'ya çıkan çıkmaz),
+        //     C'ye düş, sağa, B'nin vana bölümüne çık: iki çarklı vana. Vana bölümünün solundan A'ya çık, sağa (solu
+        //     çıkmaz), sağ uçtaki sütundan gizli geçide, geçitten sola bacaya. Kapaktan sağa giden yol çıkmaz.
+        //     Vanalar açılınca baca gürler, geçidin bacaya açılan tıkacı buharla yıkılır. Çıkmazlarda yeşil lambalı boru.
+        const float RopeX0 = 92.3f, RopeDx = 9.66f, RopeDy = 2.59f, Gap1 = 6.5f, Gap2 = 6f, Gap3 = 8f;
+        const float YolL = RopeX0 + 4 * RopeDx + Gap1 + Gap2 + Gap3 + 0.4f; // son halatın bıraktığı yerden başlar
+        const float BacaL = YolL + 25.5f, BacaR = YolL + 33.5f, Yol = -10.3f, SonZeminAlt = -7.8f, LabirentR = BacaR + 20f;
+        // Labirentin altına ve sağına kaya (en alt koridordayken dünyanın altı/yanı boş görünmesin)
+        const float DipKaya = GroundBottom - 12f, SagKaya = 12f;
 
-            // Baca: yer altından gökyüzüne
-            p.Thermal(137f, 143f, floorB, 24f, 16f);
-            p.CrystalLine(140f, 8f, 5, 2.5f, vertical: true);
+        static void Maden_HalatVeLabirent(LevelPainter p, float floorA, float roof)
+        {
+            p.KillY = -30f; // labirent yer altında (en alt kat -21): düşüş sınırı aşağıda, kuyu kendi bölgesiyle öldürür
+            p.InCave = true;
+
+            // --- Kuyunun ağzı: dövüş odasından birkaç adım ---
+            p.CaveFloor(86f, 92f, floorA);
+            p.Checkpoint(89.2f, floorA);
+            p.Sign(87.4f, floorA, "Kenardan atla: kuyruğun halata takılır.\nSpace zıplar, S bırakır.");
+            p.Fener(87f, floorA);
+
+            // --- Halatlar (kanca noktaları: halatın Gila'nın kuyruğundan geçtiği yer) ---
+            float h = floorA + Zipline.HookHeight;
+            var starts = new[]
+            {
+                new Vector2(RopeX0, h),
+                new Vector2(RopeX0 + RopeDx + Gap1, h - RopeDy - 1f),                   // öne uzun atlayış, 1 aşağıda
+                new Vector2(RopeX0 + 2 * RopeDx + Gap1 + Gap2, h - 2 * RopeDy - 0.5f),  // 0.5 YUKARIDA: çift zıplama
+                new Vector2(RopeX0 + 3 * RopeDx + Gap1 + Gap2 + Gap3, h - 3 * RopeDy - 0.5f), // en uzun: zıpla + süzül
+            };
+            for (int i = 0; i < starts.Length; i++)
+            {
+                Vector2 s = starts[i];
+                p.Zipline(s.x, s.y, s.x + RopeDx, s.y - RopeDy, anchorStart: i == 0, anchorEnd: i == starts.Length - 1);
+                if (i + 1 < starts.Length)
+                {
+                    // Boşlukta zıplama yayını gösteren altınlar (gövde hizasında, yayın tepesi yukarıda)
+                    Vector2 n = starts[i + 1];
+                    Vector2 a = new Vector2(s.x + RopeDx + 1f, s.y - RopeDy + 0.4f), b = new Vector2(n.x - 0.8f, n.y - 0.2f);
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float t = (k + 1) / 4f;
+                        p.Crystal(Mathf.Lerp(a.x, b.x, t), Mathf.Lerp(a.y, b.y, t) + Mathf.Sin(t * Mathf.PI) * 1.6f);
+                    }
+                }
+            }
+            // Kuyunun dibi sarı lav gölü: en alçak halatın da (sonu ~-9.9) ve yolun (Yol) altında, halatta kayan değmez;
+            // düşen lava düşer. Lavın altındaki boşluk (öldürme bölgesi yedek) kuyunun karanlığıyla dolu.
+            p.YellowLava(92f, YolL, -11.6f);
+            p.FallZone(92f, YolL, -13f);
+            p.Slab(86f, 92f, GroundBottom, GroundBottom - DipKaya, fringe: false, climbable: false);
+            p.CaveFill(92f, YolL, -14f, floorA);      // kuyunun arka duvarı boş kalmasın
+            foreach (float x in new[] { 104f, 121f, 138f })
+            {
+                p.Deco("halat_fener", x, roof - 0.75f, 6); // tavandan kısa zincirle sarkan fenerler
+                p.Glow(x, roof - 0.5f, LampLight, 2.6f, 0.3f);
+            }
+            p.Hang("tavan_kristal", 96f, roof);
+            p.Glow(96f, roof - 0.8f, VioletLight, 2f);
+            p.Hang("tavan_kok", 113f, roof);
+            p.Hang("tavan_sarmasik", 130f, roof);
+            p.Hang("tavan_kok", 146f, roof);
+
+            // --- Yürüyüş yolu ve ölü baca (u: yolun başından uzaklık) ---
+            float U(float u) => YolL + u;
+            p.Checkpoint(U(2f), Yol);
+            p.Plant("kaktus_12", U(4.5f), Yol);
+            p.Bug(U(5.5f), Yol + 1.3f);
+            p.Fener(U(14f), Yol);
+            p.Armadillo(U(19f), Yol);
+            p.Deco("mgr_dikit_1", U(22.5f), Yol);
+            p.RockMass(BacaL - 1f, BacaL, Yol + 3f, roof); // bacanın sol duvarı; dibinden yürüyerek girilir
+            NotePickup note = p.Note(BacaL + 2.2f, Yol,
+                "Baca soğudu, buhar kesildi;\n" +
+                "vanalar yerin altında kaldı.\n" +
+                "Geldiğin yolun ortasında\n" +
+                "toprağa gömdüm kapağı.\n" +
+                "Halkasından tut, yukarı çek.\n" +
+                "Karanlıkta yolunu şaşırma:\n" +
+                "yeşil yanan boru sağlamdır,\n" +
+                "orada vakit kaybetme.\n" +
+                "Kırmızı yanan çarkları çevir;\n" +
+                "baca gürler, seni göğe taşır.\n\n" +
+                "- Ustabaşı");
+            GameObject thermal = p.Thermal(BacaL + 0.3f, BacaR - 0.3f, Yol, 24f, 16f);
+
+            // Bacanın dibi: yukarı bakan boru ağızları (baca çalışınca buhar üfler), duvarda gösterge
+            const float manifold = Yol + 0.9f;
+            p.PipeAcross(BacaL + 0.6f, BacaR - 0.6f, manifold);
+            var nozzles = new List<Transform>();
+            float[] nx = { 1.2f, 2.6f, 4f, 5.4f, 6.8f }, nh = { 1.6f, 2.8f, 2f, 3.2f, 1.4f };
+            for (int i = 0; i < nx.Length; i++)
+            {
+                p.PipeUp(BacaL + nx[i], manifold, manifold + nh[i]);
+                var mouth = new GameObject($"BacaAgzi{i}").transform;
+                mouth.position = new Vector3(p.OriginX + BacaL + nx[i], manifold + nh[i], 0f);
+                nozzles.Add(mouth);
+            }
+            p.Deco("vana_gosterge", BacaL + 4f, Yol + 4.6f, 4);
+
+            // --- Labirent: yolun altında oyulmuş kaya (yerel x = U(u), dünya y). Katlar: A üst, B orta, C alt ---
+            const float aB = -13.8f, aT = -11.3f, bB = -17.3f, bT = -14.8f, cB = -21f, cT = -18.5f;
+            Rect R(float u0, float u1, float y0, float y1) => new Rect(U(u0), y0, u1 - u0, y1 - y0);
+            const float hatch0 = 8.5f, hatch1 = 10.5f;
+            Rect[] maze =
+            {
+                R(1f, 19f, aB, aT),      // A1: kapaktan inilen kat (sol doğru, sağ çıkmaz)
+                R(1f, 3f, bT, aB),       // A1 → B1 düşüş
+                R(1f, 8f, bB, bT),       // B1
+                R(6f, 8f, cT, bB),       // B1 → C1 düşüş
+                R(1f, 30f, cB, cT),      // C1 (sol ucu çıkmaz)
+                R(28f, 30f, cT, bB),     // C1 → B3 çıkış (çift zıplama)
+                R(22f, 36f, bB, bT),     // B3
+                R(22f, 24f, bT, aB),     // B3 → A2 çıkış (çıkmaz kol)
+                R(22f, 31f, aB, aT),     // A2: çıkmaz, bacanın altında
+                R(34f, 36f, cT, bB),     // B3 → C2 düşüş
+                R(33f, 51f, cB, cT),     // C2
+                R(49f, 51f, cT, bB),     // C2 → B4 çıkış
+                R(39f, 51f, bB, bT),     // B4: vana bölümü
+                R(39f, 41f, bT, aB),     // B4 → A3 çıkış
+                R(34f, 51f, aB, aT),     // A3 (sol ucu çıkmaz)
+                R(49f, 51f, aT, SonZeminAlt), // A3 → gizli geçit sütunu
+                R(17f, 19f, bT, aB),     // A1 → B2 düşüş (çıkmaz)
+                R(11f, 20f, bB, bT),     // B2: çıkmaz
+            };
+            Rect[] air =
+            {
+                R(0f, BacaR - YolL, Yol, SonZeminAlt),  // yürüyüş yolunun ve bacanın havası
+                R(BacaR - YolL, 51f, Yol, SonZeminAlt), // bacaya açılan gizli geçit
+                // Kapağın deliği oyulmaz: yol zemini tek parça kalır (TrapDoor delikte zemini yok sayar)
+            };
+            p.CarvedRock(new Rect(YolL, DipKaya, LabirentR + SagKaya - YolL, SonZeminAlt - DipKaya),
+                maze.Concat(air).ToArray(), noClimbBelowX: YolL + 0.5f);
+            // Labirentin sağındaki kaya Son Tırmanış'ın çürük tahtalarının altında: oradan düşen kayaya inmeden ölsün
+            p.FallZone(LabirentR, LabirentR + SagKaya, 12f);
+            p.TrapDoor(U(hatch0), U(hatch1), Yol, Yol - aT, note);
+            // Geçidin bacaya açılan ağzı: düz kaya; vanalar açılınca buharla yıkılır (bacadan labirente kestirme yok)
+            GameObject crack = p.Plug(BacaR, BacaR + 1f, Yol, SonZeminAlt);
+            // Örtü: labirent, sütunun yol katmanından geçen kısmı ve geçit dışarıdan toprak görünür. Geçidin örtüsü
+            // zemininin kenarını da örter (yarım kesilip boşluk gibi görünmesin). Koridorlar: Gila'nın içinde olmadığı
+            // koridor, aydınlığın içine girse bile kaya görünür (ince duvarın öbür yanı sızmaz).
+            // Bölgeler: kuyunun dibinden labirentin sağındaki kayaya kadar bütün yer altı (tek parça: içeride karanlık
+            // kesintisiz, dışarıdan tek doku), sütunun yol katmanından geçen kısmı ve gizli geçit.
+            p.MazeFog(new[]
+            {
+                new Rect(YolL, DipKaya, LabirentR + SagKaya - YolL, aT - DipKaya),
+                R(49f, 51f, aT, Yol),
+                // Geçit: yol zemininin altına kadar (zeminin alt yarısı aydınlık şerit gibi kalmasın)
+                R(BacaR - YolL + 1f, LabirentR + SagKaya - YolL, aT, SonZeminAlt),
+            }, 1.8f);
+
+            // Çıkış okları: vanalar açılınca yanar (yeşil ışık), vana bölümünden gizli geçide ve bacaya
+            var exitArrows = new List<GameObject>
+            {
+                p.ExitArrow(U(42f), bB, "sol_yukari"),  // vana bölümünün solundaki çıkışa
+                p.ExitArrow(U(42.5f), aB, "sag"),       // üst katta sağa
+                p.ExitArrow(U(47.6f), aB, "yukari"),    // sütundan yukarı
+                p.ExitArrow(U(47f), Yol, "sol"),        // geçitte bacaya
+            };
+
+            // Çıkmazlar: tavandan inen sağlam boru, üstünde yeşil lamba; içlerinde biraz altın
+            p.DeadEndPipe(U(11.6f), bB, bT);
+            p.DeadEndPipe(U(30.4f), aB, aT);
+            p.DeadEndPipe(U(1.6f), cB, cT);
+            p.DeadEndPipe(U(34.6f), aB, aT);
+            p.CrystalLine(U(13f), bB + 0.8f, 3, 1.5f);
+            p.CrystalLine(U(26f), aB + 0.8f, 3, 1.5f);
+            p.CrystalLine(U(3f), cB + 0.8f, 2, 1.5f);
+
+            // Vana bölümü: iki çarklı vana dikey borularda, tavana bağlanır
+            SteamValve v1 = p.HelmValve(U(43f), bB + 0.8f, 1);
+            SteamValve v2 = p.HelmValve(U(46.5f), bB + 0.8f, 1);
+            p.PipeUp(U(43f), bB + 1.58f, bT);
+            p.PipeUp(U(46.5f), bB + 1.58f, bT);
+            p.PipeAcross(U(43f), U(50f), bT - 0.5f);
+            p.CrystalLine(U(44.2f), bB + 2f, 2, 1.2f);
+
+            // Buhar hattı: iki vana açılınca baca çalışır, ağızlar üfler, tıkaç yıkılır
+            var line = new GameObject("BuharHatti").transform;
+            line.position = new Vector3(p.OriginX + (BacaL + BacaR) / 2f, Yol + 0.4f, 0f);
+            var steam = line.gameObject.AddComponent<SteamLine>();
+            steam.Configure(new[] { v1, v2 }, new[] { thermal }.Concat(exitArrows.Where(a => a != null)).ToArray(), new[] { crack }, line,
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/kapi_zincir.wav"),
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/tambur_tik.wav"));
+            steam.SetNozzles(nozzles.ToArray());
+            foreach (Transform m in nozzles)
+                m.SetParent(line, true);
+            p.InCave = false;
         }
 
         // Son Tırmanış (yüzey). Yeni fikir yok: tahta, platform, rüzgâr art arda, sonunda en kalabalık grup.
         static void Maden_SonTirmanis(LevelPainter p)
         {
-            p.Ground(0f, 20f, 20f);
+            // Altında Derin Galeri'nin labirenti oyulu. Sol yüzü ölü bacanın sağ duvarı: tırmanılmaz (bacadan
+            // vanalar açılmadan yüzeye çıkılmasın).
+            p.Ground(0f, 20f, 20f, climbable: false, bottom: SonZeminAlt);
             p.Checkpoint(2.5f, 20f);
             p.Plant("kaktus_25", 6f, 20f);
             p.Snake(10f, 20f);
@@ -1608,36 +1794,7 @@ namespace DesertGecko.EditorTools
             p.Fener(76.5f, a);
             p.Hang("tavan_sarkit_3", 79f, roofA);
 
-            // Köprü
-            p.Hang("tavan_kristal", 89f, roofB);
-            p.Glow(89f, roofB - 0.8f, VioletLight, 2f);
-            p.Hang("tavan_sarmasik", 101f, roofB);
-            p.Hang("tavan_kok", 105f, roofB);
-
-            p.Hang("tavan_ag", 116f, roofB);
-            p.Deco("mgr_kristal_siyah", 119.5f, b);
-            p.Glow(119.5f, b + 1f, VioletLight, 3f);
-            p.Deco("mgr_dikit_1", 122f, b);
-            p.Deco("mgr_mantar_kutuk", 126.5f, b);
-            p.Glow(126.5f, b + 1f, MushroomLight, 3f);
-            p.Hang("tavan_damla", 131.5f, roofB);
-            p.Drip(131.2f, roofB - 0.6f, b);
-            p.Deco("mgr_su", 131.5f, b);
-
-            // Baca: sıcak hava borulardan geliyor
-            // Duvardan duvara uzanan boru ağı; üstte gökyüzüne açılır
-            p.PipeUp(137.4f, b, 19.4f);
-            p.PipeUp(140f, b, 19.4f);
-            p.PipeUp(142.3f, b, 19.4f);
-            p.PipeAcross(136.2f, 137.4f, 12.5f);
-            p.PipeAcross(137.4f, 140f, 7f);
-            p.PipeAcross(140f, 142.3f, 10f);
-            p.PipeAcross(137.4f, 142.3f, 15.5f);
-            p.PipeAcross(142.3f, 143.2f, 6f);
-            p.PipeValve(137.4f, 9.5f);
-            p.PipeValve(142.3f, 13f);
-            p.PipeValve(140f, 17.5f);
-            p.Glow(140f, b + 1f, OrangeLight, 4f);
+            // Kuyunun ağzından sonrası (halatlar, yol, baca, labirent) kendi dekoruyla Maden_HalatVeLabirent'te
             p.InCave = false;
         }
 
@@ -2375,11 +2532,12 @@ namespace DesertGecko.EditorTools
             string Name(string prefix) => $"{prefix}_{++count}";
 
             /// <param name="climbable">false: yanlarına yapışılmaz (platform geçişinin yanındaki kaya, yol kestirilmesin).</param>
-            public void Ground(float xMin, float xMax, float top, bool climbable = true)
+            /// <param name="bottom">Zeminin dibi: altında oyulmuş bir yer (labirent) varsa oraya kadar iner.</param>
+            public void Ground(float xMin, float xMax, float top, bool climbable = true, float bottom = GroundBottom)
             {
                 xMin += OriginX;
                 xMax += OriginX;
-                TestSceneBuilder.Ground(geometry, Name("Zemin"), xMin, xMax, GroundBottom, top, ctx.Tile, ctx.GroundLayer);
+                TestSceneBuilder.Ground(geometry, Name("Zemin"), xMin, xMax, bottom, top, ctx.Tile, ctx.GroundLayer);
                 grounds.Add((xMin, xMax, top));
                 Transform ground = geometry.GetChild(geometry.childCount - 1);
                 groundObjects[(xMin, xMax, top)] = ground;
@@ -2860,6 +3018,10 @@ namespace DesertGecko.EditorTools
                 for (int i = 0; i < solids.Count; i++)
                 {
                     var r = solids[i];
+                    // Oyulmuş kayanın (labirent) parçaları süslenmez: deliklerin ve şaftların kenarındaki yamaç koridorun
+                    // ortasında duvar varmış gibi duruyordu. Komşu yüzleri örtmeye yine devam ederler.
+                    if (carvedSlabs.Contains((r.xMin, r.xMax, r.bottom, r.top)))
+                        continue;
                     foreach (int side in new[] { -1, 1 })
                     {
                         float x = side < 0 ? r.xMin : r.xMax;
@@ -3034,14 +3196,17 @@ namespace DesertGecko.EditorTools
             /// register: level akışının parçası, menzil kontrolünde yüzey sayılır.
             /// </summary>
             /// <param name="climbable">false: yanına yapışılmaz (parkur rafı: ucundan tutunup kestirilmesin).</param>
+            /// <param name="surface">false: üstü başka kayaya gömülü (oyulmuş kayanın iç parçası): topraklı kenar ve
+            /// katmanlı toprak çizilmez, yalnız derin kaya.</param>
             public void Slab(float xMin, float xMax, float top, float thickness = 1f, bool register = false, bool fringe = true,
-                bool climbable = true)
+                bool climbable = true, bool surface = true)
             {
                 xMin += OriginX;
                 xMax += OriginX;
                 var size = new Vector2(xMax - xMin, thickness);
                 var center = new Vector2((xMin + xMax) / 2f, top);
-                SpriteRenderer sr = SoilBody(geometry, Name("Doseme"), center, size, 1);
+                SpriteRenderer sr = surface ? SoilBody(geometry, Name("Doseme"), center, size, 1)
+                    : TiledArt(geometry, Name("Kaya"), LayerArt(DeepArt), center, size, 1);
                 sr.gameObject.layer = ctx.GroundLayer;
                 var col = sr.gameObject.AddComponent<BoxCollider2D>();
                 col.size = size;
@@ -4149,6 +4314,10 @@ namespace DesertGecko.EditorTools
             /// <summary>Mağara içinde true: nesneler duvarın karanlığına uysun, altlarına gölge düşsün.</summary>
             public bool InCave;
 
+            /// <summary>Oyuncunun düşüp öldüğü yükseklik (LevelManager). Yer altına inen bölümler (Derin Galeri'nin
+            /// labirenti) daha aşağı çeker; uçurumlar kendi öldürme bölgesiyle çalışır.</summary>
+            public float KillY = -14f;
+
             static readonly Color CaveTint = new Color(0.74f, 0.7f, 0.68f);
             // Görseller yandan çizili ve düz tabanlı; bunlar ayrıca zemine gömülür (görsel yüksekliğine oran).
             static readonly Dictionary<string, float> SinkOverride = new Dictionary<string, float>
@@ -4527,9 +4696,204 @@ namespace DesertGecko.EditorTools
                 occupied.Add((x + OriginX, 0.5f));
             }
 
+            // --- Derin Galeri sonu: halat hattı, dümen vanaları, çıkmaz boruları, labirent karanlığı ---
+
+            /// <summary>
+            /// Sonradan yıkılacak kaya tıkacı: yanındaki kayayla aynı derin toprak, tırmanılmaz katı duvar. Kenar süsü
+            /// almaz (RockMass değil: süsleri yıkılınca havada kalırdı). Nesnesi döner, kapatılınca görseli ve çarpışması gider.
+            /// </summary>
+            public GameObject Plug(float xMin, float xMax, float yMin, float yMax)
+            {
+                xMin += OriginX;
+                xMax += OriginX;
+                var size = new Vector2(xMax - xMin, yMax - yMin);
+                SpriteRenderer sr = TiledArt(geometry, Name("Tikac"), LayerArt(DeepArt), new Vector2((xMin + xMax) / 2f, yMax), size, 2);
+                sr.gameObject.layer = LayerMask.NameToLayer("Default");
+                var col = sr.gameObject.AddComponent<BoxCollider2D>();
+                col.size = size;
+                col.offset = new Vector2(0f, -size.y / 2f);
+                sr.gameObject.AddComponent<NoClimbSurface>();
+                return sr.gameObject;
+            }
+
+            /// <summary>Görünmez düşüş bölgesi: top'un altına düşen uçuruma düşmüş sayılır (can yakar, checkpoint'e döner).
+            /// Uçurum karanlığı çizilmez: arka plan görünür kalır.</summary>
+            public void FallZone(float xMin, float xMax, float top) =>
+                PitKillZone(xMin + OriginX, xMax + OriginX, top + 4.5f);
+
+            /// <summary>Dipsiz görünen kuyu: uçurum karanlığı çizilir, öldürme bölgesi yok (düşen killY'de ölür).
+            /// İçinde başka yer (halatın indiği baca) olan derin boşluklar için.</summary>
+            public void OpenPit(float xMin, float xMax, float top) => Pit(xMin + OriginX, xMax + OriginX, top, -35);
+
+            /// <summary>
+            /// Halat hattı (Zipline): kanca noktaları a (üst uç) ve b arasında gergin halat. Gila'nın kuyruğu kanca olur.
+            /// Halat şeridi (tools/gemini_halat_isle.py halat_ip) iki uç arasında döndürülüp tekrar eder. İki ucu da
+            /// halatın bağlandığı kazıkta; kazık yalnız yere/kayaya bağlanan uçta çizilir (havada asılı ip yok).
+            /// Menzil kontrolünde halat, boyunca kayılan bir asansör gibi sayılır.
+            /// </summary>
+            public void Zipline(float x0, float y0, float x1, float y1, bool anchorStart, bool anchorEnd)
+            {
+                Vector2 a = new Vector2(x0 + OriginX, y0), b = new Vector2(x1 + OriginX, y1);
+                var go = new GameObject(Name("HalatHatti"));
+                go.transform.SetParent(actors);
+                go.transform.position = (a + b) / 2f;
+                go.AddComponent<DesertGecko.Environment.Zipline>().Configure(a, b, Audio("horoz_kurma"));
+
+                Sprite rope = TestSceneBuilder.Prop("halat_ip");
+                var sr = new GameObject("Halat").AddComponent<SpriteRenderer>();
+                sr.transform.SetParent(go.transform, false);
+                sr.sprite = rope;
+                sr.drawMode = SpriteDrawMode.Tiled;
+                sr.size = new Vector2(Vector2.Distance(a, b) + 0.2f, rope.bounds.size.y);
+                sr.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg);
+                sr.sortingOrder = 9; // Gila'nın (10, 11) arkasında: kuyruk halatın önünden sarılır
+                if (InCave)
+                    sr.color = CaveTint;
+
+                if (anchorStart)
+                    RopeAnchor(a, 1);
+                if (anchorEnd)
+                    RopeAnchor(b, -1);
+                float lo = Mathf.Min(a.y, b.y) - DesertGecko.Environment.Zipline.HookHeight;
+                platforms.Add((Mathf.Min(a.x, b.x), Mathf.Max(a.x, b.x), lo));
+                lifts.Add((Mathf.Min(a.x, b.x), Mathf.Max(a.x, b.x), lo));
+            }
+
+            // Halatın bağlandığı kazık (halat_kazik: solda kaya, sağa uzanan kiriş, düğüm kirişin ortasında).
+            // toward: halatın uzandığı yön (kazık halata bakar).
+            void RopeAnchor(Vector2 at, int toward)
+            {
+                Sprite s = TestSceneBuilder.Prop("halat_kazik");
+                var sr = new GameObject(Name("HalatKazigi")).AddComponent<SpriteRenderer>();
+                sr.transform.SetParent(decor);
+                // Düğüm görselin ortasında, alt orta pivotun ~yarım boy üstünde: düğüm halatın ucuna otursun.
+                sr.transform.position = at - new Vector2(-toward * s.bounds.size.x * 0.12f, s.bounds.size.y * 0.5f);
+                sr.sprite = s;
+                sr.flipX = toward < 0;
+                sr.sortingOrder = 8;
+                if (InCave)
+                    sr.color = CaveTint;
+            }
+
+            /// <summary>
+            /// Dümen çarklı buhar vanası (SteamValve): duvara vidalı yuva, üstünde dille çevrilen dümen, yanında
+            /// kırmızı yanıp sönen lamba (açılınca yeşil). x, y: çarkın merkezi. wallSide: yaslandığı duvar (-1 sol,
+            /// 1 sağ); lamba duvardan uzak yana konur.
+            /// </summary>
+            public SteamValve HelmValve(float x, float y, int wallSide)
+            {
+                var go = new GameObject(Name("DumenVana")) { layer = LayerMask.NameToLayer("Default") };
+                go.transform.SetParent(actors);
+                go.transform.position = new Vector3(x + OriginX, y, 0f);
+                var box = go.AddComponent<BoxCollider2D>();
+                box.isTrigger = true;
+                box.size = new Vector2(1f, 1f);
+
+                // Dikey boru ve vana gövdesi (tools/gemini_halat_isle.py vana_govde): gövdenin şişkin ortası çarkın
+                // arkasında. Boy 1.5 birim: 1.5 aralıklı iki vana tek bir boru gibi birleşir.
+                Sprite bodyArt = TestSceneBuilder.Prop("vana_govde");
+                if (bodyArt != null)
+                {
+                    var body = new GameObject("Govde").AddComponent<SpriteRenderer>();
+                    body.transform.SetParent(go.transform, false);
+                    body.transform.localPosition = new Vector3(0f, -bodyArt.bounds.size.y * 0.48f, 0f);
+                    body.sprite = bodyArt;
+                    body.sortingOrder = 4;
+                }
+                // Dümen: ortadan pivotlu (SpriteImportRules), kendi merkezinde döner
+                var wheel = new GameObject("Dumen").AddComponent<SpriteRenderer>();
+                wheel.transform.SetParent(go.transform, false);
+                wheel.sprite = TestSceneBuilder.Prop("vana_dumen");
+                wheel.sortingOrder = 5;
+
+                var lamp = new GameObject("Lamba").AddComponent<SpriteRenderer>();
+                lamp.transform.SetParent(go.transform, false);
+                lamp.transform.localPosition = new Vector3(-wallSide * 0.75f, 0.35f, 0f);
+                lamp.sprite = TestSceneBuilder.Prop("asansor_lamba_kirmizi");
+                lamp.sortingOrder = 6;
+
+                var valve = go.AddComponent<SteamValve>();
+                var so = new SerializedObject(valve);
+                so.FindProperty("wheel").objectReferenceValue = wheel;
+                so.FindProperty("lamp").objectReferenceValue = lamp;
+                so.FindProperty("lampRed").objectReferenceValue = TestSceneBuilder.Prop("asansor_lamba_kirmizi");
+                so.FindProperty("lampGreen").objectReferenceValue = TestSceneBuilder.Prop("asansor_lamba_yesil");
+                so.FindProperty("lampOff").objectReferenceValue = TestSceneBuilder.Prop("asansor_lamba_sonuk");
+                so.FindProperty("hint").objectReferenceValue = LeverHint(go.transform, 1.1f);
+                so.FindProperty("turnSound").objectReferenceValue = Audio("horoz_kurma");
+                so.FindProperty("openSound").objectReferenceValue = Audio("siber_isinma");
+                so.ApplyModifiedPropertiesWithoutUndo();
+                return valve;
+            }
+
+            /// <summary>
+            /// Çıkmaz sokağın işareti: tavandan yere inen sağlam boru, tepesinde yeşil yanan lamba ("bu hat sağlam,
+            /// burada iş yok"). Lamba hafifçe ışık saçar.
+            /// </summary>
+            public void DeadEndPipe(float x, float floorY, float ceilingY)
+            {
+                PipeUp(x, floorY, ceilingY);
+                var lamp = new GameObject(Name("CikmazLamba")).AddComponent<SpriteRenderer>();
+                lamp.transform.SetParent(decor);
+                lamp.transform.position = new Vector3(x + OriginX + 0.32f, ceilingY - 0.75f, 0f);
+                lamp.sprite = TestSceneBuilder.Prop("asansor_lamba_yesil");
+                lamp.sortingOrder = PipeOrder + 3;
+                // Işık yok: labirentin toprak örtüsüne vurup çıkmazın yerini uzaktan ele verirdi
+            }
+
+            /// <summary>
+            /// Labirentin örtüsü ve karanlığı (MazeFog): zones (yerel x, dünya y). Dışarıdan her bölge tek parça, yanındaki
+            /// kayayla aynı toprakla örtülü. İçeride örtü kalkar, bölgeyi koyu karanlık kaplar; Gila'nın etrafında küçük,
+            /// kenarı yumuşak bir ışık deliği ve sıcak parıltı. radius: ışığın yarıçapı.
+            /// </summary>
+            public void MazeFog(Rect[] zones, float radius)
+            {
+                // Sıralar: parıltı 8, yumuşak kenar 29, karanlık 30, toprak örtü 31 (dışarıdan en önde).
+                const int edgeOrder = 29, darkOrder = 30, soilOrder = 31;
+                var root = new GameObject(Name("LabirentOrtusu"));
+                root.transform.SetParent(actors);
+                glowSprite = glowSprite != null ? glowSprite : PlaceholderArt.Glow();
+                Sprite soil = LayerArt(DeepArt);
+                var dark = new Color(0.07f, 0.045f, 0.035f, 0.97f);
+                Vector2 unit = ctx.Solid.bounds.size;
+
+                var areas = new Rect[zones.Length];
+                var soilCovers = new SpriteRenderer[zones.Length];
+                var darkness = new SpriteRenderer[zones.Length];
+                for (int i = 0; i < zones.Length; i++)
+                {
+                    Rect r = zones[i];
+                    r.x += OriginX;
+                    areas[i] = r;
+                    soilCovers[i] = TiledArt(root.transform, $"Toprak{i}", soil, new Vector2(r.center.x, r.yMax), r.size, soilOrder);
+                    var d = new GameObject($"Karanlik{i}").AddComponent<SpriteRenderer>();
+                    d.transform.SetParent(root.transform);
+                    d.sprite = ctx.Solid;
+                    d.color = dark;
+                    d.transform.position = r.center;
+                    d.transform.localScale = new Vector3(r.width / unit.x, r.height / unit.y, 1f);
+                    d.sortingOrder = darkOrder;
+                    d.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+                    darkness[i] = d;
+                }
+
+                var mask = new GameObject("IsikDeligi").AddComponent<SpriteMask>();
+                mask.transform.SetParent(root.transform);
+                mask.alphaCutoff = 0.5f;
+                var edge = new GameObject("YumusakKenar").AddComponent<SpriteRenderer>();
+                edge.transform.SetParent(root.transform);
+                edge.sortingOrder = edgeOrder;
+                var warm = new GameObject("Parilti").AddComponent<SpriteRenderer>();
+                warm.transform.SetParent(root.transform);
+                warm.sprite = glowSprite;
+                warm.color = new Color(1f, 0.78f, 0.45f, 0.22f);
+                warm.transform.localScale = Vector3.one * (radius * 1.8f / glowSprite.bounds.size.x);
+                warm.sortingOrder = 8;
+                root.AddComponent<MazeFog>().Configure(areas, soilCovers, darkness, mask, edge, warm, radius);
+            }
             /// <summary>Yerde buruşuk not: dille (J) açılır, oyun durur, ekranın ortasında okunur (bilmece ipuçları).
             /// Yakında düşman varken açılmaz.</summary>
-            public void Note(float x, float groundTop, string text)
+            public NotePickup Note(float x, float groundTop, string text)
             {
                 var go = new GameObject(Name("Not")) { layer = LayerMask.NameToLayer("Default") };
                 go.transform.SetParent(actors);
@@ -4557,7 +4921,81 @@ namespace DesertGecko.EditorTools
                 so.FindProperty("openSound").objectReferenceValue = Audio("sandik_acilma");
                 so.ApplyModifiedPropertiesWithoutUndo();
                 occupied.Add((x + OriginX, 0.6f));
+                return note;
             }
+
+            /// <summary>
+            /// Yerdeki gizli tahta kapak (TrapDoor): x0..x1 arası delik, menteşe sağ uçta. Yol zemini tek parçadır (kapağın
+            /// ayrı çarpışması yok: birleşim yerinde Gila da düşmanlar da takılırdı); kapak açılınca Gila deliğin üstündeyken
+            /// zemin onu tutmaz. Not okunana kadar kapak görünmez (düz zemin); okununca belirir, dille halkasından kaldırılır.
+            /// Delik ancak kapak kalkınca görünür. Çağrılmadan önce zemin (CarvedRock) kurulmuş olmalı.
+            /// </summary>
+            public void TrapDoor(float x0, float x1, float floorY, float holeDepth, NotePickup note)
+            {
+                float wx0 = x0 + OriginX, wx1 = x1 + OriginX, width = wx1 - wx0;
+                var root = new GameObject(Name("Kapak")) { layer = LayerMask.NameToLayer("Default") };
+                root.transform.SetParent(actors);
+                root.transform.position = new Vector3((wx0 + wx1) / 2f, floorY, 0f);
+                var trigger = root.AddComponent<BoxCollider2D>();
+                trigger.isTrigger = true;
+                trigger.size = new Vector2(width, 1.2f);
+                trigger.offset = new Vector2(0f, 0.5f);
+
+                // Kapağın oturduğu tek parça yol zemini: deliğin ortasının hemen altındaki zemin çarpışması
+                var probe = new Vector2((wx0 + wx1) / 2f, floorY - 0.3f);
+                BoxCollider2D floor = geometry.GetComponentsInChildren<BoxCollider2D>()
+                    .Where(c => c.gameObject.layer == ctx.GroundLayer && !c.isTrigger)
+                    .FirstOrDefault(c =>
+                    {
+                        Vector2 center = (Vector2)c.transform.position + c.offset;
+                        return Mathf.Abs(probe.x - center.x) <= c.size.x / 2f && Mathf.Abs(probe.y - center.y) <= c.size.y / 2f;
+                    });
+                if (floor == null)
+                    Debug.LogWarning("[DesertGecko] Kapağın altında yol zemini bulunamadı.");
+
+                // Kapak kalkınca görünen delik: zeminin görselinin önünde karanlık
+                var hole = new GameObject("Delik").AddComponent<SpriteRenderer>();
+                hole.transform.SetParent(root.transform);
+                hole.sprite = ctx.Solid;
+                hole.color = new Color32(0x14, 0x09, 0x07, 0xFF);
+                Vector2 unit = ctx.Solid.bounds.size;
+                hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY - holeDepth / 2f + 0.05f);
+                hole.transform.localScale = new Vector3((width - 0.1f) / unit.x, (holeDepth + 0.1f) / unit.y, 1f);
+                hole.sortingOrder = 3;
+
+                // Menteşe sağ uçta; kapak görseli (menteşesi solda çizilmiş) aynalanıp onun soluna uzanır
+                var hinge = new GameObject("Mentese").transform;
+                hinge.SetParent(root.transform, false);
+                hinge.position = new Vector3(wx1 - 0.1f, floorY - 0.12f, 0f);
+                Sprite art = TestSceneBuilder.Prop("yer_kapak");
+                var board = new GameObject("Kapak").AddComponent<SpriteRenderer>();
+                board.transform.SetParent(hinge, false);
+                board.sprite = art;
+                board.flipX = true;
+                board.sortingOrder = 4;
+                float artW = art != null ? art.bounds.size.x : width, artH = art != null ? art.bounds.size.y : 0.3f;
+                board.transform.localPosition = new Vector3(-artW / 2f + 0.1f, -0.02f, 0f);
+
+                var door = root.AddComponent<DesertGecko.Environment.TrapDoor>();
+                var so = new SerializedObject(door);
+                so.FindProperty("hinge").objectReferenceValue = hinge;
+                so.FindProperty("floor").objectReferenceValue = floor;
+                so.FindProperty("holeRange").vector2Value = new Vector2(wx0, wx1);
+                so.FindProperty("holeOpen").objectReferenceValue = hole.gameObject;
+                // Halka kapağın yakın (sol) ucunda, üstünde (tools/gemini_halat_isle.py yer_kapak)
+                so.FindProperty("handleOffset").vector2Value = new Vector2(-artW * KapakHalkaX + 0.1f, artH * 0.9f);
+                so.FindProperty("hint").objectReferenceValue = LeverHint(root.transform, 1.6f);
+                so.FindProperty("pullSound").objectReferenceValue = Audio("horoz_kurma");
+                so.FindProperty("creakSound").objectReferenceValue = Audio("kapi_zincir");
+                so.FindProperty("slamSound").objectReferenceValue = Audio("kapi_carpma");
+                so.FindProperty("revealSound").objectReferenceValue = Audio("tambur_tik");
+                so.FindProperty("requiredNote").objectReferenceValue = note;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                occupied.Add(((wx0 + wx1) / 2f, width / 2f));
+            }
+
+            // yer_kapak görselinde halkanın menteşeden uzaklığı (genişliğe oran): halka karşı uçta
+            const float KapakHalkaX = 0.86f;
 
             // Kafesin halatı tavana kadar uzansın: kafes görselinde kısa kesilmiş.
             void Rope(Transform cage, string sprite = "tahta_kafes")
@@ -4762,7 +5200,9 @@ namespace DesertGecko.EditorTools
             }
 
             /// <summary>Sıcak hava sütunu. flowY: menzil kontrolünde sütunun sayıldığı yükseklik.</summary>
-            public void Thermal(float xMin, float xMax, float yMin, float yMax, float flowY, float lift = 6f)
+            readonly HashSet<(float, float, float, float)> carvedSlabs = new HashSet<(float, float, float, float)>();
+
+            public GameObject Thermal(float xMin, float xMax, float yMin, float yMax, float flowY, float lift = 6f)
             {
                 xMin += OriginX;
                 xMax += OriginX;
@@ -4772,6 +5212,50 @@ namespace DesertGecko.EditorTools
                 go.AddComponent<BoxCollider2D>();
                 go.AddComponent<Thermal>().Configure(new Vector2(xMax - xMin, yMax - yMin), lift, ctx.Solid);
                 platforms.Add((xMin, xMax, flowY));
+                return go;
+            }
+
+            /// <summary>
+            /// Oyulmuş kaya bloğu (labirent): bounds'un tamamı kaya, open dikdörtgenleri boş koridor. Kaya, yarım
+            /// birimlik ızgarada en büyük dikdörtgenlere bölünüp Slab olarak kurulur (zemin katmanı: üstünde yürünür,
+            /// yanına yapışılıp tırmanılır). noClimbBelowX: bu x'in solundaki kaya parçalarına yapışılmaz (dış duvar).
+            /// Koordinatlar yerel x, dünya y.
+            /// </summary>
+            public void CarvedRock(Rect bounds, Rect[] open, float noClimbBelowX)
+            {
+                const float cell = 0.5f;
+                int w = Mathf.RoundToInt(bounds.width / cell), h = Mathf.RoundToInt(bounds.height / cell);
+                var solid = new bool[w, h];
+                for (int i = 0; i < w; i++)
+                    for (int j = 0; j < h; j++)
+                    {
+                        var c = new Vector2(bounds.xMin + (i + 0.5f) * cell, bounds.yMin + (j + 0.5f) * cell);
+                        solid[i, j] = !open.Any(r => r.Contains(c));
+                    }
+                bool Open(int i, int j) => i >= 0 && i < w && j >= 0 && j < h && !solid[i, j];
+                // Yukarıdan aşağı, soldan sağa en büyük dikdörtgenler
+                var used = new bool[w, h];
+                for (int j = h - 1; j >= 0; j--)
+                    for (int i = 0; i < w; i++)
+                    {
+                        if (!solid[i, j] || used[i, j])
+                            continue;
+                        int i1 = i;
+                        while (i1 + 1 < w && solid[i1 + 1, j] && !used[i1 + 1, j])
+                            i1++;
+                        int j0 = j;
+                        while (j0 - 1 >= 0 && Enumerable.Range(i, i1 - i + 1).All(k => solid[k, j0 - 1] && !used[k, j0 - 1]))
+                            j0--;
+                        for (int a = i; a <= i1; a++)
+                            for (int b = j0; b <= j; b++)
+                                used[a, b] = true;
+                        float x0 = bounds.xMin + i * cell, x1 = bounds.xMin + (i1 + 1) * cell;
+                        float top = bounds.yMin + (j + 1) * cell, bottom = bounds.yMin + j0 * cell;
+                        bool openBelow = Enumerable.Range(i, i1 - i + 1).Any(k => Open(k, j0 - 1));
+                        bool openAbove = Enumerable.Range(i, i1 - i + 1).Any(k => Open(k, j + 1));
+                        Slab(x0, x1, top, top - bottom, fringe: openBelow, climbable: x0 >= noClimbBelowX, surface: openAbove);
+                        carvedSlabs.Add(slabs[slabs.Count - 1]);
+                    }
             }
 
             /// <summary>
@@ -5125,12 +5609,20 @@ namespace DesertGecko.EditorTools
             public GameObject Snake(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Rattlesnake, actors, Name("Yilan"), x + OriginX, groundTop);
             public void Bug(float x, float y) => CombatSetupBuilder.Place(ctx.Combat.Bug, actors, Name("Bocek"), x + OriginX, y);
             public void Crystal(float x, float y) => CombatSetupBuilder.Place(ctx.Combat.Crystal, actors, Name("Kristal"), x + OriginX, y);
-            public void Checkpoint(float x, float groundTop)
+            /// <param name="reach">Checkpoint'i yakan sütunun boyu. Normalde uzun (üstünden atlayan da alsın); üstünde
+            /// başka bir kat varsa (Göçük galerisinin iskelesi) kısaltılır: üst kattan geçen alt kattakini yakmasın.</param>
+            public void Checkpoint(float x, float groundTop, float reach = 12f)
             {
                 x += OriginX;
                 checkpoints.Add(x);
                 occupied.Add((x, 1f));
-                CombatSetupBuilder.Place(ctx.Combat.Checkpoint, actors, Name("Checkpoint"), x, groundTop);
+                GameObject cp = CombatSetupBuilder.Place(ctx.Combat.Checkpoint, actors, Name("Checkpoint"), x, groundTop);
+                var col = cp.GetComponent<BoxCollider2D>();
+                if (col != null && !Mathf.Approximately(reach, col.size.y))
+                {
+                    col.size = new Vector2(col.size.x, reach);
+                    col.offset = new Vector2(col.offset.x, reach / 2f);
+                }
             }
 
             public void CrystalLine(float x, float y, int n, float spacing, bool vertical = false)
@@ -5155,7 +5647,7 @@ namespace DesertGecko.EditorTools
             /// sag_yukari; "sol" ile başlayanlar sağdakinin aynası (sol, sol_asagi, sol_yukari). Oyuncuya yolu gösterir.
             /// </summary>
             /// <param name="order">çizim sırası; duvara çakılan tabela kayanın (2) önünde kalsın diye büyük verilir.</param>
-            public void ArrowSign(float x, float groundTop, string dir, int order = 0)
+            public GameObject ArrowSign(float x, float groundTop, string dir, int order = 0)
             {
                 bool left = dir.StartsWith("sol");
                 string art = "yon_oku_" + (left ? "sag" + dir.Substring(3) : dir);
@@ -5163,7 +5655,7 @@ namespace DesertGecko.EditorTools
                 if (s == null)
                 {
                     Debug.LogWarning($"[DesertGecko] Yön tabelası görseli yok: {art} (python tools/gemini_yon_oku_isle.py)");
-                    return;
+                    return null;
                 }
                 float wx = x + OriginX;
                 var sr = new GameObject(Name("YonOku")).AddComponent<SpriteRenderer>();
@@ -5175,6 +5667,22 @@ namespace DesertGecko.EditorTools
                 if (InCave)
                     sr.color = CaveTint;
                 occupied.Add((wx, s.bounds.size.x / 2f));
+                return sr.gameObject;
+            }
+
+            /// <summary>
+            /// Vanalar açılınca yanan çıkış oku: yeşil ışıklı yön tabelası, başta kapalı (SteamLine açar). Labirentin
+            /// loş perdesinin (9) önünde durur.
+            /// </summary>
+            public GameObject ExitArrow(float x, float groundTop, string dir)
+            {
+                GameObject arrow = ArrowSign(x, groundTop, dir, 12);
+                if (arrow == null)
+                    return null;
+                arrow.GetComponent<SpriteRenderer>().color = Color.white;
+                PointLight(arrow.transform, (Vector2)arrow.transform.position + Vector2.up * 0.8f, new Color(0.4f, 1f, 0.5f), 2.4f, 1.1f, 0.2f);
+                arrow.SetActive(false);
+                return arrow;
             }
 
             /// <summary>

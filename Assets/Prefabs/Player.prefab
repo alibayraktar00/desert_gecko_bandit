@@ -238,6 +238,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 959e17dee3d1c9645bdb09860e2d5c74, type: 3}
   - {fileID: 21300000, guid: fea77547baf52b546a50ab2ff9f42da1, type: 3}
   wallFps: 8
+  rideFrames:
+  - {fileID: 21300000, guid: 0a2f0d573543f9648bee7c90b8ef5f40, type: 3}
+  rideFps: 10
   apexVelocityRange: 2.5
   tailVariants:
   - full: {fileID: 21300000, guid: d19a68e79cc26594ab3e8fe863c21050, type: 3}
@@ -703,6 +706,8 @@ MonoBehaviour:
   swingReelSpeed: 8
   swingReleaseBoost: {x: 0.8, y: 3}
   swingAttachOffset: {x: 0, y: 0.6}
+  rideReleaseJumpHeight: 2.8
+  rideRelatchDelay: 0.35
   groundMask:
     serializedVersion: 2
     m_Bits: 64

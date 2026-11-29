@@ -12,7 +12,7 @@ namespace DesertGecko.Player
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(PlayerInputReader))]
     public class PlayerController : MonoBehaviour
     {
-        public enum MoveState { Grounded, Airborne, WallCling, Gliding, Swinging }
+        public enum MoveState { Grounded, Airborne, WallCling, Gliding, Swinging, Riding }
 
         [Header("Koşma")]
         [SerializeField] float runSpeed = 5.5f;
@@ -60,6 +60,11 @@ namespace DesertGecko.Player
         [SerializeField] Vector2 swingReleaseBoost = new Vector2(0.8f, 3f);
         [SerializeField] Vector2 swingAttachOffset = new Vector2(0f, 0.6f);
 
+        [Header("Halat hattı (kuyrukla kayma)")]
+        [Tooltip("Halattan zıplayınca verilen yükseklik (yerden zıplamayla aynı); ardından çift zıplama da kalır")]
+        [SerializeField] float rideReleaseJumpHeight = 2.8f;
+        [Tooltip("Bırakılan halata bu süre geri takılınmaz")]
+        [SerializeField] float rideRelatchDelay = 0.35f;
         [Header("Algılama")]
         [SerializeField] LayerMask groundMask;
         [SerializeField] float probeDepth = 0.06f;
@@ -79,6 +84,9 @@ namespace DesertGecko.Player
         /// <summary>Kuyruk fırlatılınca false olur. Kuyruk yokken çift zıplama zayıflar ve süzülme olmaz.</summary>
         public bool HasTail { get; set; } = true;
 
+        /// <summary>Zemin sayılmayan çarpışma (açık kapağın deliği: yol zemini tek parça, delikte yok sayılır).</summary>
+        public Collider2D IgnoredGround { get; set; }
+
         /// <summary>Saldırı gibi durumlarda hareketi geçici olarak kilitlemek için.</summary>
         public bool MovementLocked { get; set; }
 
@@ -90,6 +98,9 @@ namespace DesertGecko.Player
         public bool IsGrounded => State == MoveState.Grounded;
         public bool IsSwinging => State == MoveState.Swinging;
         public Transform SwingAnchor => swingAnchor;
+        public bool IsRiding => State == MoveState.Riding;
+        /// <summary>Kuyruğun takılı olduğu halat (kayarken); yoksa null.</summary>
+        public Zipline RideLine => rideLine;
 
         public event Action Jumped;
         public event Action DoubleJumped;
@@ -129,6 +140,9 @@ namespace DesertGecko.Player
         float swingLength, swingTargetLength;
         Vector2 swingVelocity;
         bool carryMomentum; // savrulma hızı havada koşu hızına düşürülmesin
+
+        Zipline rideLine, lastRideLine;
+        float rideDistance, rideSpeed, rideReleasedAt = float.NegativeInfinity;
 
         readonly Collider2D[] probeHits = new Collider2D[8];
         readonly RaycastHit2D[] castHits = new RaycastHit2D[8];
@@ -171,6 +185,11 @@ namespace DesertGecko.Player
             if (State == MoveState.Swinging)
             {
                 Swing();
+                return;
+            }
+            if (State == MoveState.Riding)
+            {
+                Ride();
                 return;
             }
             UpdateState();
@@ -273,11 +292,112 @@ namespace DesertGecko.Player
                 FacingDirection = input.Move.x > 0f ? 1 : -1;
         }
 
+        // --- Halat hattı: kuyruk halata kanca gibi takılır, Gila halat boyunca kayar ---
+
+        static readonly Vector2 HookOffset = new Vector2(0f, Zipline.HookHeight);
+
+        /// <summary>
+        /// Havadaki Gila'nın kuyruğu halata takılır (Zipline çağırır). distance: halatın başından takıldığı yere uzaklık.
+        /// Kuyruk fırlatılmışsa (kanca yok) ya da az önce aynı halattan bırakıldıysa takılmaz.
+        /// </summary>
+        public bool TryBeginRide(Zipline line, float distance)
+        {
+            if (State == MoveState.Riding || State == MoveState.Swinging || State == MoveState.WallCling || !HasTail || Frozen)
+                return false;
+            if (line == lastRideLine && Time.time < rideReleasedAt + rideRelatchDelay)
+                return false;
+            rideLine = line;
+            rideDistance = distance;
+            // Düşerken takılınca hızın halat yönündeki payı korunur: halattan halata akış kesilmesin.
+            rideSpeed = Mathf.Clamp(Vector2.Dot(body.linearVelocity, line.Direction), line.MinSpeed, line.MaxSpeed);
+            State = MoveState.Riding;
+            carryMomentum = false;
+            airJumpsLeft = 1;
+            rising = jumpCut = false;
+            lastJumpPressTime = float.NegativeInfinity;
+            lastGroundedTime = float.NegativeInfinity;
+            body.gravityScale = 0f;
+            line.NotifyLatched(this);
+            return true;
+        }
+
+        void Ride()
+        {
+            if (rideLine == null || !rideLine.isActiveAndEnabled)
+            {
+                EndRide(false, false);
+                return;
+            }
+            // Space zıplayarak, S düşerek bırakır.
+            if (Time.time - lastJumpPressTime <= jumpBufferTime)
+            {
+                lastJumpPressTime = float.NegativeInfinity;
+                EndRide(true, false);
+                return;
+            }
+            if (!MovementLocked && input.Move.y < -0.6f)
+            {
+                EndRide(false, false);
+                return;
+            }
+
+            float dt = Time.fixedDeltaTime;
+            rideSpeed = Mathf.Min(rideLine.MaxSpeed, rideSpeed + rideLine.Acceleration * dt);
+            rideDistance += rideSpeed * dt;
+            if (rideDistance >= rideLine.Length)
+            {
+                // Halatın ucu: hızıyla savrulur. Kısa bir an zıplama hâlâ geçerli (halatın coyote süresi).
+                rideDistance = rideLine.Length;
+                EndRide(false, true);
+                return;
+            }
+            Vector2 target = rideLine.PointAt(rideDistance) - HookOffset;
+            body.gravityScale = 0f;
+            body.linearVelocity = (target - body.position) / dt;
+            FacingDirection = rideLine.Direction.x >= 0f ? 1 : -1;
+        }
+
+        /// <param name="jump">Zıplayarak bıraktı: yukarı itiş, çift zıplama yine kalır.</param>
+        /// <param name="reachedEnd">Halatın ucuna geldi: kısa süre zıplama hakkı kalır.</param>
+        void EndRide(bool jump, bool reachedEnd)
+        {
+            if (State != MoveState.Riding)
+                return;
+            Zipline line = rideLine;
+            Vector2 v = line != null ? line.Direction * rideSpeed : body.linearVelocity;
+            if (line != null)
+                line.NotifyReleased(this);
+            lastRideLine = line;
+            rideLine = null;
+            rideReleasedAt = Time.time;
+            State = MoveState.Airborne;
+            body.gravityScale = baseGravityScale;
+            airJumpsLeft = 1;
+            carryMomentum = true;
+            if (jump)
+            {
+                float gravity = Mathf.Abs(Physics2D.gravity.y) * baseGravityScale;
+                v.y = Mathf.Max(v.y, 0f) + Mathf.Sqrt(2f * gravity * rideReleaseJumpHeight * JumpMultiplier);
+                StartRise();
+                Jumped?.Invoke();
+            }
+            else if (reachedEnd)
+            {
+                lastGroundedTime = Time.time; // coyote: uçtan hemen sonra basılan Space tam zıplama verir
+            }
+            body.linearVelocity = v;
+        }
+
+        /// <summary>Dışarıdan halattan düşürme (çarpma, ölüm, ışınlanma).</summary>
+        public void DropFromRide() => EndRide(false, false);
+
         /// <summary>Gayzer gibi dışarıdan fırlatma: yukarı hız verir, çift zıplamayı yeniler.</summary>
         public void Launch(float upwardSpeed)
         {
             if (State == MoveState.Swinging)
                 swingAnchor = null;
+            if (State == MoveState.Riding)
+                EndRide(false, false);
             Vector2 v = body.linearVelocity;
             if (v.y >= upwardSpeed)
                 return;
@@ -329,6 +449,8 @@ namespace DesertGecko.Player
             for (int i = 0; i < count; i++)
             {
                 Collider2D hit = probeHits[i];
+                if (hit == IgnoredGround)
+                    continue;
                 if (!IsOneWay(hit))
                 {
                     groundContact = true;
@@ -374,7 +496,7 @@ namespace DesertGecko.Player
         {
             int count = Physics2D.OverlapBox(center, size, 0f, GroundFilter, probeHits);
             for (int i = 0; i < count; i++)
-                if (!IsOneWay(probeHits[i]))
+                if (!IsOneWay(probeHits[i]) && probeHits[i] != IgnoredGround)
                     return true;
             return false;
         }
@@ -653,6 +775,7 @@ namespace DesertGecko.Player
         public void Teleport(Vector2 position)
         {
             swingAnchor = null;
+            EndRide(false, false);
             carryMomentum = false;
             body.position = position;
             transform.position = position;
@@ -664,6 +787,7 @@ namespace DesertGecko.Player
         public void Knockback(Vector2 velocity, float controlLock)
         {
             swingAnchor = null;
+            EndRide(false, false);
             carryMomentum = false;
             body.linearVelocity = velocity;
             controlLockUntil = Time.time + controlLock;
@@ -679,6 +803,8 @@ namespace DesertGecko.Player
             get => !body.simulated;
             set
             {
+                if (value)
+                    EndRide(false, false);
                 body.simulated = !value;
                 if (value)
                     body.linearVelocity = Vector2.zero;

@@ -382,7 +382,7 @@ namespace DesertGecko.Player
         /// <summary>Geri tepme: Gila atışın tersine itilir. Havada küçük bir hız kazancı olarak da kullanılabilir.</summary>
         void Kick(Vector2 direction)
         {
-            if (controller.State == PlayerController.MoveState.WallCling || controller.IsSwinging)
+            if (controller.State == PlayerController.MoveState.WallCling || controller.IsSwinging || controller.IsRiding)
                 return;
             Vector2 push = -direction * Current.Recoil;
             Vector2 velocity = new Vector2(push.x, controller.IsGrounded ? Mathf.Max(push.y, 1.5f) : push.y + 1f);
@@ -528,6 +528,7 @@ namespace DesertGecko.Player
         /// <summary>Duvarda ve dilde sallanırken silah çizilmez: o karelerde yumruk başka yerde.</summary>
         bool ShowsArm() =>
             controller.State != PlayerController.MoveState.WallCling && controller.State != PlayerController.MoveState.Swinging
+            && controller.State != PlayerController.MoveState.Riding
             && (visual == null || !visual.PoseOverridden);
     }
 }

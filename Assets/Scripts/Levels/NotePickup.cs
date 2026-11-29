@@ -56,6 +56,10 @@ namespace DesertGecko.Levels
 
         public bool IsAlive => true; // her zaman yeniden okunur
 
+        /// <summary>Not en az bir kez okunup kapatıldı (bilmecenin sonraki adımı buna bağlanabilir: gizli kapak).</summary>
+        public bool HasBeenRead { get; private set; }
+        public event System.Action Read;
+
         void Awake()
         {
             GetComponent<BoxCollider2D>().isTrigger = true;
@@ -153,6 +157,11 @@ namespace DesertGecko.Levels
                         overlay.SetActive(false);
                         Time.timeScale = 1f;
                         SetState(State.Closed);
+                        if (!HasBeenRead)
+                        {
+                            HasBeenRead = true;
+                            Read?.Invoke();
+                        }
                     }
                     break;
             }

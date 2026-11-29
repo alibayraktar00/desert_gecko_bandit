@@ -131,7 +131,12 @@ namespace DesertGecko.Environment
                     if (health != null)
                     {
                         hitPlayer = true;
-                        health.TakeDamage(new DamageInfo(damage, new Vector2(health.transform.position.x >= center.x ? 1f : -1f, 0f), DamageKind.Hazard));
+                        float side = health.transform.position.x >= center.x ? 1f : -1f;
+                        health.TakeDamage(new DamageInfo(damage, new Vector2(side, 0f), DamageKind.Hazard));
+                        // Halkada sallanan çarpınca dil kopar, aşağıdaki lava düşer (kozanın asıl tehlikesi bu)
+                        var swinger = health.GetComponent<PlayerController>();
+                        if (swinger != null && swinger.IsSwinging)
+                            swinger.Knockback(new Vector2(side * 1.5f, -4f), 0.5f);
                         PixelBurst.Spawn(center, new Color32(0xC8, 0x5A, 0x28, 0xFF), 8, 4f, 0.4f);
                     }
                 }

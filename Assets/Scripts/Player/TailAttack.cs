@@ -62,7 +62,8 @@ namespace DesertGecko.Player
         /// <returns>Kuyruk fırlatıldıysa true.</returns>
         public bool TryThrow()
         {
-            if (projectilePrefab == null || !controller.HasTail || controller.MovementLocked || !health.IsAlive)
+            // Halatta kayarken kuyruk kancadır: fırlatılamaz.
+            if (projectilePrefab == null || !controller.HasTail || controller.MovementLocked || controller.IsRiding || !health.IsAlive)
                 return false;
 
             // Duvara yapışıkken yüz duvara dönük; kuyruğu duvardan uzağa at.

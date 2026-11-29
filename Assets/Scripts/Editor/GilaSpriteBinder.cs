@@ -55,6 +55,7 @@ namespace DesertGecko.EditorTools
                 SetFrames(so, "runFrames", LoadFrames("run"));
                 SetFrames(so, "glideFrames", LoadFrames("glide"));
                 SetFrames(so, "wallFrames", LoadFrames("wall"));
+                SetFrames(so, "rideFrames", LoadFrames("asili")); // halatta kuyruktan asılı
                 so.FindProperty("riseFrame").objectReferenceValue = LoadFrames("rise").FirstOrDefault();
                 so.FindProperty("apexFrame").objectReferenceValue = LoadFrames("apex").FirstOrDefault();
                 so.FindProperty("fallFrame").objectReferenceValue = LoadFrames("fall").FirstOrDefault();

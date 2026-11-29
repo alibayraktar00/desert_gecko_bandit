@@ -220,8 +220,10 @@ namespace DesertGecko.Environment
             {
                 if (player == null || !player.IsAlive)
                     return;
+                // Yalnız galeri koridorunun içinde başlar: tetikle mühür arasında, iskele ile tavan arasında. Ölüp
+                // galeriden ileride (asansör katında) ya da alt tünelde doğan oyuncu göçüğü yeniden başlatmasın.
                 Vector2 p = player.transform.position;
-                if (p.x < triggerX || p.y < triggerMinY)
+                if (p.x < triggerX || p.x > sealX || p.y < triggerMinY || p.y > roofY)
                     return;
                 Begin(p);
             }

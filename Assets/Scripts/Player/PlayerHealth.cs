@@ -119,9 +119,10 @@ namespace DesertGecko.Player
             if (LoseHealth(amount))
                 return;
 
-            if (controller.IsSwinging)
+            if (controller.IsSwinging || controller.IsRiding)
             {
-                // Sallanırken itme yok: dil kopsa altındaki lava düşerdi, tek darbe ölüm olurdu.
+                // Sallanırken ve halatta kayarken itme yok: dil/kuyruk kopsa altındaki lava, uçuruma düşerdi;
+                // tek darbe ölüm olurdu.
                 StartInvincibility(invincibleDuration);
                 return;
             }
