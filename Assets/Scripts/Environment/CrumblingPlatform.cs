@@ -5,7 +5,10 @@ using UnityEngine;
 
 namespace DesertGecko.Environment
 {
-    /// <summary>Çürük tahta: üstüne basılınca titrer, kısa süre sonra düşer, bir süre sonra yerine gelir.</summary>
+    /// <summary>
+    /// Çürük tahta: üstüne basılınca titrer, kısa süre sonra düşer, bir süre sonra yerine gelir. staysFallen ise
+    /// (göçük galerisi) düşen tahta oyuncu yeniden doğana kadar geri gelmez; göçük de onu Collapse ile çökertebilir.
+    /// </summary>
     [RequireComponent(typeof(BoxCollider2D), typeof(SpriteRenderer))]
     public class CrumblingPlatform : MonoBehaviour
     {
@@ -16,6 +19,17 @@ namespace DesertGecko.Environment
         [SerializeField] float shakeAmount = 0.04f;
         [SerializeField] float fallSpeed = 7f;
         [SerializeField] Color burstColor = new Color32(0xA8, 0x3A, 0x32, 0xFF);
+        [Tooltip("Düşünce yerine gelmez (oyuncu yeniden doğana kadar)")]
+        [SerializeField] bool staysFallen;
+
+        /// <summary>Üstüne basılmış gibi titreyip düşer (göçüğün toprağı tahtayı çökertir).</summary>
+        public void Collapse()
+        {
+            if (phase != Phase.Idle)
+                return;
+            phase = Phase.Shaking;
+            phaseEnds = Time.time + shakeTime * 0.5f;
+        }
 
         public bool IsSolid => col.enabled;
 
@@ -67,7 +81,9 @@ namespace DesertGecko.Environment
                     Color c = sr.color;
                     c.a = Mathf.MoveTowards(c.a, 0f, Time.deltaTime * 2f);
                     sr.color = c;
-                    if (Time.time >= phaseEnds)
+                    if (c.a <= 0f && staysFallen)
+                        sr.enabled = false;
+                    if (Time.time >= phaseEnds && !staysFallen)
                         Restore();
                     break;
             }
@@ -86,6 +102,7 @@ namespace DesertGecko.Environment
         {
             phase = Phase.Idle;
             col.enabled = true;
+            sr.enabled = true;
             transform.position = home;
             Color c = sr.color;
             c.a = 1f;

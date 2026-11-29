@@ -12,8 +12,8 @@ namespace DesertGecko.Environment
     ///     seker); ardında galeriyi dolduran toprak kütlesi kalır. Önüne gelen destek kirişi çatırdayıp kare kare kırılır,
     ///     tavandaki kayalar sırayla düşer, önde tavandan toz dökülür (uyarı), kamera sürekli hafif sarsılır. Koşan oyuncu
     ///     cepheden biraz hızlıdır: duran ya da geri dönen kütlenin altında kalır.
-    ///  3) Mühür: oyuncu çıkışı geçince (ya da cephe oraya varınca) tavan çıkışın üstüne çöker, moloz tüneli kare kare
-    ///     doldurup kapatır; büyük sarsıntı ve donma. Mühür kapanınca da kütle mühre kadar dolmaya devam eder.
+    ///  3) Mühür: oyuncu çıkışı geçince (ya da cephe oraya varınca) kütle hızla çıkışa yetişir, galeriyi baştan sona
+    ///     doldurur ve çıkışın önünde kısa, dik bir toprak yamacıyla durur; büyük sarsıntı ve donma. Sonra her şey durur.
     /// Oyuncu yeniden doğunca hepsi eski haline döner.
     /// </summary>
     public class CaveIn : MonoBehaviour
@@ -42,7 +42,7 @@ namespace DesertGecko.Environment
         [Tooltip("Cepheden geriye eğimin uzunluğu: tavan önde kopar, toprak bu mesafede yere iner")]
         [SerializeField] float slopeLength = 6f;
         [Tooltip("Sol uçta kütlenin iskeleye indiği eğimin uzunluğu")]
-        [SerializeField] float leftSlope = 3f;
+        [SerializeField] float leftSlope = 5f;
         [SerializeField] float stripWidth = 0.0625f; // 2 piksel: eğim basamaklanmaz
         [SerializeField] int rubbleOrder = 3;
         // Kütle tavanın alt bandının (toprak katmanı, ~1.8 birim) içine bu kadar uzanır ve önünde çizilir: çöken yerde
@@ -52,12 +52,39 @@ namespace DesertGecko.Environment
         [Tooltip("Cephede tavandan yağan toprak topakları (enkaz_toprak_*)")]
         [SerializeField] Sprite[] clods;
 
+        [Header("Alt tünele dökülen toprak")]
+        [Tooltip("Üst kattaki yarıkların ortası: cephe buradan geçince toprak alt tünele dökülür")]
+        [SerializeField] float[] pourXs;
+        [SerializeField] float lowerFloorY;
+        [SerializeField] float lowerCeilingY;
+        [Tooltip("Alttaki yığının yükselme hızı (birim/sn)")]
+        [SerializeField] float pourRise = 0.45f;
+        [Tooltip("Tavana değince yığının yana yayılma hızı (birim/sn)")]
+        [SerializeField] float pourSpread = 0.35f;
+        [Tooltip("Yığının en geniş yarısı")]
+        [SerializeField] float pourMaxHalf = 5.5f;
+        [Tooltip("Yığın tavana bu kadar yaklaşmaz: üstünden geçilecek yer kalır (yığın zemindir, üstünde yürünür)")]
+        [SerializeField] float pileHeadroom = 3.2f;
+        [Tooltip("Yığının eğimi: yarı genişlik / yükseklik (büyük: yayvan, yürüyerek çıkılır)")]
+        [SerializeField] float pileSpreadRatio = 1.6f;
+        [Tooltip("Her yarığın yarı genişliği (pourXs ile aynı sırada): toprak delikten bu genişlikte sarkar")]
+        [SerializeField] float[] pourGapHalves;
+        [Tooltip("Delikten aşağı sarkan toprağın en derin yeri")]
+        [SerializeField] float sagDepth = 1.1f;
+        [SerializeField] float pileStrip = 0.125f;
+
         [Header("Mühür")]
+        [Tooltip("Kütlenin durduğu yer: burada toprak yere iner, geçit kapanır")]
         [SerializeField] float sealX;
-        [SerializeField] SpriteRenderer seal;
         [SerializeField] BoxCollider2D sealCollider;
-        [SerializeField] Sprite[] sealFrames;
-        [SerializeField] float sealFps = 9f;
+        [Tooltip("Mühürde cephenin yamacı bu kadar kısalır (dik toprak yığını)")]
+        [SerializeField] float sealSlope = 5f;
+        [Tooltip("Mühür anında kütlenin çıkışa koşma hızı (birim/sn)")]
+        [SerializeField] float rushSpeed = 24f;
+        [Tooltip("Durunca sarkan cephe çöküp yığına döner: tepesi mührün hemen gerisinde, eteği bu kadar öne yayılır")]
+        [SerializeField] float pileToe = 4f;
+        [Tooltip("Sarkan cephenin yığına çökme süresi (sn)")]
+        [SerializeField] float slumpTime = 0.5f;
 
         [Header("Ara sahne")]
         [SerializeField] float slowScale = 0.35f;
@@ -69,22 +96,40 @@ namespace DesertGecko.Environment
         [SerializeField] Color rockColor = new Color32(0x7A, 0x4A, 0x32, 0xFF);
 
         PlayerHealth player;
+        DesertGecko.Enemies.EnemyBase[] enemies;
+        // Yığının gömebileceği ödüller (sandık, altın): gömülünce gizlenir, oyuncu doğunca geri gelir
+        readonly System.Collections.Generic.List<GameObject> buriable = new System.Collections.Generic.List<GameObject>();
+        readonly System.Collections.Generic.List<GameObject> buried = new System.Collections.Generic.List<GameObject>();
         CameraFollow follow;
         float baseZoom;
-        bool running, sealed_;
-        float startedAt, nextRumble, nextTrickle, nextDebris;
+        bool running, sealed_, settled, slumping;
+        float slumpStarted, slump; // 0: sarkan cephe, 1: oturmuş yığın
+        float frontX, slopeNow, nextRumble, nextTrickle, nextDebris;
         SpriteRenderer massRenderer;
         SpriteMask[] strips, leftStrips;
         SpriteMask fill;
         float phaseA, phaseB;
         bool[] dropped;
+        SpriteRenderer lowerMass;
+        PourState[] pours;
+
+        // Bir yarıktan alt tünele dökülen toprak: yarıktan inen akış ve tabanda büyüyen yığın.
+        class PourState
+        {
+            public float x, started, height, half;
+            public bool begun;
+            public SpriteMask[] strips, sag;
+            public float gapHalf;
+            public EdgeCollider2D ground;
+            public float nextClod;
+        }
         float[] beamStarted;
-        Coroutine intro, sealing;
+        Coroutine intro;
 
         /// <summary>Kurulum (LevelBuilder). Dünya koordinatı.</summary>
         public void Configure(float trigger, float minY, float start, float floor, float roof, float sealAt,
             FallingRock[] fallingRocks, SpriteRenderer[] beamRenderers, Sprite[] beamSprites,
-            Sprite rubbleSprite, Sprite[] clodSprites, SpriteRenderer sealRenderer, BoxCollider2D sealBox, Sprite[] sealSprites)
+            Sprite rubbleSprite, Sprite[] clodSprites, BoxCollider2D sealBox)
         {
             triggerX = trigger;
             triggerMinY = minY;
@@ -97,9 +142,16 @@ namespace DesertGecko.Environment
             beamFrames = beamSprites;
             rubble = rubbleSprite;
             clods = clodSprites;
-            seal = sealRenderer;
             sealCollider = sealBox;
-            sealFrames = sealSprites;
+        }
+
+        /// <summary>Kurulum (LevelBuilder): göçüğün üst kattaki yarıklardan alt tünele döküldüğü yerler. Dünya koordinatı.</summary>
+        public void ConfigurePours(float[] xs, float[] gapHalves, float lowerFloor, float lowerCeiling)
+        {
+            pourXs = xs;
+            pourGapHalves = gapHalves;
+            lowerFloorY = lowerFloor;
+            lowerCeilingY = lowerCeiling;
         }
 
         void Awake()
@@ -120,6 +172,11 @@ namespace DesertGecko.Environment
         void Start()
         {
             player = FindAnyObjectByType<PlayerHealth>();
+            enemies = FindObjectsByType<DesertGecko.Enemies.EnemyBase>(FindObjectsSortMode.None);
+            foreach (TreasureChest chest in FindObjectsByType<TreasureChest>(FindObjectsSortMode.None))
+                buriable.Add(chest.gameObject);
+            foreach (DesertGecko.Collectibles.Crystal crystal in FindObjectsByType<DesertGecko.Collectibles.Crystal>(FindObjectsSortMode.None))
+                buriable.Add(crystal.gameObject);
             Camera cam = Camera.main;
             if (cam != null)
             {
@@ -132,16 +189,17 @@ namespace DesertGecko.Environment
         {
             if (intro != null)
                 StopCoroutine(intro);
-            if (sealing != null)
-                StopCoroutine(sealing);
-            intro = sealing = null;
+            intro = null;
             RestoreTime();
             if (follow != null)
             {
                 follow.ClearFocus();
                 follow.ResetZoom();
             }
-            running = sealed_ = false;
+            running = sealed_ = settled = slumping = false;
+            slump = 0f;
+            frontX = startX;
+            slopeNow = slopeLength;
             for (int i = 0; i < dropped.Length; i++)
                 dropped[i] = false;
             for (int i = 0; i < beamStarted.Length; i++)
@@ -151,8 +209,7 @@ namespace DesertGecko.Environment
                     beams[i].sprite = beamFrames[0];
             }
             ShowRubble(false);
-            if (seal != null)
-                seal.enabled = false;
+            ResetPours();
             if (sealCollider != null)
                 sealCollider.enabled = false;
         }
@@ -169,25 +226,76 @@ namespace DesertGecko.Environment
                 Begin(p);
             }
 
-            // Mühürden sonra da kütle mühre kadar dolmaya devam eder: içeride kalan görür ve ezilir.
-            float front = Mathf.Min(sealX, startX + (Time.time - startedAt) * speed);
+            UpdatePours(frontX);
+            if (settled)
+                return;
+
+            // Cephe birikerek ilerler; mühür anında hızla çıkışa koşar ve yamacı kısalır (dik yığın)
+            if (sealed_)
+            {
+                slopeNow = Mathf.MoveTowards(slopeNow, sealSlope, rushSpeed * 0.5f * Time.deltaTime);
+                frontX = Mathf.MoveTowards(frontX, sealX + slopeNow, rushSpeed * Time.deltaTime);
+            }
+            else
+                frontX = Mathf.Min(sealX, frontX + speed * Time.deltaTime);
+            float front = frontX;
             DropRocks(front);
             BreakBeams(front);
-            ShapeRubble(front, front < sealX - 0.5f);
+            ShapeRubble(front, true);
             CrushInside(front);
-            if (sealed_)
-                return;
-            Rumble(front);
 
+            if (sealed_)
+            {
+                if (!slumping && Mathf.Approximately(slopeNow, sealSlope) && Mathf.Approximately(frontX, sealX + slopeNow))
+                    BeginSlump();
+                if (slumping)
+                {
+                    slump = Mathf.Clamp01((Time.time - slumpStarted) / slumpTime);
+                    if (slump >= 1f)
+                    {
+                        ShapeRubble(front, false);
+                        settled = true; // her şey durur
+                    }
+                }
+                return;
+            }
+            Rumble(front);
             bool playerOut = player != null && player.transform.position.x > sealX + 0.6f;
             if (front >= sealX || playerOut)
-                sealing = StartCoroutine(Seal());
+                StartSeal();
+        }
+
+        // Mühür başlar: geçit hemen kapanır (çarpışma), kütle çıkışa koşar.
+        void StartSeal()
+        {
+            sealed_ = true;
+            if (sealCollider != null)
+                sealCollider.enabled = true;
+            CameraShake.Add(0.5f);
+        }
+
+        // Kütle yerine oturdu: son gümbürtü, toz, kısa donma; parça yağmuru ve titreşim biter.
+        void BeginSlump()
+        {
+            slumping = true;
+            slumpStarted = Time.time;
+            Vector2 at = new Vector2(sealX, floorY + 1f);
+            PixelBurst.Spawn(at, dustColor, 30, 4f, 1.2f);
+            PixelBurst.Spawn(at, rockColor, 18, 5f, 0.7f);
+            CameraShake.Add(0.85f);
+            HitStop.Request(0.1f);
+            // Eteğe yayılan toprak: öne doğru seken topaklar
+            if (clods != null && clods.Length > 0)
+                for (int i = 0; i < 6; i++)
+                    Shatter.Spawn(clods[Random.Range(0, clods.Length)], new Vector2(PileTopX + Random.Range(0f, 1.5f), floorY + Random.Range(1f, 3f)),
+                        new Vector2(Random.Range(1.5f, 4f), Random.Range(0f, 2f)), Color.white, 1f, null, rubbleOrder + 1);
         }
 
         void Begin(Vector2 p)
         {
             running = true;
-            startedAt = Time.time;
+            frontX = startX;
+            slopeNow = slopeLength;
             CameraShake.Add(0.75f);
             for (float x = startX; x < startX + 10f; x += 2f)
                 PixelBurst.Spawn(new Vector2(x, roofY - 0.2f), dustColor, 8, 2f, 0.9f);
@@ -279,7 +387,7 @@ namespace DesertGecko.Environment
             mass.transform.SetParent(transform, false);
             mass.sprite = rubble;
             mass.drawMode = SpriteDrawMode.Tiled;
-            float right = sealX + 1f;
+            float right = sealX + sealSlope + 1f; // mühürdeki yamacın sonuna kadar: yamaç dikey kesilmesin
             mass.size = new Vector2(right - MassLeft, MassTopY - floorY + 0.3f);
             mass.transform.position = new Vector3((MassLeft + right) / 2f, MassTopY + 0.05f, 0f);
             mass.sortingOrder = rubbleOrder;
@@ -299,7 +407,238 @@ namespace DesertGecko.Environment
                 leftStrips[i].transform.position = new Vector3(LeftStripX(i), MassTopY + 0.05f, 0f);
             }
             fill = MaskPiece("GocukDolgusu");
+            BuildPours();
             ShowRubble(false);
+        }
+
+        // --- Alt tünele dökülme ---
+        // Alt tünel için ikinci sabit toprak yüzeyi (maskelerle görünür). Her yarığın altında dar şeritlerden bir yığın:
+        // önce yükselir (yarıktan inen akış, yağan topaklar), tavana değince yana yayılır ve tüneli doldurur.
+        void BuildPours()
+        {
+            if (pourXs == null || pourXs.Length == 0 || rubble == null)
+                return;
+            float left = MassLeft, right = sealX + sealSlope + 1f;
+            lowerMass = new GameObject("GocukAltKutle").AddComponent<SpriteRenderer>();
+            lowerMass.transform.SetParent(transform, false);
+            lowerMass.sprite = rubble;
+            lowerMass.drawMode = SpriteDrawMode.Tiled;
+            lowerMass.size = new Vector2(right - left, floorY - lowerFloorY + 0.3f);
+            lowerMass.transform.position = new Vector3((left + right) / 2f, floorY + 0.2f, 0f);
+            lowerMass.sortingOrder = rubbleOrder;
+            lowerMass.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+
+            pours = new PourState[pourXs.Length];
+            int count = Mathf.CeilToInt(pourMaxHalf * 2f / pileStrip);
+            for (int k = 0; k < pours.Length; k++)
+            {
+                var pour = new PourState { x = pourXs[k], strips = new SpriteMask[count] };
+                pour.gapHalf = pourGapHalves != null && k < pourGapHalves.Length ? pourGapHalves[k] : 1.4f;
+                for (int i = 0; i < count; i++)
+                {
+                    pour.strips[i] = MaskPiece("DokulenYigin");
+                    pour.strips[i].transform.position = new Vector3(PileStripX(pour, i), lowerFloorY, 0f);
+                }
+                pour.sag = new SpriteMask[Mathf.CeilToInt(pour.gapHalf * 2f / pileStrip)];
+                for (int i = 0; i < pour.sag.Length; i++)
+                    pour.sag[i] = MaskPiece("DelikSarkmasi");
+                var surface = new GameObject("DokulenYiginZemini");
+                surface.transform.SetParent(transform, false);
+                surface.transform.position = new Vector3(pour.x, lowerFloorY, 0f);
+                int ground = LayerMask.NameToLayer(Core.GameLayers.Ground);
+                if (ground >= 0)
+                    surface.layer = ground;
+                pour.ground = surface.AddComponent<EdgeCollider2D>();
+                surface.AddComponent<NoClimbSurface>(); // yamaca yapışıp havada asılı kalınmasın: üstünde yürünür
+                pour.ground.enabled = false;
+                pours[k] = pour;
+            }
+        }
+
+        float PileStripX(PourState pour, int i) => pour.x - pourMaxHalf + (i + 0.5f) * pileStrip;
+
+        // Yığının bu x'teki yüksekliği: tepede yuvarlak, eteğe doğru yayvan; tavanda düzleşir.
+        float PileHeight(PourState pour, float x, bool visual = true)
+        {
+            if (!pour.begun || pour.half <= 0f)
+                return 0f;
+            float u = Mathf.Abs(x - pour.x) / pour.half;
+            if (u >= 1f)
+                return 0f;
+            // Eteğe doğru düzleşen, tepesi yuvarlak tepe: yürüyerek çıkılır (en dik yer ~ height/half * 1.3)
+            float shape = u < 0.18f ? 1f - u * u * 1.6f : Mathf.Pow((1f - u) / 0.82f, 1.25f) * (1f - 0.18f * 0.18f * 1.6f);
+            float h = pour.height * shape;
+            if (visual)
+                h += Ripple(x, false) * 0.35f * Mathf.Sin(u * Mathf.PI);
+            return Mathf.Clamp(h, 0f, PileCap);
+        }
+
+        float PileCap => lowerCeilingY - lowerFloorY - pileHeadroom;
+
+        void ResetPours()
+        {
+            foreach (GameObject reward in buried)
+                if (reward != null)
+                    reward.SetActive(true);
+            buried.Clear();
+            if (pours == null)
+                return;
+            if (lowerMass != null)
+                lowerMass.enabled = false;
+            foreach (PourState pour in pours)
+            {
+                pour.begun = false;
+                pour.height = pour.half = 0f;
+                foreach (SpriteMask m in pour.strips)
+                    m.enabled = false;
+                foreach (SpriteMask m in pour.sag)
+                    m.enabled = false;
+                pour.ground.enabled = false;
+            }
+        }
+
+        void UpdatePours(float front)
+        {
+            if (pours == null)
+                return;
+            foreach (PourState pour in pours)
+            {
+                if (!pour.begun)
+                {
+                    if (front < pour.x)
+                        continue;
+                    pour.begun = true;
+                    pour.started = Time.time;
+                    CollapsePlanks(pour);
+                    lowerMass.enabled = true;
+                    PixelBurst.Spawn(new Vector2(pour.x, lowerCeilingY - 0.2f), dustColor, 16, 3f, 0.9f);
+                }
+                lowerMass.enabled = true;
+                float t = Time.time - pour.started;
+                float rise = PileCap / pourRise;
+                pour.height = Mathf.Min(PileCap, t * pourRise);
+                float spread = Mathf.Max(0f, t - rise) * pourSpread;
+                pour.half = Mathf.Min(pourMaxHalf, Mathf.Max(1.2f, pour.height * pileSpreadRatio) + spread);
+                bool full = pour.half >= pourMaxHalf;
+
+                for (int i = 0; i < pour.strips.Length; i++)
+                {
+                    float x = PileStripX(pour, i);
+                    float h = PileHeight(pour, x);
+                    SpriteMask m = pour.strips[i];
+                    m.enabled = h > 0.02f;
+                    if (m.enabled)
+                    {
+                        m.transform.position = new Vector3(x, lowerFloorY + h, 0f);
+                        m.transform.localScale = new Vector3(pileStrip + 0.01f, h + 0.05f, 1f);
+                    }
+                }
+
+                UpdatePileGround(pour);
+                ShapeSag(pour, t);
+                BuryEnemies(pour);
+                BuryRewards(pour);
+
+                // Yarıktan dökülen toprak: yoğun topak yağmuru ve toz (yığın en geniş haline varınca kesilir)
+                if (!full && Time.time >= pour.nextClod && clods != null && clods.Length > 0)
+                {
+                    pour.nextClod = Time.time + 0.035f;
+                    Shatter.Spawn(clods[Random.Range(0, clods.Length)], new Vector2(pour.x + Random.Range(-0.6f, 0.6f), lowerCeilingY - 0.15f),
+                        new Vector2(Random.Range(-0.8f, 0.8f), Random.Range(-3f, -0.5f)), Color.white, 1f, null, rubbleOrder + 1);
+                    if (Random.value < 0.5f)
+                        Shatter.Chunks(new Vector2(pour.x + Random.Range(-0.5f, 0.5f), lowerCeilingY - 0.1f), dustColor * 0.8f, 2,
+                            new Vector2(Random.Range(-0.3f, 0.3f), -0.8f), 0.6f);
+                    if (Random.value < 0.25f)
+                        PixelBurst.Spawn(new Vector2(pour.x + Random.Range(-pour.half, pour.half) * 0.7f, lowerFloorY + PileHeight(pour, pour.x) * 0.3f + 0.3f),
+                            dustColor, 5, 2f, 0.7f);
+                }
+            }
+        }
+
+        // Delikten sarkan toprak: üst kattaki yarığın içinde, iskelenin kalınlığı boyunca aşağı doğru şişen düzensiz göbek.
+        // Yarığın tavanı düz bir çizgi gibi görünmesin; toprak delikten taşıyor gibi okunsun.
+        void ShapeSag(PourState pour, float t)
+        {
+            float grow = Mathf.Clamp01(t / 0.8f);
+            float top = floorY + 0.15f;
+            for (int i = 0; i < pour.sag.Length; i++)
+            {
+                float x = pour.x - pour.gapHalf + (i + 0.5f) * pileStrip;
+                float u = Mathf.Abs(x - pour.x) / pour.gapHalf;
+                float bottom = lowerCeilingY - grow * (sagDepth * (1f - u * u) + Ripple(x, true) * 0.6f);
+                SpriteMask m = pour.sag[i];
+                m.enabled = true;
+                m.transform.position = new Vector3(x, top, 0f);
+                m.transform.localScale = new Vector3(pileStrip + 0.01f, Mathf.Max(0.05f, top - bottom), 1f);
+            }
+        }
+
+        // Dökülen toprak değdiği düşmanı gömer: yığının içinde ya da yüzeyinde kalan ölür. Yoksa göçük tıkacının
+        // muhafızı toprağın altında ölümsüz kalır (tıkaç hiç açılmaz) ya da yığının eğimine sıkışıp takılırdı.
+        void BuryEnemies(PourState pour)
+        {
+            if (enemies == null || pour.half <= 0.3f)
+                return;
+            foreach (var enemy in enemies)
+            {
+                if (enemy == null || !enemy.IsAlive)
+                    continue;
+                Vector2 e = enemy.transform.position;
+                if (Mathf.Abs(e.x - pour.x) >= pour.half || e.y < lowerFloorY - 0.5f || e.y > lowerCeilingY)
+                    continue;
+                if (e.y > lowerFloorY + PileHeight(pour, e.x, false) + 0.35f)
+                    continue;
+                PixelBurst.Spawn(e + Vector2.up * 0.5f, dustColor, 18, 3f, 0.9f);
+                enemy.TakeDamage(new Core.DamageInfo(999, Vector2.up, Core.DamageKind.Explosion));
+            }
+        }
+
+        // Yığın tamamen örttüğü sandığı ve altını gömer: görünmez, alınamaz (oyuncu yeniden doğunca geri gelir).
+        void BuryRewards(PourState pour)
+        {
+            for (int i = buriable.Count - 1; i >= 0; i--)
+            {
+                GameObject reward = buriable[i];
+                if (reward == null || !reward.activeSelf)
+                    continue;
+                Vector2 r = reward.transform.position;
+                if (Mathf.Abs(r.x - pour.x) >= pour.half || r.y < lowerFloorY - 0.5f || r.y > lowerCeilingY)
+                    continue;
+                float top = r.y + (reward.GetComponent<TreasureChest>() != null ? 1.1f : 0.3f);
+                if (lowerFloorY + PileHeight(pour, r.x, false) < top)
+                    continue;
+                PixelBurst.Spawn(r + Vector2.up * 0.3f, dustColor, 8, 1.5f, 0.6f);
+                reward.SetActive(false);
+                buried.Add(reward);
+            }
+        }
+
+        // Yarığın üstündeki çürük tahtalar toprağın ağırlığıyla çöker.
+        void CollapsePlanks(PourState pour)
+        {
+            foreach (Collider2D c in Physics2D.OverlapBoxAll(new Vector2(pour.x, floorY - 0.2f), new Vector2(pour.gapHalf * 2f + 0.5f, 1f), 0f))
+                if (c.GetComponent<CrumblingPlatform>() is CrumblingPlatform plank)
+                    plank.Collapse();
+        }
+
+        // Yığın zemindir: yüzeyi boyunca kenar çarpıştırıcı (Ground). Üstünde yürünür, tırmanılır; büyürken üstündekini
+        // yukarı iter. Öldürmez: tavana kadar dolmaz, üstünden geçecek yer kalır.
+        void UpdatePileGround(PourState pour)
+        {
+            if (pour.half <= 0.2f)
+            {
+                pour.ground.enabled = false;
+                return;
+            }
+            const int Samples = 24;
+            var points = new Vector2[Samples + 1];
+            for (int i = 0; i <= Samples; i++)
+            {
+                float dx = Mathf.Lerp(-pour.half, pour.half, i / (float)Samples);
+                points[i] = new Vector2(dx, PileHeight(pour, pour.x + dx, false)); // çarpışma pürüzsüz: takılmadan yürünür
+            }
+            pour.ground.points = points;
+            pour.ground.enabled = true;
         }
 
         float LeftStripX(int i) => MassLeft + (i + 0.5f) * stripWidth;
@@ -352,7 +691,7 @@ namespace DesertGecko.Environment
         {
             if (d <= 0f)
                 return MassTopY;
-            float t = Mathf.Clamp01(d / slopeLength);
+            float t = Mathf.Clamp01(d / slopeNow);
             float drop = (MassTopY - floorY) * t * t * (3f - 2f * t) + Ripple(worldX, flowing) * Mathf.Sin(t * Mathf.PI);
             return Mathf.Clamp(MassTopY - drop, floorY, MassTopY);
         }
@@ -373,10 +712,58 @@ namespace DesertGecko.Environment
             return Mathf.Max(FrontEdgeY(front - worldX, worldX, flowing), LeftEdgeY(worldX));
         }
 
+        float PileTopX => sealX - 0.5f;
+
+        // Bir şeridin kapladığı aralık (alt, üst). Koşarken kütle üstten sarkar (kenar EdgeAt). Durunca sarkan kısım
+        // çöker: alt kenar yere iner, üst kenar yığının profiline düşer. Yığın tepede dik, eteğe doğru yayvan
+        // ((1-u)^1.8), eteği mührün önüne uzanır: oturmuş toprak gibi sola yatık.
+        void Coverage(float x, float front, float top, out float lo, out float hi)
+        {
+            lo = EdgeAt(x, front, !slumping);
+            hi = top;
+            if (slump <= 0f)
+                return;
+            float pileHi = top;
+            if (x > PileTopX)
+            {
+                float u = Mathf.Clamp01((x - PileTopX) / pileToe);
+                float h = (top - floorY) * Mathf.Pow(1f - u, 1.8f) + Ripple(x, false) * 0.6f * Mathf.Sin(u * Mathf.PI);
+                pileHi = floorY + Mathf.Max(0f, h);
+            }
+            float k = slump * slump * (3f - 2f * slump);
+            lo = Mathf.Lerp(lo, floorY, k);
+            hi = Mathf.Lerp(hi, pileHi, k);
+        }
+
         static void SetStrip(SpriteMask mask, float width, float top, float edge, float x)
         {
             mask.transform.position = new Vector3(x, top, 0f);
             mask.transform.localScale = new Vector3(width, Mathf.Max(0f, top - edge), 1f);
+        }
+
+        /// <summary>Editör önizlemesi: dökülme başlayalı t saniye olmuş alt tünel yığınları.</summary>
+        public void PreviewPours(float t)
+        {
+            if (strips == null)
+                BuildRubble();
+            if (pours == null)
+                return;
+            foreach (PourState pour in pours)
+            {
+                pour.begun = true;
+                pour.started = Time.time - t;
+            }
+            UpdatePours(sealX);
+        }
+
+        /// <summary>Editör önizlemesi: mühür oturmuş son hali.</summary>
+        public void PreviewSettled()
+        {
+            if (strips == null)
+                BuildRubble();
+            slopeNow = sealSlope;
+            slump = 1f;
+            ShapeRubble(sealX + sealSlope, false);
         }
 
         /// <summary>Editör önizlemesi: kütleyi cephe bu x'teyken çizer (parça saçmaz).</summary>
@@ -384,6 +771,8 @@ namespace DesertGecko.Environment
         {
             if (strips == null)
                 BuildRubble();
+            if (slopeNow <= 0f)
+                slopeNow = slopeLength;
             ShapeRubble(front, false);
         }
 
@@ -399,9 +788,14 @@ namespace DesertGecko.Environment
             {
                 float x = front - (i + 0.5f) * stripWidth;
                 bool visible = x > fillLeft;
-                strips[i].enabled = visible;
                 if (visible)
-                    SetStrip(strips[i], w, top, EdgeAt(x, front, true), x);
+                {
+                    Coverage(x, front, top, out float lo, out float hi);
+                    visible = hi - lo > 0.01f;
+                    if (visible)
+                        SetStrip(strips[i], w, hi, lo, x);
+                }
+                strips[i].enabled = visible;
             }
             // Sol uç şeritleri: sabit yerlerinde, kenarları cepheyle birlikte hesaplanır
             for (int i = 0; i < leftStrips.Length; i++)
@@ -410,10 +804,10 @@ namespace DesertGecko.Environment
                 bool visible = x < front;
                 leftStrips[i].enabled = visible;
                 if (visible)
-                    SetStrip(leftStrips[i], w, top, EdgeAt(x, front, front - x < slopeLength), x);
+                    SetStrip(leftStrips[i], w, top, EdgeAt(x, front, front - x < slopeNow), x);
             }
             // Ardı: tek geniş maske
-            float fillRight = Mathf.Min(front - slopeLength, front);
+            float fillRight = front - slopeNow;
             fill.enabled = fillRight - fillLeft > 0.05f;
             if (fill.enabled)
             {
@@ -432,7 +826,7 @@ namespace DesertGecko.Environment
             if (clods != null && clods.Length > 0)
             {
                 Sprite clod = clods[Random.Range(0, clods.Length)];
-                var from = new Vector2(front - Random.Range(-0.3f, slopeLength * 0.55f), roofY - 0.2f);
+                var from = new Vector2(front - Random.Range(-0.3f, slopeNow * 0.55f), roofY - 0.2f);
                 var velocity = new Vector2(Random.Range(-0.6f, 1.8f), Random.Range(-2f, 0f));
                 Shatter.Spawn(clod, from, velocity, Color.white, 1f, null, rubbleOrder + 1);
             }
@@ -440,7 +834,7 @@ namespace DesertGecko.Environment
                 Shatter.Chunks(new Vector2(front - Random.Range(0f, 1.5f), roofY - 0.1f), dustColor * 0.8f, 2,
                     new Vector2(Random.Range(0f, 0.5f), -0.5f), 0.5f);
             if (Random.value < 0.3f)
-                PixelBurst.Spawn(new Vector2(front - slopeLength * Random.Range(0.6f, 1f), floorY + 0.25f), dustColor, 6, 2.2f, 0.8f);
+                PixelBurst.Spawn(new Vector2(front - slopeNow * Random.Range(0.6f, 1f), floorY + 0.25f), dustColor, 6, 2.2f, 0.8f);
         }
 
         // Kütlenin içinde kalan (cephe yetişen ya da mührün gerisinde kalan) oyuncu göçüğün altında kalır.
@@ -471,31 +865,6 @@ namespace DesertGecko.Environment
                 if (x < sealX)
                     PixelBurst.Spawn(new Vector2(x, roofY - 0.15f), Random.value < 0.3f ? rockColor : dustColor, 4, 1.2f, 0.8f);
             }
-        }
-
-        IEnumerator Seal()
-        {
-            sealed_ = true;
-            if (seal != null && sealFrames != null && sealFrames.Length > 0)
-            {
-                seal.enabled = true;
-                var wait = new WaitForSeconds(1f / Mathf.Max(1f, sealFps));
-                for (int i = 0; i < sealFrames.Length; i++)
-                {
-                    seal.sprite = sealFrames[i];
-                    if (i == sealFrames.Length / 2 && sealCollider != null)
-                        sealCollider.enabled = true;
-                    yield return wait;
-                }
-            }
-            else if (sealCollider != null)
-                sealCollider.enabled = true;
-            Vector2 at = new Vector2(sealX, (floorY + roofY) / 2f);
-            PixelBurst.Spawn(at, dustColor, 30, 4f, 1.2f);
-            PixelBurst.Spawn(at, rockColor, 18, 5f, 0.7f);
-            CameraShake.Add(0.85f);
-            HitStop.Request(0.1f);
-            sealing = null;
         }
     }
 }

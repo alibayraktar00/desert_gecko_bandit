@@ -133,6 +133,12 @@ namespace DesertGecko.EditorTools
             var caveIn = Object.FindAnyObjectByType<CaveIn>();
             caveIn.PreviewAt(MadenSaftiX + 80f);
             SceneCapture.Capture("Temp/Screenshots/L2gocuk_cephe.png", new Vector3(MadenSaftiX + 78f, 10.5f, -10f));
+            SceneCapture.Capture("Temp/Screenshots/L2gocuk_sol.png", new Vector3(MadenSaftiX + 56f, 9f, -10f));
+            caveIn.PreviewPours(20f);
+            SceneCapture.Capture("Temp/Screenshots/L2gocuk_dokulme1.png", new Vector3(MadenSaftiX + 77f, 5f, -10f));
+            SceneCapture.Capture("Temp/Screenshots/L2gocuk_dokulme.png", new Vector3(MadenSaftiX + 96f, 6f, -10f));
+            caveIn.PreviewSettled();
+            SceneCapture.Capture("Temp/Screenshots/L2gocuk_muhur.png", new Vector3(MadenSaftiX + 108f, 9f, -10f));
             EditorSceneManager.OpenScene(string.IsNullOrEmpty(previous) ? $"{SceneFolder}/Level_3.unity" : previous); // değişiklikler atılır
             return "tamam";
         }
@@ -799,6 +805,7 @@ namespace DesertGecko.EditorTools
             // Üst koridor sağa, sağ uçta bir kat aşağı, alt koridor sola: altınlar yolu çizer, böcek köprüde nöbette
             p.CrystalLine(17f, upperFloor + 0.8f, 6, 1.9f);
             p.Bug(24f, upperFloor + 1.3f);
+            p.Snake(20.5f, upperFloor); // köprünün nöbetçisi: bacadan çıkana ateş eder, böcek ödül
             p.CrystalLine(29.5f, lowerFloor + 2.4f, 2, 1.6f, vertical: true);
             p.CrystalLine(27f, lowerFloor + 0.8f, 2, -1.5f);
 
@@ -881,7 +888,7 @@ namespace DesertGecko.EditorTools
         {
             // --- Yol ayrımı (44..54): checkpoint, tabela, iki ok, basamaklar ---
             p.Checkpoint(45.5f, floorA);
-            p.Sign(48.6f, floorA, "Üst galeri: kirişler çürük, koşmaya hazır ol.\nAlt tünel: duvarları dinamit açar.");
+            p.Sign(42.6f, floorA, "Üst galeri: kirişler çürük, koşmaya hazır ol.\nAlt tünel: göçükleri dinamit açar."); // basamakların solunda: yazısı onları örtmesin
             p.ArrowSign(47.2f, floorA, "sag_yukari");
             p.ArrowSign(55.8f, floorA, "sag");
             p.Ledge(49.5f, 52.5f, 3.8f, register: true, style: "plat_tahta");
@@ -890,8 +897,8 @@ namespace DesertGecko.EditorTools
 
             // --- ÜST KAT: Kirişli Galeri ---
             p.Slab(54f, 74f, deckY, deckY - deckBottom, register: true);          // A: sakin bölüm, tetik ortasında
-            p.Crumble(75.4f, deckY, "tahta_ray");                                  // çürük tahtalar
-            p.Crumble(78.1f, deckY, "tahta_ray");
+            p.Crumble(75.4f, deckY, "tahta_ray", staysFallen: true);               // çürük tahtalar: çöken geri gelmez
+            p.Crumble(78.1f, deckY, "tahta_ray", staysFallen: true);
             p.Slab(79.5f, 96f, deckY, deckY - deckBottom, register: true);         // B: devrilmiş kiriş yığını
             p.Slab(92.3f, 93.7f, deckY + 1f, 1f, climbable: false);                // yığının çarpışması: üstünden atlanır
             p.Deco("mgr_destek_4", 93f, deckY, -4);
@@ -902,6 +909,8 @@ namespace DesertGecko.EditorTools
             p.CrystalArc(91.5f, deckY + 2.4f, 94.5f, deckY + 2.4f, 2);
             p.CrystalArc(95.6f, deckY + 1.9f, 99.4f, deckY + 1.9f, 2);
             p.CrystalLine(101f, deckY + 0.8f, 4, 1.6f);
+            // Göçük üst katın yarıklarından (çürük tahtalar, açık yarık) alt tünele de dökülür: aşağı düşen kurtulamaz, acele eder.
+            p.CaveInPours(floorA, deckBottom, new[] { 76.75f, 97.5f }, new[] { 2.6f, 1.4f });
             p.CaveIn(trigger: 64f, start: 55f, deckY, roof, sealX: 110.5f,
                 rockXs: new[] { 58.5f, 61f, 66f, 71.5f, 75f, 77.5f, 80.5f, 84f, 88f, 92f, 94.5f, 97.5f, 100.5f, 104f, 108f },
                 beamXs: new[] { 57f, 63f, 69f, 82f, 90f, 102f, 107f });
@@ -914,28 +923,31 @@ namespace DesertGecko.EditorTools
             p.Crumble(66.67f, floorA, "tahta_ray");
             p.Crystal(64f, 2.5f);
             p.CaveFloor(68f, galleryR, floorA);
-            p.Scorpion(72f, floorA);
-            p.Snake(77.5f, floorA);
-            // Birinci tıkalı geçit: yarasa bu tarafta, geçide yakın.
-            p.Sign(79.2f, floorA, "Göçük yolu tıkamış, kuyruk işlemez.\nBir patlama lazım...");
-            p.Yarasa(81.5f, deckBottom);
+            // Birinci göçük tıkacı: akrep, yılan ve dinamitçi yarasa korur. Hepsi ölmeden işlemez; yarasa düşünce
+            // dinamit demeti yerde kalır, onu tıkaca at (yarasanın kendi attığı dinamit tıkacı açmaz).
+            GameObject scorpion = p.Scorpion(72f, floorA);
+            GameObject snake = p.Snake(77.5f, floorA);
+            p.Sign(79.2f, floorA, "Göçük yolu tıkamış. Haydutları temizle,\ndinamitçinin dinamitiyle patlat!");
+            GameObject tunnelBat = p.Yarasa(81.5f, deckBottom);
             p.Deco("mgr_tnt", 83f, floorA);
-            CaveInBlock(p, 85.2f, floorA, deckBottom);
-            // Dinamit deposu
+            CaveInBlock(p, 85.2f, floorA, deckBottom, new[] { scorpion, snake, tunnelBat }, onlyPlayerBlast: true);
+            // Dinamit deposu: çıkışı kalın bir göçük tıkar. Onu ancak Gila'nın kendi attığı dinamit açar, o da depoyu
+            // tutan haydutlar (çakal ve dinamitçi yarasa) ölmeden işlemez. Yarasa düşünce dinamit demeti yerde kalır:
+            // al, tıkaca at. Üst kattan bu depoya düşen için göçük yarıktan buraya da dökülür: acele et.
             p.Checkpoint(88.5f, floorA);
-            p.Jackal(93f, floorA);
+            GameObject jackal = p.Jackal(93f, floorA);
+            GameObject depotBat = p.Yarasa(100f, deckBottom, wakeHalfWidth: 7f);
             p.Chest(96.5f, floorA, 8);
-            p.Bug(99f, floorA + 1.3f);
-            // İkinci duvar: yarasa öbür tarafta; sesini duyurana attığı dinamit duvara çarpar
-            p.Sign(100.6f, floorA, "Dinamitçi duvarın öbür yanında.\nKendini göster!");
-            CaveInBlock(p, 104.6f, floorA, deckBottom);
-            p.Yarasa(108.5f, deckBottom, wakeHalfWidth: 8f);
+            p.Bug(90.5f, floorA + 1.3f);
+            p.Sign(101.2f, floorA, "Göçük kalın. Haydutları temizle,\ndinamitçinin dinamitiyle patlat!");
+            CaveInBlock(p, 104.6f, floorA, deckBottom, new[] { jackal, depotBat }, onlyPlayerBlast: true);
             p.CrystalLine(110f, floorA + 0.8f, 4, 1.5f);
         }
 
 
         // Göçük tıkacı: tüneli tabandan tavana kapatan, dinamitle kırılan kaya blok.
-        static void CaveInBlock(LevelPainter p, float x, float floorY, float ceilingY) => p.CrackedWall(x, floorY, ceilingY);
+        static void CaveInBlock(LevelPainter p, float x, float floorY, float ceilingY, GameObject[] guards = null, bool onlyPlayerBlast = false) =>
+            p.CrackedWall(x, floorY, ceilingY, guards, onlyPlayerBlast);
 
         static void Maden_RuzgarGecidi(LevelPainter p)
         {
@@ -4563,10 +4575,16 @@ namespace DesertGecko.EditorTools
             }
 
             /// <summary>Basılınca yıkılan tahta. Düşen tahta menzil kontrolünde yüzey sayılır: üstünden koşulur.</summary>
-            public void Crumble(float centerX, float top, string sprite)
+            public void Crumble(float centerX, float top, string sprite, bool staysFallen = false)
             {
                 centerX += OriginX;
-                OneWayProp("Curuk", centerX, top, sprite).AddComponent<CrumblingPlatform>();
+                var plank = OneWayProp("Curuk", centerX, top, sprite).AddComponent<CrumblingPlatform>();
+                if (staysFallen)
+                {
+                    var so = new SerializedObject(plank);
+                    so.FindProperty("staysFallen").boolValue = true;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
                 float half = TestSceneBuilder.Prop(sprite).bounds.size.x / 2f;
                 platforms.Add((centerX - half, centerX + half, top));
             }
@@ -4588,7 +4606,7 @@ namespace DesertGecko.EditorTools
             /// yalnız patlama (yarasanın dinamiti) kırar: boyu boyunca taş parçaları fizikle saçılır, toz kalkar.
             /// Ground katmanında: dinamit çarpınca orada patlar. Yapışılıp tırmanılmaz.
             /// </summary>
-            public void CrackedWall(float x, float floorY, float roofY)
+            public void CrackedWall(float x, float floorY, float roofY, GameObject[] guards = null, bool onlyPlayerBlast = false)
             {
                 // Görsel tavanın içine biraz uzanır ve iskelenin (gövde 1, saçak 2) arkasında çizilir: üstü kayaya gömülü,
                 // iskelenin sarkıtları önüne sarkar; ek yeri görünmez.
@@ -4629,14 +4647,50 @@ namespace DesertGecko.EditorTools
                 var so = new SerializedObject(rock);
                 so.FindProperty("goldSparkle").boolValue = false;
                 so.FindProperty("debrisChunks").intValue = 7;
+                so.FindProperty("cinematic").boolValue = true;
+                so.FindProperty("stumpHeight").floatValue = 0.55f;
+                SetSprites(so.FindProperty("explosionFrames"), TrenFrames("tren_patlama"));
+                SetSprites(so.FindProperty("dustFrames"), TrenFrames("tren_toz"));
+                SetSprites(so.FindProperty("chunkSprites"), Enumerable.Range(0, 8).Select(i => TestSceneBuilder.Prop("enkaz_toprak_" + i))
+                    .Where(c => c != null).ToArray()); // ortadan pivotlu: dönerek savrulur
+                so.FindProperty("onlyPlayerBlast").boolValue = onlyPlayerBlast;
+                if (guards != null)
+                {
+                    var list = guards.Where(g => g != null).Select(g => g.GetComponent<DesertGecko.Enemies.EnemyBase>()).Where(e => e != null).ToArray();
+                    var prop = so.FindProperty("guards");
+                    prop.arraySize = list.Length;
+                    for (int i = 0; i < list.Length; i++)
+                        prop.GetArrayElementAtIndex(i).objectReferenceValue = list[i];
+                }
                 so.ApplyModifiedPropertiesWithoutUndo();
                 occupied.Add((wx, width / 2f));
+            }
+
+            static void SetSprites(SerializedProperty list, Sprite[] sprites)
+            {
+                list.arraySize = sprites.Length;
+                for (int i = 0; i < sprites.Length; i++)
+                    list.GetArrayElementAtIndex(i).objectReferenceValue = sprites[i];
             }
 
             /// <summary>
             /// Göçük: tavandaki kayalar (rockXs) ve galerinin destek kirişleri (beamXs, tabanı floorY). Oyuncu triggerX'i
             /// floorY hizasında geçince çöküş startX'ten sağa ilerler; kirişler kare kare kırılır, kayalar sırayla düşer.
             /// </summary>
+            float[] pourXs;
+            float pourFloor, pourCeiling;
+
+            /// <summary>Bir sonraki CaveIn için: göçüğün üst kattaki yarıklardan alt tünele döküleceği yerler.</summary>
+            float[] pourHalves;
+
+            public void CaveInPours(float lowerFloor, float lowerCeiling, float[] xs, float[] gapHalves)
+            {
+                pourXs = xs.Select(x => x + OriginX).ToArray();
+                pourHalves = gapHalves;
+                pourFloor = lowerFloor;
+                pourCeiling = lowerCeiling;
+            }
+
             public void CaveIn(float trigger, float start, float floorY, float roofY, float sealX, float[] rockXs, float[] beamXs)
             {
                 var rocks = new List<FallingRock>();
@@ -4656,13 +4710,13 @@ namespace DesertGecko.EditorTools
                 foreach (float x in beamXs)
                     beams.Add(Prop(Name("DestekKirisi"), beamFrames[0], x + OriginX, floorY - 0.05f, -3)); // içinden geçilir
 
-                // Çıkışı kapatan moloz: başta görünmez. Cephenin ardındaki eğimli kütleyi CaveIn kendisi kurar (tavanın toprağı).
-                Sprite[] sealFrames = Enumerable.Range(0, 6).Select(i => TestSceneBuilder.Prop("mgr_muhur_" + i)).ToArray();
-                SpriteRenderer seal = Prop(Name("Muhur"), sealFrames[0], sealX + OriginX, floorY - 0.05f, 5);
-                seal.enabled = false;
-                var sealBox = seal.gameObject.AddComponent<BoxCollider2D>(); // Default katmanı: durdurur, tırmanılmaz
+                // Mühür: görünmez çarpışma (Default: durdurur, tırmanılmaz). Görüntüsü göçük kütlesinin kendisi (CaveIn).
+                var sealGo = new GameObject(Name("Muhur"));
+                sealGo.transform.SetParent(actors);
+                sealGo.transform.position = new Vector3(sealX + OriginX, floorY, 0f);
+                var sealBox = sealGo.AddComponent<BoxCollider2D>();
                 sealBox.size = new Vector2(1.4f, roofY - floorY + 0.2f);
-                sealBox.offset = new Vector2(0f, (roofY - floorY) / 2f + 0.1f);
+                sealBox.offset = new Vector2(-0.7f, (roofY - floorY) / 2f + 0.1f);
                 sealBox.enabled = false;
 
                 var go = new GameObject(Name("Gocuk"));
@@ -4670,7 +4724,10 @@ namespace DesertGecko.EditorTools
                 go.AddComponent<DesertGecko.Environment.CaveIn>().Configure(trigger + OriginX, floorY - 0.5f, start + OriginX, floorY, roofY,
                     sealX + OriginX, rocks.ToArray(), beams.ToArray(), beamFrames, LayerArt(DeepArt),
                     Enumerable.Range(0, 8).Select(i => TestSceneBuilder.Prop("enkaz_toprak_" + i)).Where(c => c != null).ToArray(),
-                    seal, sealBox, sealFrames);
+                    sealBox);
+                if (pourXs != null)
+                    go.GetComponent<DesertGecko.Environment.CaveIn>().ConfigurePours(pourXs, pourHalves, pourFloor, pourCeiling);
+                pourXs = null;
             }
 
             SpriteRenderer Prop(string name, Sprite sprite, float wx, float y, int order)
@@ -4927,12 +4984,12 @@ namespace DesertGecko.EditorTools
                 TestSceneBuilder.PropDecor(decor, sprite, x + OriginX, groundTop, ctx.Tile);
             }
 
-            public void Scorpion(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Scorpion, actors, Name("Akrep"), x + OriginX, groundTop);
+            public GameObject Scorpion(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Scorpion, actors, Name("Akrep"), x + OriginX, groundTop);
             /// <summary>Bard: yarasa çağıran gitarist. Yarasalarını kendi getirir; yanına ayrıca Yarasa koyma.</summary>
             public void Bard(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Bard, actors, Name("Bard"), x + OriginX, groundTop);
             public void Barmen(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Barman, actors, Name("Barmen"), x + OriginX, groundTop);
             public void Serif(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Deputy, actors, Name("Serif"), x + OriginX, groundTop);
-            public void Jackal(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Jackal, actors, Name("Cakal"), x + OriginX, groundTop);
+            public GameObject Jackal(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Jackal, actors, Name("Cakal"), x + OriginX, groundTop);
             public void Armadillo(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Armadillo, actors, Name("Armadillo"), x + OriginX, groundTop);
             public void Diken(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.SpikeMutant, actors, Name("DikenMutanti"), x + OriginX, groundTop);
             /// <summary>Mavi Dev: sıçrayıp yere çarpan, şok dalgası çıkaran mini-boss. Önünde düz, geniş zemin ister.</summary>
@@ -5051,20 +5108,21 @@ namespace DesertGecko.EditorTools
             /// Haydut Yarasa: <paramref name="roofY"/> tavanın/telin alt yüzü; yarasa oraya asılı uyur.
             /// <paramref name="wakeHalfWidth"/> verilirse Gila yatayda bu kadar yaklaşınca uyanır (dövüş odasında odanın tamamı).
             /// </summary>
-            public void Yarasa(float x, float roofY, float wakeHalfWidth = 0f)
+            public GameObject Yarasa(float x, float roofY, float wakeHalfWidth = 0f)
             {
                 GameObject bat = CombatSetupBuilder.Place(ctx.Combat.BanditBat, actors, Name("Yarasa"), x + OriginX, roofY - 0.5f);
                 if (wakeHalfWidth <= 0f)
-                    return;
+                    return bat;
                 var so = new SerializedObject(bat.GetComponent<BanditBat>());
                 so.FindProperty("wakeHalfWidth").floatValue = wakeHalfWidth;
                 so.ApplyModifiedPropertiesWithoutUndo();
+                return bat;
             }
 
             /// <summary>Çalı Faresi'nin gizli haliyle aynı, zararsız çalı: oyuncu her çalıdan şüphelensin.</summary>
             public void SahteCali(float x, float groundTop) => Deco("yuz_top_a", x, groundTop);
 
-            public void Snake(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Rattlesnake, actors, Name("Yilan"), x + OriginX, groundTop);
+            public GameObject Snake(float x, float groundTop) => CombatSetupBuilder.Place(ctx.Combat.Rattlesnake, actors, Name("Yilan"), x + OriginX, groundTop);
             public void Bug(float x, float y) => CombatSetupBuilder.Place(ctx.Combat.Bug, actors, Name("Bocek"), x + OriginX, y);
             public void Crystal(float x, float y) => CombatSetupBuilder.Place(ctx.Combat.Crystal, actors, Name("Kristal"), x + OriginX, y);
             public void Checkpoint(float x, float groundTop)

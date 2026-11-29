@@ -66,13 +66,30 @@ namespace DesertGecko.Weapons
                     continue;
                 }
                 var damageable = other.GetComponentInParent<IDamageable>();
-                if (damageable != null && damage > 0 && distance <= radius && touched.Add((Object)damageable) && damageable.IsAlive)
+                // Uzun cisimler (7 birimlik göçük tıkacı): merkezden ölçülen uzaklık dibine atılan dinamiti kaçırıyordu.
+                float near = damageable != null ? Vector2.Distance(other.ClosestPoint(at), at) : distance;
+                if (damageable != null && damage > 0 && near <= radius && touched.Add((Object)damageable) && damageable.IsAlive)
                     damageable.TakeDamage(new DamageInfo(damage, new Vector2(Mathf.Sign(away.x + 0.0001f), 0f), DamageKind.Explosion, blast));
 
                 Rigidbody2D rb = other.attachedRigidbody;
                 if (rb != null && rb.bodyType == RigidbodyType2D.Dynamic && touched.Add(rb))
                     rb.AddForce(direction * (BodyImpulse * falloff * rb.mass), ForceMode2D.Impulse);
             }
+
+            // Kırılabilir kayalar ayrıca: çevrede enkaz (göçük topakları) çoksa yukarıdaki sorgunun sınırı (32) dolup
+            // kaya listeye hiç girmiyordu. Uzaklık kayanın en yakın noktasından (uzun göçük tıkacı).
+            if (damage > 0)
+                for (int i = Environment.BreakableRock.All.Count - 1; i >= 0; i--)
+                {
+                    Environment.BreakableRock rock = Environment.BreakableRock.All[i];
+                    if (rock == null || !rock.IsAlive || touched.Contains(rock) || rock.Body == null || !rock.Body.enabled)
+                        continue;
+                    if (Vector2.Distance(rock.Body.ClosestPoint(at), at) > radius)
+                        continue;
+                    touched.Add(rock);
+                    Vector2 away = (Vector2)rock.Body.bounds.center - at;
+                    rock.TakeDamage(new DamageInfo(damage, new Vector2(Mathf.Sign(away.x + 0.0001f), 0f), DamageKind.Explosion, blast));
+                }
 
             // Çarpıştırıcısı olmayanlar: yerdeki silahlar ve yerdeki dinamitler.
             foreach (WeaponPickup pickup in Object.FindObjectsByType<WeaponPickup>(FindObjectsInactive.Exclude))

@@ -28,8 +28,6 @@ OUT = ROOT / "Assets" / "Sprites" / "Environment" / "Props"
 # hizalama ("base": taban ortası, "center": karenin sütun ortası; düşen malzeme gibi tabanı belirsiz şeritler için)
 STRIPS = [
     dict(src="maden_kiris_cokus_ham.png", out="mgr_destek", count=5, height=128, ref=0, anchor="base"),
-    # Tüneli kapatan moloz: son kare galeri katının tabanından tavanına (4 birim)
-    dict(src="maden_muhur_ham.png", out="mgr_muhur", count=6, height=128, ref=-1, anchor="center"),
 ]
 
 

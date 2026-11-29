@@ -93,6 +93,13 @@ namespace DesertGecko.Weapons
             for (int i = 0; i < count; i++)
             {
                 Collider2D other = hits[i].collider;
+                // Kırılabilir kaya (göçük tıkacı zemin katmanında): sekmesin, değdiği yerde patlasın.
+                var rock = other.GetComponentInParent<Environment.BreakableRock>();
+                if (rock != null && rock.IsAlive)
+                {
+                    Explode(hits[i].point);
+                    return;
+                }
                 if (((1 << other.gameObject.layer) & GameLayers.GroundMask) != 0)
                 {
                     BounceOff(hits[i]);
