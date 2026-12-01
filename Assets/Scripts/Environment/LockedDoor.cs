@@ -6,7 +6,8 @@ using UnityEngine;
 namespace DesertGecko.Environment
 {
     /// <summary>
-    /// Harabe bankanın çatı katındaki kaçış kapısı: zincirli ve asma kilitli. Gila kapıya dayanınca ya da dille
+    /// Harabe bankanın çatı katındaki kaçış kapısı: zincirli ve asma kilitli. Yandan görünüş: kapalı kapı duvarın
+    /// boşluğunda ince bir tahta (kenarı görünür); açılınca kanat dışarı, bize doğru döner ve yüzü görünür. Gila kapıya dayanınca ya da dille
     /// çekince kapı zorlanır: zincir şıngırdar, kapı titrer, "Kilitli!" yazısı çıkar. Anahtar (<see cref="BankKey"/>)
     /// alındıysa ilk dokunuşta kilit açılır: asma kilit yere düşer, kapı açılır, çarpışması kalkar.
     /// Çarpışma ayrı bir çocukta (Default katmanı: tırmanılmaz).
@@ -16,8 +17,14 @@ namespace DesertGecko.Environment
     {
         [SerializeField] BankKey key;
         [SerializeField] Sprite closedSprite, openSprite;
-        [Tooltip("Açık kapının görseli kapalıdan bu kadar aşağı uzanır (kanat yere sarkar), birim")]
-        [SerializeField] float openDrop = 0.48f;
+        [Tooltip("Açılan kanadın yeri (birim): kapalı kapıdan dışarıya, menteşe duvarın dış yüzünde")]
+        [SerializeField] Vector2 openOffset = new Vector2(2.4f, 0f);
+        [Tooltip("Açılan kanat oyuncunun arkasında kalsın")]
+        [SerializeField] int openOrder = -11;
+        [Tooltip("Varsa açılış bu kanatla oynatılır: kapalı (zincirli) görsel gizlenir, kanat menteşesinden döner")]
+        [SerializeField] DoorSwing swing;
+        [Tooltip("Asma kilidin yeri (kapının alt ortasından, birim): kilit odanın içinde, kapının iç yüzünde")]
+        [SerializeField] Vector2 lockOffset = new Vector2(0f, 1.3f);
         [SerializeField] Collider2D blocker;
         [SerializeField] Sprite padlockSprite;
         [SerializeField] Font font;
@@ -40,7 +47,7 @@ namespace DesertGecko.Environment
 
         public bool IsAlive => !open;
         public float TeaseDuration => 0.45f;
-        public Vector2 LockPoint => (Vector2)transform.position + new Vector2(0f, 1.3f);
+        public Vector2 LockPoint => (Vector2)transform.position + lockOffset;
         public bool IsOpen => open;
 
         void Awake()
@@ -110,19 +117,29 @@ namespace DesertGecko.Environment
             open = true;
             if (key != null)
                 key.Use();
-            sr.sprite = openSprite;
-            transform.position = home + Vector3.down * openDrop;
-            home = transform.position;
+            Vector2 lockPoint = LockPoint;
+            if (swing != null)
+            {
+                sr.enabled = false; // zincirli kapalı kapı gider, kanat menteşesinden dönerek açılır
+                swing.Open();
+            }
+            else
+            {
+                sr.sprite = openSprite;
+                sr.sortingOrder = openOrder;
+                transform.position = home + (Vector3)openOffset;
+                home = transform.position;
+            }
             if (blocker != null)
                 blocker.enabled = false;
             OneShotSound.Play(openSound);
             CameraShake.AddAt(home, 0.2f);
-            PixelBurst.Spawn(LockPoint, sparkColor, 12, 3.5f, 0.5f);
+            PixelBurst.Spawn(lockPoint, sparkColor, 12, 3.5f, 0.5f);
             WorldMessage.Show(transform, 3.8f, "Kilit açıldı!", font, 1.4f);
             if (padlockSprite != null)
             {
                 var go = new GameObject("DusenKilit");
-                go.transform.position = LockPoint;
+                go.transform.position = lockPoint;
                 var psr = go.AddComponent<SpriteRenderer>();
                 psr.sprite = padlockSprite;
                 psr.sortingOrder = sr.sortingOrder + 1;

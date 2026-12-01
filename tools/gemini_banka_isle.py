@@ -41,7 +41,22 @@ SHEETS = {
     "banka_cevre": (3.0, ["iskelet_yatan", "iskelet_oturan", "kafatasi_yigin", "at_iskelet", "inek_kafatasi",
                           "posta_arabasi", "el_arabasi", "teker", "sandik_yigini", "varil",
                           "varil_kirik", "direk", "yalak", "komur_enkaz"]),
-    "banka_doseme": (3.0, ["doseme", "doseme_kirik_sag", "doseme_kirik_sol", "cati_dosemesi", "pervaz"]),
+    "banka_doseme": (3.0, [None, None, None, "cati_dosemesi", "pervaz"]),
+    # Düz 2D döşeme (üst yüzü görünmez): eski perspektifli döşemenin yerine
+    # Düz 2D kapılar ve duvar dokusu: giriş ve kaçış kapısı yandan ince (kapalı), açılınca kanat önden görünür
+    "banka2d_kapi": (3.0, ["duvar_tas", None, None, "giris_kanat", "kacis_kenar", "kacis_kanat"]),
+    # Düz 2D eşyalar: eski perspektifli bank, dinamit sandığı, devrik masa, yazı masası, sandıklar, dolap, varil yerine
+    "banka2d_esya": (3.0, ["bank", "dinamit_sandik", None, "devrik_masa", "not_masa", "sandik_yigini", "sandik_kirik",
+                           "dolap", "varil", "komur_enkaz"]),
+    # Düz 2D: patron koltuğu, devrik sandalye, teker (sayfanın geri kalanı banka2d_esya3'te yandan yeniden çizildi)
+    "banka2d_esya2": (3.0, [None, None, None, None, None, "teker", None, None, None]),
+    # Tam yan profil: patron koltuğu, devrik sandalye, dolu ve boş dinamit sandığı, yazı masası (bank açılı çıktı: atlanır)
+    "banka2d_esya4": (3.0, ["koltuk", "devrik_sandalye", "dinamit_sandik", "dinamit_bos", None, "not_masa"]),
+    # Tam yan profil (kamera yer hizasında): el arabası, yalak, kırık merdiven, kâğıt yığını, yerdeki kâğıtlar, para
+    "banka2d_esya3": (3.0, ["el_arabasi", "yalak", "merdiven_kirik", "kagit_yigini", "kagitlar_yerde", "para_dagilmis"]),
+    # Kapı sistemi ve dış duvar: kırık giriş kapısı, kapı çerçevesi, tahta enkazı, zincirli kilit, köşe taşı, kaide
+    "banka2d_kapi2": (3.0, ["kirik_kapi", "kapi_cercevesi", "enkaz_tahta", "asma_kilit_zincir", None, "kaide"]),
+    "banka2d_doseme": (3.0, ["doseme", "doseme_kirik_sag", "doseme_kirik_sol", None, None]),
 }
 # Ad başına özel oran (büyük çizilen nesneler küçültülür)
 SCALE = {
@@ -53,12 +68,23 @@ SCALE = {
     # Paneller ve sütunlar kat yüksekliği (4.25 birim = 136 piksel) kadar; döşeme ~1 birim kalın
     "duvar_pencere": 2.6, "duvar_kirik_pencere": 2.6, "duvar_delik": 2.6, "duvar_patron": 2.6,
     "duvar_patron_yirtik": 2.6, "duvar_cati": 2.6, "sutun": 2.6, "sutun_catlak": 2.6,
-    "doseme": 4.3, "doseme_kirik_sag": 4.3, "doseme_kirik_sol": 4.3, "korniz": 3.0,
+    "korniz": 3.0,
+    "bank": 4.0, "dinamit_sandik": 5.0, "devrik_masa": 5.0, "not_masa": 4.1, "sandik_kirik": 3.0,
+    "dolap": 3.4, "varil": 3.5, "komur_enkaz": 3.6,
+    "koltuk": 5.5, "devrik_sandalye": 5.2, "teker": 3.6, "dinamit_bos": 5.0,
+    "el_arabasi": 3.3, "yalak": 4.2, "kagitlar_yerde": 3.5, "para_dagilmis": 3.6,
+    "duvar_tas": 3.8,
+    "kirik_kapi": 3.4, "kapi_cercevesi": 3.4, "enkaz_tahta": 4.6, "asma_kilit_zincir": 6.5, "kaide": 5.6,
+    # banka2d_esya4 ölçüleri (önceki sayfadaki aynı adların yerine geçer; sözlükte sonraki değer geçerli) "giris_kanat": 3.0, "kacis_kenar": 3.5, "kacis_kanat": 3.6,
 }
 # Paneller ve döşemeler çerçevesiz kesilir: kenardaki siyah çizgi atılır, yan yana dikişsiz dizilsin.
 INSET = {"duvar_pencere": 9, "duvar_kirik_pencere": 9, "duvar_delik": 9, "duvar_patron": 9,
-         "duvar_patron_yirtik": 9, "duvar_cati": 9}
+         "duvar_patron_yirtik": 9, "duvar_cati": 9, "duvar_tas": 4}
 DILATE = {"banka_patron": 1}
+# Yan yana tekrar eden şeritlerin uçlarındaki siyah çerçeve kesilir (kaynak pikseli): dikiş görünmesin
+HCROP = {"doseme": 8, "korniz": 60}
+# İçi gri zeminle aynı renkte kalan kapalı boşluklar (posta arabasının pencereleri) şeffaf olur: arkasındaki ateş görünsün
+HOLES = {"posta_arabasi"}
 MIN_AREA = 900  # kaynak pikseli; bundan küçük parçalar (taş kırıntısı) en yakın nesneye katılır
 
 
@@ -123,6 +149,146 @@ def magenta(rgb):
     return ndimage.binary_dilation(m, iterations=3)
 
 
+def extras():
+    """Elle kesilen parçalar: BANK tabelası (kemerli duvarın üstünden) ve zincirsiz ince giriş kapısı."""
+    made = []
+    rgb = load("banka2d_kapi")
+    x0, y0, x1, y1 = 606, 70, 772, 136  # tabela tahtası
+    out = shrink(rgb[y0:y1, x0:x1], np.ones((y1 - y0, x1 - x0), bool), 3.0)
+    path = PROPS / "banka_tabela_bank.png"
+    Image.fromarray(out).save(path)
+    made.append(path)
+    # Giriş kapısı yandan (kapalı): kaçış kapısının ince tahtası, zincir ve kilit olmadan. Tahtanın sütunu üst
+    # satırlardan bulunur, zincirin kapladığı satırlar tahtanın sağlam bir satırıyla doldurulur.
+    edge = np.array(Image.open(PROPS / "banka_kacis_kenar.png").convert("RGBA"))
+    top = edge[:12]
+    cols = np.nonzero((top[..., 3] > 0).mean(0) > 0.8)[0]
+    c0, c1 = cols.min(), cols.max() + 1
+    plank = edge[:, c0:c1].copy()
+    ref = plank[4:12]
+    wood = np.median(ref[..., :3].reshape(-1, 3), axis=0)
+    for y in range(plank.shape[0]):
+        row = plank[y]
+        bad = (row[..., 3] == 0).any() or np.abs(row[..., :3].astype(int) - wood).sum(1).mean() > 90
+        if bad:
+            plank[y] = ref[y % len(ref)]
+    path = PROPS / "banka_giris_kenar.png"
+    Image.fromarray(plank).save(path)
+    made.append(path)
+    # Kırık döşeme uçları (Gemini çizimi) döşemeye birebir bağlansın: sağlam taraftaki şeridin boyu döşemenin
+    # boyuna eşitlenir, şeridin üstünden yukarı taşan kıymık kesilir (üstleri aynı hizada), yalnız kırık ucun
+    # yakını kalır (sağlam kısmı döşemenin kendisi çizer). Sağlam taraf düz kesilir: döşemenin bittiği yere oturur.
+    floor_h = Image.open(PROPS / "banka_doseme.png").size[1]
+    for name, broken_right in (("doseme_kirik_sag", True), ("doseme_kirik_sol", False)):
+        im = np.array(Image.open(PROPS / f"banka_{name}.png").convert("RGBA"))
+        col = 3 if broken_right else im.shape[1] - 4  # sağlam uçtaki sütun
+        rows = np.nonzero(im[:, col, 3])[0]
+        strip_top, strip_h = rows.min(), rows.max() - rows.min() + 1
+        k = floor_h / strip_h
+        pil = Image.fromarray(im).resize((max(1, round(im.shape[1] * k)), max(1, round(im.shape[0] * k))), Image.NEAREST)
+        im = np.array(pil)
+        strip_top = round(strip_top * k)
+        im = im[strip_top:]
+        # Bantlar (tahta sırası, ayırıcı çizgi, kiriş, süsleme, alt çizgi) döşemedekiyle aynı satırlara gelsin:
+        # parçanın satırları döşemenin bant sınırlarına göre parça parça doğrusal eşlenir. Sınırlar iki görselin
+        # satır parlaklığından ölçüldü (25 satırlık şerit): kırık parça -> döşeme
+        piece_rows = [0, 5, 16, 20, 21, floor_h - 1]
+        floor_rows = [0, 7, 13, 19, 20, floor_h - 1]
+        remapped = im.copy()
+        for y in range(min(floor_h, im.shape[0])):
+            remapped[y] = im[int(round(np.interp(y, floor_rows, piece_rows)))]
+        im = remapped
+        # Renkler döşemenin kendisi: şeridin içi doğrudan döşemenin dokusuyla doldurulur (aynı satır, yatayda
+        # devam eden doku). Gemini çiziminden yalnız kırık ucun şekli, kırık kenarın koyu çizgisi ve alttan
+        # sarkan kıymıklar kalır.
+        floor_px = np.array(Image.open(PROPS / "banka_doseme.png").convert("RGBA"))
+        fw = floor_px.shape[1]
+        alpha = im[..., 3] > 0
+        out = im.copy()
+        outline = np.array([0x2A, 0x1C, 0x14, 0xFF], np.uint8)
+        for y in range(min(floor_h, im.shape[0])):
+            xs = np.nonzero(alpha[y])[0]
+            tip = (xs.max() if broken_right else xs.min()) if len(xs) else -1
+            for x in range(im.shape[1]):
+                if not alpha[y, x]:
+                    continue
+                if x == tip:
+                    out[y, x] = outline  # kırık kenarda tek piksel koyu çizgi
+                    continue
+                fx = x % fw if broken_right else (fw - (im.shape[1] - x) % fw) % fw
+                out[y, x] = floor_px[y, fx]
+        im = out
+        w = im.shape[1]
+        im = im[:, int(w * 0.5):] if broken_right else im[:, :int(w * 0.5)]
+        ys = np.nonzero(im[..., 3].any(1))[0]
+        im = im[:ys.max() + 1]
+        Image.fromarray(im).save(PROPS / f"banka_{name}.png")
+    # Giriş kapısı açık: önden görünen kanat dışarı doğru çaprazlanır. Menteşe tarafı (sağ) tam boyda, serbest
+    # ucu (sol) bize yaklaştığı için biraz uzar; kanat daralır. Alt kenar yerde kalır.
+    leaf = np.array(Image.open(PROPS / "banka_giris_kanat.png").convert("RGBA"))[:, ::-1]  # menteşeler sağda: duvar tarafı
+    lh, lw = leaf.shape[:2]
+    nw, grow = int(lw * 0.55), 0.1
+    oh = int(lh * (1 + grow)) + 1
+    ajar = np.zeros((oh, nw, 4), np.uint8)
+    for x in range(nw):
+        t = 1 - x / max(1, nw - 1)          # 1: serbest uç (sol), 0: menteşe (sağ)
+        colh = lh * (1 + grow * t)
+        sx = min(lw - 1, int(x / nw * lw))
+        for y in range(int(colh)):
+            sy = min(lh - 1, int(y / colh * lh))
+            ajar[oh - int(colh) + y, x] = leaf[sy, sx]
+    shade = ajar[..., :3].astype(float) * 0.85  # yan dönmüş kanat biraz gölgede
+    ajar[..., :3] = shade.astype(np.uint8)
+    Image.fromarray(ajar).save(PROPS / "banka_giris_kanat_acik.png")
+    made.append(PROPS / "banka_giris_kanat_acik.png")
+    # --- Kapı sistemi (DoorSwing): kanadın menteşesi etrafında dönüşü, önden görünüşünden üretilir ---
+    def swing_frame(face, open_frac, grow, shade):
+        """face: menteşesi solda, önden görünen kanat. open_frac 0: kenarından (ince tahta), 1: tam önden.
+        grow > 0: serbest uç bize yaklaşır (uzar), < 0: arkaya gider (kısalır). Alt kenar yerde kalır."""
+        fh, fw = face.shape[:2]
+        nw = max(5, int(round(5 + (fw - 5) * open_frac)))
+        g = grow * open_frac
+        oh = int(np.ceil(fh * (1 + max(0.0, g)))) + 1
+        out = np.zeros((oh, nw, 4), np.uint8)
+        for x in range(nw):
+            t = x / max(1, nw - 1)              # 0: menteşe, 1: serbest uç
+            colh = fh * (1 + g * t)
+            sx = min(fw - 1, int((x + 0.5) / nw * fw))
+            for y in range(int(colh)):
+                sy = min(fh - 1, int(y / colh * fh))
+                out[oh - int(colh) + y, x] = face[sy, sx]
+        k = 1 - (1 - shade) * open_frac
+        out[..., :3] = (out[..., :3].astype(float) * k).astype(np.uint8)
+        ys = np.nonzero(out[..., 3].any(1))[0]
+        return out[ys.min():]
+
+    # Giriş: kırık kanat içeri açılmış, arkada kalır (serbest ucu küçülür, gölgede). Menteşe solda (duvarda).
+    broken = np.array(Image.open(PROPS / "banka_kirik_kapi.png").convert("RGBA"))
+    for i, f in enumerate((0.0, 0.15, 0.3, 0.45, 0.55, 0.62)):
+        Image.fromarray(swing_frame(broken, f, -0.2, 0.68)).save(PROPS / f"banka_giris_ac_{i}.png")
+        made.append(PROPS / f"banka_giris_ac_{i}.png")
+    # Kaçış kapısı: dışarı, bize doğru açılır (serbest ucu büyür). 6 kare: 0 kapalı (kenardan) ... 5 açık.
+    face = np.array(Image.open(PROPS / "banka_kacis_kanat.png").convert("RGBA"))
+    for i, f in enumerate((0.0, 0.18, 0.38, 0.58, 0.76, 0.9)):
+        Image.fromarray(swing_frame(face, f, 0.12, 0.92)).save(PROPS / f"banka_kacis_ac_{i}.png")
+        made.append(PROPS / f"banka_kacis_ac_{i}.png")
+    # Dış duvar: köşe taşlı sütun, dikey tekrar eder (uzun-kısa taş çifti bir periyot). Kaynaktan dört taş kesilir.
+    corner_src = load("banka2d_kapi2")
+    cx0, cy0, cx1, cy1 = 560, 466, 682, 655
+    region = corner_src[cy0:cy1, cx0:cx1]
+    border = np.concatenate([corner_src[:4].reshape(-1, 3), corner_src[:, :4].reshape(-1, 3)])
+    mask = np.abs(region - np.median(border, axis=0)).sum(2) >= 30
+    tile = shrink(region, mask, (cx1 - cx0) / 32)
+    Image.fromarray(tile).save(PROPS / "banka_kose_tasi.png")
+    made.append(PROPS / "banka_kose_tasi.png")
+    # Duvar dolgusu: iç duvar panelinin pencere dışındaki taş kısmı (aynı taş, aynı renk); köşe taşlarının arkasında
+    panel = np.array(Image.open(PROPS / "banka_duvar_pencere.png").convert("RGBA"))
+    Image.fromarray(panel[:, 4:36]).save(PROPS / "banka_duvar_dolgu.png")
+    made.append(PROPS / "banka_duvar_dolgu.png")
+    print(f"banka_tabela_bank: {out.shape[1]}x{out.shape[0]}, banka_giris_kenar: {plank.shape[1]}x{plank.shape[0]}")
+    return made
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true")
@@ -149,6 +315,13 @@ def main():
                 mask[:] = True  # panel: dikdörtgenin tamamı
             mask &= ~magenta(crop)
             mask = ndimage.binary_fill_holes(mask) & ~magenta(crop) if not inset else mask
+            if name in HOLES:
+                border = np.concatenate([rgb[:4].reshape(-1, 3), rgb[:, :4].reshape(-1, 3)])
+                near = np.abs(crop - np.median(border, axis=0)).sum(2) < 40
+                mask &= ~ndimage.binary_opening(near, iterations=2)
+            if name in HCROP:
+                c = HCROP[name]
+                crop, mask = crop[:, c:-c], mask[:, c:-c]
             out = shrink(crop, mask, SCALE.get(name, base))
             ys, xs = np.nonzero(out[..., 3])
             if len(ys) == 0:
@@ -158,6 +331,8 @@ def main():
             Image.fromarray(out).save(path)
             made.append(path)
             print(f"banka_{name}: {out.shape[1]}x{out.shape[0]}")
+    if not args.list:
+        made += extras()
     if args.preview and made:
         tiles = [Image.open(p).convert("RGBA") for p in made]
         cols, pad = 8, 6

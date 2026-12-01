@@ -25,6 +25,8 @@ namespace DesertGecko.Environment
         [SerializeField] Vector2 respawnOffset = new Vector2(0f, 0.1f);
         [SerializeField] Color burstColor = new Color32(0xFF, 0xB0, 0x48, 0xFF);
         [SerializeField] Color smokeColor = new Color32(0xB4, 0xA8, 0xA2, 0xFF);
+        [Tooltip("Görselsiz checkpoint (büyük bina içi): kıvılcım, duman ve ses yok, yalnız doğma noktası")]
+        [SerializeField] bool silent;
 
         static Checkpoint current;
 
@@ -66,6 +68,8 @@ namespace DesertGecko.Environment
             litAt = Time.time;
             health.SetCheckpoint((Vector2)transform.position + respawnOffset);
 
+            if (silent)
+                return;
             PixelBurst.Spawn(LanternPosition, burstColor, 14, 3.5f, 0.6f);
             if (audioSource != null && igniteClip != null)
                 audioSource.PlayOneShot(igniteClip);
@@ -77,7 +81,8 @@ namespace DesertGecko.Environment
         {
             litAt = float.NegativeInfinity;
             ShowOff();
-            PixelBurst.Spawn(LanternPosition, smokeColor, 8, 1.5f, 0.7f); // sönen fenerden son duman
+            if (!silent)
+                PixelBurst.Spawn(LanternPosition, smokeColor, 8, 1.5f, 0.7f); // sönen fenerden son duman
         }
 
         void ShowOff()

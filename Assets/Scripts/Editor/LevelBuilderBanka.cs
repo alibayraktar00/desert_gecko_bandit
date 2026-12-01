@@ -19,6 +19,9 @@ namespace DesertGecko.EditorTools
         // =====================================================================
         const float BankF1 = 1f, BankF2 = 5.25f, BankF3 = 9.5f, BankF4 = 13.75f, BankRoof = 18.2f;
         const float BankLeft = 49f, BankRight = 92f;
+        const float BankSlab = 25f / 32f;  // döşeme kalınlığı (banka_doseme görselinin boyu)
+        const float BankDoorTop = 3.1f;    // kapı boşluklarının yüksekliği
+        const float BankWallThick = 1f;    // dış duvarların kalınlığı
 
         /// <summary>Harabe bankayı görüntüler (sahneyi kaydetmez): tamamı geniş açıyla, sonra her kat. Temp/Screenshots/banka_*.png</summary>
         public static string PreviewBank()
@@ -42,21 +45,22 @@ namespace DesertGecko.EditorTools
             // --- Dışarısı: soyulmuş bankanın önü. Yanmış posta arabası, iskeletler. ---
             p.PlaceSign(37.2f, BankF1, "Harabe Banka");
             p.BankProp("kafatasi_yigin", 39.8f, BankF1 - 0.05f);
-            p.BankProp("posta_arabasi", 42.3f, BankF1 - 0.05f);
-            p.BankFlame(41f, BankF1 + 1.4f, 1.2f);
-            p.BankFlame(43.4f, BankF1 + 0.1f, 0.9f);
-            p.BankProp("iskelet_yatan", 44.4f, BankF1 - 0.05f, -9);
-            p.BankProp("inek_kafatasi", 36.2f, BankF1 - 0.05f);
+            p.BurningWagon(41.6f, BankF1);
+            p.BankProp("iskelet_yatan", 36.4f, BankF1 - 0.05f, -9);
+            p.BankProp("inek_kafatasi", 34.4f, BankF1 - 0.05f, -9);
             p.Bug(38.2f, BankF1 + 1.4f);
 
             // --- Kabuk: duvarlar, çatı, kat döşemeleri ---
-            p.BankEntrance(47.5f, BankF1, 53f, 47.6f, 49.2f, BankF2);
-            p.BankWall(46f, 49f, 5.65f, BankRoof);
-            p.BankWall(92f, 95f, BankF1, BankF4);
-            p.BankWall(92f, 95f, 16.6f, BankRoof);
-            p.BankFloor(45.6f, 95.4f, BankRoof); // çatının tabanı: çatı katının tavanı
-            p.BankCornice(45.2f, 95.8f, BankRoof - 0.5f);
-            float cornice = BankRoof - 0.5f + 27f / 32f;
+            // Yan duvarlar kesit: kapılar duvarın içindeki boşluklar (yandan görünüş)
+            // Duvarlar 1 birim kalın: 2D kesitte ince bir duvar olarak görünsün
+            p.BankWall(BankLeft - BankWallThick, BankLeft, BankF1 + BankDoorTop, BankRoof);
+            p.BankEntrance(BankLeft - BankWallThick, BankLeft, BankF1, BankF1 + BankDoorTop, 53f);
+            p.BankWall(BankRight, BankRight + BankWallThick, BankF1, BankF4, 1);
+            p.BankWall(BankRight, BankRight + BankWallThick, BankF4 + BankDoorTop, BankRoof, 1);
+            p.BankProp("kaide", BankRight + BankWallThick / 2f, BankF1 - 0.05f, LevelPainter.BankWallOrder + 2); // duvarın taş kaidesi
+            p.BankFloor(BankLeft - BankWallThick - 0.4f, BankRight + BankWallThick + 0.4f, BankRoof); // çatı katının tavanı
+            p.BankCornice(BankLeft - BankWallThick - 0.8f, BankRight + BankWallThick + 0.8f, BankRoof - 27f / 32f); // üstü çatıyla aynı hizada
+            float cornice = BankRoof;
             p.BankProp("cati", 70.5f, cornice - 0.1f, LevelPainter.BankWallOrder);
 
             p.BankFloor(BankLeft, 83f, BankF2, brokenRight: true);        // lobiden çıkış deliği: 83-87
@@ -74,11 +78,12 @@ namespace DesertGecko.EditorTools
             p.BankPanels(62f, BankRight, BankF2, storey, "duvar_kirik_pencere", "duvar_pencere", "duvar_delik", "duvar_pencere", "duvar_kirik_pencere");
             p.BankPanels(BankLeft, BankRight, BankF3, storey, "duvar_pencere", "duvar_pencere", "duvar_kirik_pencere", "duvar_pencere",
                 "duvar_delik", "duvar_pencere", "duvar_kirik_pencere", "duvar_pencere");
-            p.BankPanels(BankLeft, BankRight, BankF4, BankRoof - 0.94f - BankF4, "duvar_cati", "duvar_cati", "duvar_cati", "duvar_cati",
+            p.BankPanels(BankLeft, BankRight, BankF4, BankRoof - BankSlab - BankF4, "duvar_cati", "duvar_cati", "duvar_cati", "duvar_cati",
                 "duvar_cati", "duvar_cati", "duvar_cati");
 
             // --- 1. kat: lobi. İçeri girilince kapı çöker; checkpoint kapının hemen içinde. ---
-            p.Checkpoint(50.6f, BankF1);
+            // Bütün bina tek checkpoint: içeri girince Gila ölürse kapının hemen içinde doğar (görselsiz)
+            p.SilentCheckpoint(50.6f, BankF1);
             p.BankProp("bank", 56f, BankF1 - 0.05f);
             p.BankProp("gise", 64.5f, BankF1 - 0.05f);
             p.BankProp("para_dagilmis", 68.3f, BankF1 - 0.05f, -9);
@@ -86,10 +91,10 @@ namespace DesertGecko.EditorTools
             p.BankProp("tukuruk", 77.5f, BankF1 - 0.05f);
             p.BankProp("moloz_orta", 84.2f, BankF1 - 0.05f, -9);
             p.BankProp("moloz_kucuk", 86.4f, BankF1 - 0.05f, -9);
-            p.BankProp("kagit_yigini", 89.6f, BankF1 - 0.05f);
-            p.BankLamp(60f, BankF2 - 0.94f);
-            p.BankLamp(76f, BankF2 - 0.94f);
-            p.BankHang("sarkan_tahta", 82f, BankF2 - 0.94f, LevelPainter.BankSlabOrder - 1);
+            p.BankProp("kagit_yigini", 89.6f, BankF1 - 0.05f, LevelPainter.BankPropOrder, 0.5f);
+            p.BankLamp(60f, BankF2 - BankSlab);
+            p.BankLamp(76f, BankF2 - BankSlab);
+            p.BankHang("sarkan_tahta", 79.4f, BankF2 - BankSlab, LevelPainter.BankSlabOrder - 1);
             p.Sign(58.5f, BankF1, "Yılan ölünce silahı düşer: üstünden geç\nK: ateş et, W + K: yukarı nişan");
             p.Scorpion(61.5f, BankF1);
             p.Snake(71f, BankF1);
@@ -99,7 +104,6 @@ namespace DesertGecko.EditorTools
             p.CrystalLine(85f, 2.6f, 3, 1.1f, vertical: true);
 
             // --- 2. kat: patronun odası (solda) ve koridor ---
-            p.Checkpoint(89.5f, BankF2);
             p.BankProp("saat", 50.4f, BankF2 - 0.05f);
             p.BankProp("tablo_mesa", 54f, BankF2 + 2.2f, LevelPainter.BankPropOrder - 1);
             p.BankProp("tablo_banker", 57.8f, BankF2 + 2f, LevelPainter.BankPropOrder - 1);
@@ -113,8 +117,8 @@ namespace DesertGecko.EditorTools
             p.BankProp("devrik_sandalye", 75.5f, BankF2 - 0.05f);
             p.BankProp("avize_2", 79.5f, BankF2 - 0.05f, -9);
             p.BankStairs(71.5f, BankF2, 66.5f, 8.5f);
-            p.BankHang("sarkan_tahta", 64.6f, BankF3 - 0.94f, LevelPainter.BankSlabOrder - 1);
-            p.BankLamp(82f, BankF3 - 0.94f);
+            p.BankHang("sarkan_tahta", 85f, BankF3 - BankSlab, LevelPainter.BankSlabOrder - 1);
+            p.BankLamp(82f, BankF3 - BankSlab);
             p.Jackal(78f, BankF2);
             p.Bug(73.5f, BankF2 + 1.3f);
             p.Sign(85.5f, BankF2, "J: uzaktaki silahı dille çek\nS + K: elindeki silahı bırak");
@@ -126,11 +130,10 @@ namespace DesertGecko.EditorTools
                 "Çatıdaki kaçış kapısının\nanahtarı kasada duruyor.\n\n- Veznedar");
             p.BankProp("not_masa", 54f, BankF3 - 0.05f);
             p.BankProp("arsiv", 50.6f, BankF3 - 0.05f);
-            p.BankProp("kagit_yigini", 59.5f, BankF3 - 0.05f, -9);
+            p.BankProp("kagit_yigini", 59.5f, BankF3 - 0.05f, -9, 0.5f);
             p.BankProp("arsiv", 62.3f, BankF3 - 0.05f);
-            p.BankLamp(57f, BankF4 - 0.94f);
+            p.BankLamp(57f, BankF4 - BankSlab);
             p.Snake(60.5f, BankF3);
-            p.Checkpoint(74f, BankF3);
             p.BankProp("kitaplik", 76.5f, BankF3 - 0.05f);
             p.BankProp("para_cuvali", 80.5f, BankF3 - 0.05f);
             p.BankProp("para_torba", 84f, BankF3 - 0.05f, -9);
@@ -140,7 +143,7 @@ namespace DesertGecko.EditorTools
             p.Sign(87.6f, BankF3, "Sütuna yapış, tırman");
 
             // --- Çatı katı: kilitli kaçış kapısı ---
-            p.BankProp("dinamit_sandik", 52f, BankF4 - 0.05f);
+            p.DynamiteCrate(52f, BankF4);
             p.BankProp("sandik_yigini", 59f, BankF4 - 0.05f);
             p.BankProp("varil", 64f, BankF4 - 0.05f);
             p.BankProp("dusen_kiris", 76f, BankF4 - 0.05f, -9);
@@ -150,13 +153,13 @@ namespace DesertGecko.EditorTools
             p.CrystalLine(66.5f, BankF4 + 1.6f, 4, 1f);
 
             BankKey key = p.Vault(51.6f, BankF2, note, "7 - 3 - 9");
-            p.EscapeDoor(93.5f, BankF4, key);
+            p.EscapeDoor(BankRight, BankRight + BankWallThick, BankF4, BankF4 + BankDoorTop, key);
 
             // --- Dışarı: kapının önündeki kırık saçak, karşı tepeye atlanır ---
-            p.BankFloor(95f, 97.6f, BankF4, brokenRight: true);
+            p.BankFloor(BankRight + BankWallThick, 96.2f, BankF4, brokenRight: true);
             p.BankProp("iskelet_oturan", 96.6f, BankF1 - 0.05f);
             p.BankProp("teker", 98.2f, BankF1 - 0.05f, -9);
-            p.ArrowSign(96.2f, BankF4, "sag");
+            p.ArrowSign(95.2f, BankF4, "sag");
         }
 
         // Level 1 Harabe Banka parçaları. Görseller tools/gemini_banka_isle.py çıktısı (Props/banka_*).
@@ -221,46 +224,82 @@ namespace DesertGecko.EditorTools
                 float wx0 = x0 + OriginX, wx1 = x1 + OriginX;
                 Sprite s = BankArt("doseme");
                 float h = s.bounds.size.y;
-                SpriteRenderer sr = TiledArt(geometry, Name("BankaDoseme"), s, new Vector2((wx0 + wx1) / 2f, top - h),
-                    new Vector2(wx1 - wx0, h), BankSlabOrder);
+                // Kırık uç döşemenin devamı (aynı doku, aynı boy): döşemenin görseli kırık parçanın başladığı yerde biter
+                float endW = BankArt("doseme_kirik_sag").bounds.size.x;
+                float vx0 = wx0 + (brokenLeft ? endW : 0f), vx1 = wx1 - (brokenRight ? endW : 0f);
+                SpriteRenderer sr = TiledArt(geometry, Name("BankaDoseme"), s, new Vector2((vx0 + vx1) / 2f, top - h),
+                    new Vector2(vx1 - vx0, h), BankSlabOrder);
                 sr.gameObject.layer = ctx.GroundLayer;
                 var col = sr.gameObject.AddComponent<BoxCollider2D>();
                 col.size = new Vector2(wx1 - wx0, h);
-                col.offset = new Vector2(0f, h / 2f);
+                col.offset = new Vector2((wx0 + wx1) / 2f - (vx0 + vx1) / 2f, h / 2f);
                 sr.gameObject.AddComponent<NoClimbSurface>(); // döşemenin ucuna yapışıp kat atlanmasın
                 platforms.Add((wx0, wx1, top));
+                bankFloors.Add((x0, x1, top));
+                // Kırık parçanın üstü döşemenin üstüyle aynı hizada; altından kıymıklar sarkar
+                float endH = BankArt("doseme_kirik_sag").bounds.size.y;
                 if (brokenRight)
-                    BrokenEnd("doseme_kirik_sag", x1, top, -1);
+                    BankProp("doseme_kirik_sag", vx1 - OriginX + endW / 2f, top - endH, BankSlabOrder);
                 if (brokenLeft)
-                    BrokenEnd("doseme_kirik_sol", x0, top, 1);
+                    BankProp("doseme_kirik_sol", vx0 - OriginX - endW / 2f, top - endH, BankSlabOrder);
             }
 
-            void BrokenEnd(string name, float edgeX, float top, int inward)
-            {
-                Sprite s = BankArt(name);
-                float w = s.bounds.size.x;
-                // Kırık parça döşemenin ucunu örter; kıymıklar deliğe 0.3 birim taşar
-                BankProp(name, edgeX + inward * (w / 2f - 0.3f), top - s.bounds.size.y + 2f / 32f, BankSlabOrder + 1);
-            }
-
-            /// <summary>Dış duvar: tırmanılmaz katı blok (Default katmanı), görüntüsü taş duvar dokusu.</summary>
-            public void BankWall(float x0, float x1, float y0, float y1, bool visual = true)
+            /// <summary>
+            /// Dış duvar: tırmanılmaz katı blok (Default katmanı). Görüntüsü binanın köşesi: iç duvarlarla aynı taştan
+            /// dolgu, önünde dış kenarı girintili-çıkıntılı köşe taşları (dikey tekrar eder). outerSide: -1 sol duvar.
+            /// </summary>
+            public void BankWall(float x0, float x1, float y0, float y1, int outerSide = -1)
             {
                 float wx0 = x0 + OriginX, wx1 = x1 + OriginX;
                 var go = new GameObject(Name("BankaDuvar")) { layer = LayerMask.NameToLayer("Default") };
                 go.transform.SetParent(geometry);
                 go.transform.position = new Vector2((wx0 + wx1) / 2f, (y0 + y1) / 2f);
                 go.AddComponent<BoxCollider2D>().size = new Vector2(wx1 - wx0, y1 - y0);
-                if (visual)
-                    TiledArt(geometry, Name("BankaDuvarGorsel"), BankArt("dis_duvar"), new Vector2((wx0 + wx1) / 2f, y0),
-                        new Vector2(wx1 - wx0, y1 - y0), BankWallOrder);
+                // Düz cephe: iç duvarla aynı taş, biraz koyu (dış yüz gölgede), iki kenarında düz koyu çizgi
+                var size = new Vector2(wx1 - wx0, y1 - y0);
+                SpriteRenderer fill = TiledArt(geometry, Name("BankaDuvarDolgu"), BankArt("duvar_dolgu"), new Vector2((wx0 + wx1) / 2f, y0), size, BankWallOrder);
+                fill.color = new Color(0.86f, 0.84f, 0.82f);
+                var edge = new Color32(0x2A, 0x22, 0x1C, 0xFF);
+                SolidRect(geometry, Name("DuvarKenari"), wx0, wx0 + 2f / 32f, y0, y1, edge, BankWallOrder + 1);
+                SolidRect(geometry, Name("DuvarKenari"), wx1 - 2f / 32f, wx1, y0, y1, edge, BankWallOrder + 1);
             }
 
             /// <summary>Panellerin arasındaki taş sütun (çarpışmasız), kat yüksekliğine gerilir.</summary>
+            /// <summary>Görselsiz checkpoint (bina içi): totem, ışık ve ses kapalı, yalnız doğma noktası.</summary>
+            public void SilentCheckpoint(float x, float floor)
+            {
+                Checkpoint(x, floor, 4f);
+                Transform cp = actors.GetChild(actors.childCount - 1);
+                foreach (var r in cp.GetComponentsInChildren<Renderer>(true))
+                    r.enabled = false;
+                foreach (var l in cp.GetComponentsInChildren<UnityEngine.Rendering.Universal.Light2D>(true))
+                    l.enabled = false;
+                foreach (var a in cp.GetComponentsInChildren<AudioSource>(true))
+                    a.mute = true;
+                var so = new SerializedObject(cp.GetComponent<DesertGecko.Environment.Checkpoint>());
+                so.FindProperty("silent").boolValue = true;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                occupied.RemoveAt(occupied.Count - 1);
+            }
+
+            /// <summary>Kurulan banka döşemeleri (yerel x): sütunlar üstlerinde döşeme olan yerlere konur.</summary>
+            readonly System.Collections.Generic.List<(float x0, float x1, float top)> bankFloors =
+                new System.Collections.Generic.List<(float, float, float)>();
+
             public void BankPillar(float x, float floor, float height, bool cracked = false)
             {
+                // Sütun tavanı taşır: üstünde döşeme yoksa (delik, merdiven boşluğu) konmaz; varsa tam döşemenin
+                // altına kadar uzanır, başlığı tavana değer
+                float ceiling = float.MaxValue;
+                foreach (var f in bankFloors)
+                    if (f.top > floor + 0.5f && f.top <= floor + height + BankSlab + 0.1f && x > f.x0 + 2.7f && x < f.x1 - 2.7f)
+                        ceiling = Mathf.Min(ceiling, f.top - BankSlab);
+                if (ceiling == float.MaxValue)
+                    return;
+                // Altı ve üstü döşemenin arkasına biraz gömülür: tabanı yere, başlığı tavana oturur
+                height = ceiling - floor + 0.35f;
                 string name = cracked ? "sutun_catlak" : "sutun";
-                var p = BankProp(name, x, floor, BankPillarOrder);
+                var p = BankProp(name, x, floor - 0.2f, BankPillarOrder);
                 p.transform.localScale = new Vector3(0.8f, height / p.sprite.bounds.size.y, 1f);
             }
 
@@ -271,7 +310,7 @@ namespace DesertGecko.EditorTools
             public void BankClimbPillar(float x0, float x1, float bottom, float top)
             {
                 float wx0 = x0 + OriginX, wx1 = x1 + OriginX;
-                SpriteRenderer sr = TiledArt(geometry, Name("TirmanmaSutunu"), BankArt("dis_duvar"), new Vector2((wx0 + wx1) / 2f, bottom),
+                SpriteRenderer sr = TiledArt(geometry, Name("TirmanmaSutunu"), BankArt("duvar_dolgu"), new Vector2((wx0 + wx1) / 2f, bottom),
                     new Vector2(wx1 - wx0, top - bottom), BankSlabOrder);
                 sr.gameObject.layer = ctx.GroundLayer;
                 var col = sr.gameObject.AddComponent<BoxCollider2D>();
@@ -290,28 +329,150 @@ namespace DesertGecko.EditorTools
             }
 
             /// <summary>
-            /// Giriş kapısı: Gila triggerX'i geçince çöker (EntranceCollapse), mühür dışarı çıkışı kapatır.
-            /// Checkpoint triggerX'ten önce, binanın içinde olmalı: ölen Gila dışarıda doğmasın.
+            /// Giriş kapısı, yandan görünüş: duvar kesitinin (x0..x1) altındaki boşlukta ahşap kapı çerçevesi. Kırık dökük
+            /// kanat baştan açık, içeri açılmış: menteşesi duvarın iç yüzünde, kanat binanın içinde arkada kalır
+            /// (küçülmüş, gölgede); önünde kırık tahta ve taş enkazı. Gila triggerX'i geçince boşluk çöker
+            /// (EntranceCollapse), mühür dışarı çıkışı kapatır. Checkpoint triggerX'ten önce, binanın içinde olmalı.
             /// </summary>
-            public void BankEntrance(float x, float floor, float triggerX, float sealX0, float sealX1, float sealTop)
+            public void BankEntrance(float x0, float x1, float floor, float top, float triggerX)
             {
-                SpriteRenderer door = BankProp("giris_acik", x, floor - 1f / 32f, BankWallOrder);
-                var seal = new GameObject(Name("GirisMuhur")) { layer = LayerMask.NameToLayer("Default") };
-                seal.transform.SetParent(actors);
-                seal.transform.position = new Vector2((sealX0 + sealX1) / 2f + OriginX, (floor + sealTop) / 2f);
-                var box = seal.AddComponent<BoxCollider2D>();
-                box.size = new Vector2(sealX1 - sealX0, sealTop - floor);
-                var go = new GameObject(Name("GirisCokusu"));
-                go.transform.SetParent(actors);
-                var collapse = go.AddComponent<EntranceCollapse>();
+                float cx = (x0 + x1) / 2f, wcx = cx + OriginX;
+                DoorCase(x0, x1, floor, top);
+                // Tabela ince duvara sığmaz: duvarın dış yüzünden dışarı uzanan bir kola asılır
+                Sprite sign = BankArt("tabela_bank");
+                BankProp("tabela_bank", x0 - sign.bounds.size.x / 2f - 0.1f, top + 0.35f, BankWallOrder + 2);
+                SolidRect(decor, Name("TabelaKolu"), x0 + OriginX - sign.bounds.size.x - 0.2f, x0 + OriginX + 0.1f,
+                    top + 0.35f + sign.bounds.size.y, top + 0.35f + sign.bounds.size.y + 2f / 32f,
+                    new Color32(0x2A, 0x1C, 0x14, 0xFF), BankWallOrder + 1);
+
+                var root = new GameObject(Name("GirisKapisi"));
+                root.transform.SetParent(actors);
+                root.transform.position = new Vector3(wcx, floor, 0f);
+                // Kırık kanat içeri açılmış: menteşe duvarın iç yüzünde (x1), kanat içeride arkada, önünde enkaz
+                // Kanat kaçış kapısıyla aynı sistem (DoorSwing): menteşe kasanın sol dikmesinde, baştan açık, içeri
+                // (arkaya) açılmış: serbest ucu küçülür, gölgede kalır
+                var leaf = new GameObject("AcikKanat").AddComponent<SpriteRenderer>();
+                leaf.transform.SetParent(root.transform, false);
+                float hinge = x0 - 0.1f + OriginX;
+                leaf.transform.position = new Vector3(hinge, floor - 1f / 32f, 0f);
+                var leafFrames = new Sprite[6];
+                for (int i = 0; i < leafFrames.Length; i++)
+                    leafFrames[i] = BankArt("giris_ac_" + i);
+                leaf.sprite = leafFrames[leafFrames.Length - 1];
+                leaf.transform.position += Vector3.right * leaf.sprite.bounds.size.x / 2f; // sahnede de açık görünsün
+                leaf.sortingOrder = BankPanelOrder + 2; // duvar panelinin önünde, eşyaların ve enkazın arkasında
+                var leafSwing = leaf.gameObject.AddComponent<DoorSwing>();
+                var lso = new SerializedObject(leafSwing);
+                SerializedProperty lfp = lso.FindProperty("frames");
+                lfp.arraySize = leafFrames.Length;
+                for (int i = 0; i < leafFrames.Length; i++)
+                    lfp.GetArrayElementAtIndex(i).objectReferenceValue = leafFrames[i];
+                lso.FindProperty("hingeX").floatValue = hinge;
+                lso.FindProperty("extendDirection").intValue = 1;
+                lso.FindProperty("startOpen").boolValue = true;
+                lso.ApplyModifiedPropertiesWithoutUndo();
+                var debris = new GameObject("KapiEnkazi").AddComponent<SpriteRenderer>();
+                debris.transform.SetParent(leaf.transform, false);
+                debris.transform.position = new Vector3(x1 + OriginX + 0.5f, floor - 0.08f, 0f);
+                debris.sprite = BankArt("enkaz_tahta");
+                debris.sortingOrder = BankPropOrder + 3;
+                // Çökmüş boşluk: moloz ve kırık kiriş (çöküşte belirir)
+                var rubble = new GameObject("Moloz");
+                rubble.transform.SetParent(root.transform, false);
+                Sprite pile = BankArt("moloz_buyuk"), beam = BankArt("dusen_kiris");
+                foreach (var (sprite, dx, dy, scale, order) in new[] { (beam, 0.1f, 0.1f, 1f, BankWallOrder + 1),
+                             (pile, -0.2f, 0f, 1.5f, BankWallOrder + 2), (pile, 0.5f, 0.75f, 1.1f, BankWallOrder + 2) })
+                {
+                    var r = new GameObject("Parca").AddComponent<SpriteRenderer>();
+                    r.transform.SetParent(rubble.transform, false);
+                    r.transform.localPosition = new Vector3(dx, dy - 0.05f, 0f);
+                    r.transform.localScale = Vector3.one * scale;
+                    r.sprite = sprite;
+                    r.sortingOrder = order;
+                }
+                var seal = new GameObject("Muhur") { layer = LayerMask.NameToLayer("Default") }.AddComponent<BoxCollider2D>();
+                seal.transform.SetParent(root.transform, false);
+                seal.size = new Vector2(x1 - x0, top - floor);
+                seal.offset = new Vector2(0f, (top - floor) / 2f);
+
+                var collapse = root.AddComponent<EntranceCollapse>();
                 var so = new SerializedObject(collapse);
-                so.FindProperty("door").objectReferenceValue = door;
-                so.FindProperty("collapsedSprite").objectReferenceValue = BankArt("giris_cokmus");
-                so.FindProperty("seal").objectReferenceValue = box;
+                so.FindProperty("openLeaf").objectReferenceValue = leaf.gameObject;
+                so.FindProperty("rubble").objectReferenceValue = rubble;
+                so.FindProperty("seal").objectReferenceValue = seal;
                 so.FindProperty("triggerX").floatValue = triggerX + OriginX;
+                so.FindProperty("openSound").objectReferenceValue = Audio("kapi_kalkma");
                 so.FindProperty("crashSound").objectReferenceValue = Audio("patlama");
                 so.FindProperty("font").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Font>(BankFont);
                 so.ApplyModifiedPropertiesWithoutUndo();
+                // Başlangıç hali sahnede de görünsün: kanat ve moloz gizli, mühür kapalı
+                rubble.SetActive(false);
+                seal.enabled = false;
+                occupied.Add((wcx, (x1 - x0) / 2f + 1.6f));
+            }
+
+            /// <summary>
+            /// Kapı boşluğunun ahşap kasası: iki dikme ve üst kiriş boşluğun kenarlarına oturur (duvarın önünde), üstünde
+            /// taş lento. Kasa kapının hep önünde: kanadın duvarın içinde, kasanın ardında durduğu belli olsun.
+            /// </summary>
+            void DoorCase(float x0, float x1, float floor, float top)
+            {
+                Sprite frame = BankArt("kapi_cercevesi");
+                var fr = BankProp("kapi_cercevesi", (x0 + x1) / 2f, floor - 1f / 32f, BankWallOrder + 2);
+                fr.transform.localScale = new Vector3((x1 - x0 + 0.35f) / frame.bounds.size.x, (top - floor + 0.2f) / frame.bounds.size.y, 1f);
+                DoorFrame(x0, x1, top + 0.2f);
+            }
+
+            /// <summary>Kapı boşluğunun üstündeki taş lento: duvar kesitinin genişliğinde.</summary>
+            void DoorFrame(float x0, float x1, float top)
+            {
+                Sprite s = BankArt("pervaz");
+                var sr = BankProp("pervaz", (x0 + x1) / 2f, top - s.bounds.size.y * 0.25f, BankWallOrder + 1);
+                sr.transform.localScale = new Vector3((x1 - x0 + 0.3f) / s.bounds.size.x, 0.5f, 1f);
+            }
+
+            /// <summary>Dinamit sandığı: dille çekilince bir deste dinamit Gila'ya fırlar (üç deste).</summary>
+            public void DynamiteCrate(float x, float floor)
+            {
+                var go = new GameObject(Name("DinamitSandigi")) { layer = LayerMask.NameToLayer("Default") };
+                go.transform.SetParent(actors);
+                go.transform.position = new Vector3(x + OriginX, floor - 0.05f, 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = BankArt("dinamit_sandik");
+                sr.sortingOrder = BankPropOrder + 2;
+                var box = go.AddComponent<BoxCollider2D>();
+                box.isTrigger = true;
+                box.size = new Vector2(1.4f, 1.4f);
+                box.offset = new Vector2(0f, 0.7f);
+                var crate = go.AddComponent<DesertGecko.Environment.DynamiteCrate>();
+                var so = new SerializedObject(crate);
+                so.FindProperty("dynamite").objectReferenceValue =
+                    AssetDatabase.LoadAssetAtPath<DesertGecko.Weapons.WeaponData>("Assets/Data/Weapons/Dinamit.asset");
+                so.FindProperty("fullSprite").objectReferenceValue = sr.sprite;
+                so.FindProperty("emptySprite").objectReferenceValue = BankArt("dinamit_bos");
+                so.FindProperty("hint").objectReferenceValue = LeverHint(go.transform, 2f);
+                so.FindProperty("pullSound").objectReferenceValue = Audio("fitil");
+                so.ApplyModifiedPropertiesWithoutUndo();
+                occupied.Add((x + OriginX, 0.8f));
+            }
+
+            /// <summary>
+            /// Yanan posta arabası: içi yanıyor (alevler arabanın arkasında; kırık pencerelerden ve tavanın üstünden
+            /// görünür), pencerelerin ardı kömür karası; çatıda ve kopmuş brandada küçük alevler. x arabanın ortası.
+            /// Pencere yerleri tools/gemini_banka_isle.py çıktısından (şeffaf bırakılan camlar).
+            /// </summary>
+            public void BurningWagon(float x, float floor)
+            {
+                SpriteRenderer wagon = BankProp("posta_arabasi", x, floor - 0.05f);
+                float left = x - wagon.sprite.bounds.size.x / 2f;
+                SolidRect(decor, Name("ArabaIci"), left + 1.35f + OriginX, left + 3.7f + OriginX, floor + 1.35f, floor + 2.55f,
+                    new Color32(0x24, 0x14, 0x0E, 0xFF), BankPropOrder - 2);
+                BankFlame(left + 1.75f, floor + 1.2f, 1.25f, BankPropOrder - 1);
+                BankFlame(left + 2.55f, floor + 1.1f, 1.45f, BankPropOrder - 1);
+                BankFlame(left + 3.3f, floor + 1.15f, 1.3f, BankPropOrder - 1);
+                // Çatıdan taşan alevler: dipleri çatının arkasında kalır
+                BankFlame(left + 2.1f, floor + 2.35f, 0.9f, BankPropOrder - 1, false);
+                BankFlame(left + 3.0f, floor + 2.25f, 0.8f, BankPropOrder - 1, false);
             }
 
             /// <summary>Patronun kasası: şifre note'ta. Açılınca anahtar fırlar.</summary>
@@ -361,33 +522,63 @@ namespace DesertGecko.EditorTools
             }
 
             /// <summary>
-            /// Çatı katının kilitli kaçış kapısı: duvarın içinde, açılana kadar geçişi kapatır (tırmanılmaz).
-            /// x kapının ortası (duvarın ortası), floor çatı katının döşemesi.
+            /// Çatı katının kilitli kaçış kapısı, yandan görünüş (DoorSwing): duvar kesitinin (x0..x1) boşluğunda ahşap
+            /// kasa, içinde kenarından görünen ince kanat. Zincir ve asma kilit kanadın iç yüzünde, odanın içinde.
+            /// Anahtarla kilit düşer, kanat menteşesinden (dış yüz) dönerek dışarı, bize doğru açılır. Açılana kadar
+            /// görünmez engel geçişi kapatır (tırmanılmaz).
             /// </summary>
-            public void EscapeDoor(float x, float floor, BankKey key)
+            public void EscapeDoor(float x0, float x1, float floor, float top, BankKey key)
             {
+                float cx = (x0 + x1) / 2f;
+                DoorCase(x0, x1, floor, top);
+
+                // Kanat: menteşe duvarın dış yüzüne yakın; kapalıyken boşluğun içinde ince tahta, açılınca dışarıda
+                float hinge = x1 - 0.22f;
+                var leafGo = new GameObject(Name("KacisKanadi"));
+                leafGo.transform.SetParent(actors);
+                leafGo.transform.position = new Vector3(hinge + OriginX, floor - 1f / 32f, 0f);
+                var leafSr = leafGo.AddComponent<SpriteRenderer>();
+                leafSr.sortingOrder = BankPropOrder + 1; // açılınca oyuncunun arkasında kalır
+                var frames = new Sprite[6];
+                for (int i = 0; i < frames.Length; i++)
+                    frames[i] = BankArt("kacis_ac_" + i);
+                leafSr.sprite = frames[0];
+                var swing = leafGo.AddComponent<DoorSwing>();
+                var sso = new SerializedObject(swing);
+                SerializedProperty fp = sso.FindProperty("frames");
+                fp.arraySize = frames.Length;
+                for (int i = 0; i < frames.Length; i++)
+                    fp.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+                sso.FindProperty("hingeX").floatValue = hinge + OriginX;
+                sso.FindProperty("extendDirection").intValue = 1;
+                sso.FindProperty("creakSound").objectReferenceValue = Audio("kapi_kalkma");
+                sso.FindProperty("bumpSound").objectReferenceValue = Audio("kapi_carpma");
+                sso.ApplyModifiedPropertiesWithoutUndo();
+
+                // Zincir ve asma kilit: kanadın iç yüzünde (odanın içinde), kapının ortası hizasında
                 var go = new GameObject(Name("KacisKapisi")) { layer = LayerMask.NameToLayer("Default") };
                 go.transform.SetParent(actors);
-                go.transform.position = new Vector3(x + OriginX, floor - 1f / 32f, 0f);
+                go.transform.position = new Vector3(hinge - 0.42f + OriginX, floor + 1.05f, 0f);
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = BankArt("kacis_kapali");
-                sr.sortingOrder = BankWallOrder + 1;
+                sr.sprite = BankArt("asma_kilit_zincir");
+                sr.sortingOrder = BankWallOrder + 3;
                 var box = go.AddComponent<BoxCollider2D>();
                 box.isTrigger = true;
-                box.size = new Vector2(3f, 2.8f);
-                box.offset = new Vector2(0f, 1.4f);
+                box.size = new Vector2(x1 - x0 + 1f, top - floor);
+                box.offset = new Vector2(0.4f, (top - floor) / 2f - 1.05f);
 
                 var blockGo = new GameObject(Name("KapiEngeli")) { layer = LayerMask.NameToLayer("Default") };
                 blockGo.transform.SetParent(actors);
-                blockGo.transform.position = new Vector2(x + OriginX, floor + 1.5f);
+                blockGo.transform.position = new Vector2(cx + OriginX, (floor + top) / 2f);
                 var blocker = blockGo.AddComponent<BoxCollider2D>();
-                blocker.size = new Vector2(1.4f, 3f);
+                blocker.size = new Vector2(x1 - x0, top - floor);
 
                 var door = go.AddComponent<LockedDoor>();
                 var so = new SerializedObject(door);
                 so.FindProperty("key").objectReferenceValue = key;
                 so.FindProperty("closedSprite").objectReferenceValue = sr.sprite;
-                so.FindProperty("openSprite").objectReferenceValue = BankArt("kacis_acik");
+                so.FindProperty("swing").objectReferenceValue = swing;
+                so.FindProperty("lockOffset").vector2Value = new Vector2(0f, 0.4f);
                 so.FindProperty("blocker").objectReferenceValue = blocker;
                 so.FindProperty("padlockSprite").objectReferenceValue = BankArt("asma_kilit");
                 so.FindProperty("font").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Font>(BankFont);
@@ -407,7 +598,7 @@ namespace DesertGecko.EditorTools
             }
 
             /// <summary>Yanan enkaz: alev (dokunulmaz, süs), ışık ve duman parıltısı.</summary>
-            public void BankFlame(float x, float y, float scale = 1f)
+            public void BankFlame(float x, float y, float scale = 1f, int order = BankPropOrder + 3, bool light = true)
             {
                 float wx = x + OriginX;
                 var sr = new GameObject(Name("YananEnkaz")).AddComponent<SpriteRenderer>();
@@ -418,7 +609,7 @@ namespace DesertGecko.EditorTools
                 for (int i = 0; i < CampfireFrames; i++)
                     frames[i] = TestSceneBuilder.Prop("yuz_ates_" + i);
                 sr.sprite = frames[0];
-                sr.sortingOrder = BankPropOrder + 3;
+                sr.sortingOrder = order;
                 sr.sharedMaterial = Unlit;
                 var loop = sr.gameObject.AddComponent<DesertGecko.Effects.SpriteLoop>();
                 var so = new SerializedObject(loop);
@@ -428,15 +619,35 @@ namespace DesertGecko.EditorTools
                     prop.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
                 so.FindProperty("fps").floatValue = 9f + (x * 7f % 3f);
                 so.ApplyModifiedPropertiesWithoutUndo();
+                if (!light)
+                    return;
                 Glow(x, y + 0.5f * scale, new Color(1f, 0.62f, 0.25f, 0.3f), 1.8f * scale, 0.5f);
                 PointLight(decor, new Vector2(wx, y + 0.6f * scale), FireLight, 4.5f * scale, 1.2f, 0.14f);
             }
 
-            /// <summary>Asılı gaz lambası ve sıcak ışığı.</summary>
+            /// <summary>
+            /// Asılı gaz lambası ve sıcak ışığı: asılma noktasında dönen LampSway'in çocukları. Gila yanından geçince
+            /// lamba, ışığı ve parıltısıyla birlikte sallanır.
+            /// </summary>
             public void BankLamp(float x, float ceilingY)
             {
+                var pivot = new GameObject(Name("AsiliLamba")).transform;
+                pivot.SetParent(decor);
+                pivot.position = new Vector3(x + OriginX, ceilingY, 0f);
+                int before = decor.childCount;
                 SpriteRenderer sr = BankHang("lamba_asili", x, ceilingY);
-                Lamp(x, ceilingY - sr.sprite.bounds.size.y + 0.35f, 2.4f);
+                float length = sr.sprite.bounds.size.y;
+                Lamp(x, ceilingY - length + 0.35f, 2.4f);
+                // Lamba ile Lamp'ın eklediği ışık ve parıltı asılma noktasına bağlanır, birlikte sallanır
+                var added = new System.Collections.Generic.List<Transform>();
+                for (int i = before; i < decor.childCount; i++)
+                    added.Add(decor.GetChild(i));
+                foreach (Transform t in added)
+                    t.SetParent(pivot, true);
+                var sway = pivot.gameObject.AddComponent<LampSway>();
+                var so = new SerializedObject(sway);
+                so.FindProperty("length").floatValue = length;
+                so.ApplyModifiedPropertiesWithoutUndo();
             }
         }
     }
