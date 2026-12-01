@@ -15,17 +15,30 @@ namespace DesertGecko.EditorTools
         //   3. kat (arşiv)   : solda kasanın şifresini yazan not, sağda düşmanlar ve çatı katına tırmanılan taş sütun
         //   Çatı katı        : kilitli kaçış kapısı (zorlanır, açılmaz)
         // Dönüş: deliklerden aşağı inilir, not okunduysa kasa açılır, anahtar alınır, yukarı çıkılıp kapı açılır.
-        // Kat arası 4.25 birim: tek zıplama (2.8) yetmez, çift zıplama (5) deliği geçer.
+        // Kat arası 3.75 birim: tek zıplama (2.8) yetmez, çift zıplama (5) deliği rahat geçer.
         // =====================================================================
-        const float BankF1 = 1f, BankF2 = 5.25f, BankF3 = 9.5f, BankF4 = 13.75f, BankRoof = 18.2f;
+        const float BankF1 = 1f, BankF2 = 4.75f, BankF3 = 8.5f, BankF4 = 12.25f, BankRoof = 16.7f;
         const float BankLeft = 49f, BankRight = 92f;
         const float BankSlab = 25f / 32f;  // döşeme kalınlığı (banka_doseme görselinin boyu)
         const float BankDoorTop = 3.1f;    // kapı boşluklarının yüksekliği
         const float BankWallThick = 1f;    // dış duvarların kalınlığı
+        const float BankCapWidth = 27f / 32f; // korniş başlığının genişliği (kornişin boyuna küçültülmüş kare görsel)
+
+        /// <summary>Açık sahneleri kaydeder, sonra Level 1'i kurar (kullanıcı onaylayınca köprüden çağrılır).</summary>
+        public static string SaveAndBuildLevel1()
+        {
+            if (EditorApplication.isPlaying)
+                return "Play modunda kurulamaz.";
+            UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+            return BuildLevel1();
+        }
 
         /// <summary>Harabe bankayı görüntüler (sahneyi kaydetmez): tamamı geniş açıyla, sonra her kat. Temp/Screenshots/banka_*.png</summary>
         public static string PreviewBank()
         {
+            for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+                if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)
+                    return "Açık sahnede kaydedilmemiş değişiklik var, önce kaydedin."; // sahneyi yeniden açıp değişiklikleri silmesin
             UnityEditor.SceneManagement.EditorSceneManager.OpenScene($"{SceneFolder}/Level_1.unity");
             Camera cam = Camera.main;
             float size = cam.orthographicSize;
@@ -40,7 +53,7 @@ namespace DesertGecko.EditorTools
 
         static void HarabeBanka(LevelPainter p)
         {
-            const float storey = BankF2 - BankF1;
+            const float storey = BankF2 - BankF1 - BankSlab; // panel yerden tavanın altına: pencere kirişe girmesin
 
             // --- Dışarısı: soyulmuş bankanın önü. Yanmış posta arabası, iskeletler. ---
             p.PlaceSign(37.2f, BankF1, "Harabe Banka");
@@ -53,28 +66,29 @@ namespace DesertGecko.EditorTools
             // --- Kabuk: duvarlar, çatı, kat döşemeleri ---
             // Yan duvarlar kesit: kapılar duvarın içindeki boşluklar (yandan görünüş)
             // Duvarlar 1 birim kalın: 2D kesitte ince bir duvar olarak görünsün
-            p.BankWall(BankLeft - BankWallThick, BankLeft, BankF1 + BankDoorTop, BankRoof);
+            p.BankWall(BankLeft - BankWallThick, BankLeft, BankF1 + BankDoorTop, BankRoof - 27f / 32f); // kornişin altında biter
             p.BankEntrance(BankLeft - BankWallThick, BankLeft, BankF1, BankF1 + BankDoorTop, 53f);
             p.BankWall(BankRight, BankRight + BankWallThick, BankF1, BankF4, 1);
-            p.BankWall(BankRight, BankRight + BankWallThick, BankF4 + BankDoorTop, BankRoof, 1);
+            p.BankWall(BankRight, BankRight + BankWallThick, BankF4 + BankDoorTop, BankRoof - 27f / 32f, 1);
             p.BankProp("kaide", BankRight + BankWallThick / 2f, BankF1 - 0.05f, LevelPainter.BankWallOrder + 2); // duvarın taş kaidesi
-            p.BankFloor(BankLeft - BankWallThick - 0.4f, BankRight + BankWallThick + 0.4f, BankRoof); // çatı katının tavanı
-            p.BankCornice(BankLeft - BankWallThick - 0.8f, BankRight + BankWallThick + 0.8f, BankRoof - 27f / 32f); // üstü çatıyla aynı hizada
-            float cornice = BankRoof;
-            p.BankProp("cati", 70.5f, cornice - 0.1f, LevelPainter.BankWallOrder);
+            p.BankFloor(BankLeft - BankWallThick, BankRight + BankWallThick, BankRoof); // çatı katının tavanı
+            p.BankCornice(BankLeft - BankWallThick, BankRight + BankWallThick, BankRoof - 27f / 32f); // üstü çatıyla aynı hizada
+            p.CorniceEnds(BankLeft - BankWallThick, BankRight + BankWallThick, BankRoof - 27f / 32f); // korniş duvarın dış yüzünde biter, başlık oradan bağlanır
+            p.BankRoofTop(BankLeft - BankWallThick - BankCapWidth, BankRight + BankWallThick + BankCapWidth, BankRoof); // eğim korniş başlığının dış ucundan başlar
+            p.BankGroundFloor(BankLeft - BankWallThick, BankRight + BankWallThick, BankF1);
 
             p.BankFloor(BankLeft, 83f, BankF2, brokenRight: true);        // lobiden çıkış deliği: 83-87
             p.BankFloor(87f, BankRight, BankF2, brokenLeft: true);
             p.BankFloor(BankLeft, 64f, BankF3, brokenRight: true);        // merdiven boşluğu: 64-72
-            p.BankFloor(72f, 89.5f, BankF3, brokenLeft: true);
+            p.BankFloor(72f, BankRight, BankF3, brokenLeft: true);
             p.BankFloor(BankLeft, 86f, BankF4, brokenRight: true);        // çatı katına çıkış: 86-89.5
             p.BankClimbPillar(89.5f, BankRight, BankF3, BankF4);
+            p.BankFloor(89.5f, BankRight, BankF4); // sütunun tepesi çatı katının döşemesi: kapının önü
 
             // --- Arka duvarlar ---
             p.BankPanels(BankLeft, BankRight, BankF1, storey, "duvar_pencere", "duvar_kirik_pencere", "duvar_pencere", "duvar_delik",
                 "duvar_pencere", "duvar_kirik_pencere", "duvar_pencere", "duvar_kirik_pencere");
             p.BankPanels(BankLeft, 62f, BankF2, storey, "duvar_patron", "duvar_patron_yirtik");
-            p.BankPillar(62f, BankF2, storey, true);
             p.BankPanels(62f, BankRight, BankF2, storey, "duvar_kirik_pencere", "duvar_pencere", "duvar_delik", "duvar_pencere", "duvar_kirik_pencere");
             p.BankPanels(BankLeft, BankRight, BankF3, storey, "duvar_pencere", "duvar_pencere", "duvar_kirik_pencere", "duvar_pencere",
                 "duvar_delik", "duvar_pencere", "duvar_kirik_pencere", "duvar_pencere");
@@ -85,7 +99,7 @@ namespace DesertGecko.EditorTools
             // Bütün bina tek checkpoint: içeri girince Gila ölürse kapının hemen içinde doğar (görselsiz)
             p.SilentCheckpoint(50.6f, BankF1);
             p.BankProp("bank", 56f, BankF1 - 0.05f);
-            p.BankProp("gise", 64.5f, BankF1 - 0.05f);
+            p.BankProp("gise", 64.5f, BankF1 - 0.05f, LevelPainter.BankPropOrder, 0.9f);
             p.BankProp("para_dagilmis", 68.3f, BankF1 - 0.05f, -9);
             p.BankProp("devrik_masa", 75.5f, BankF1 - 0.05f);
             p.BankProp("tukuruk", 77.5f, BankF1 - 0.05f);
@@ -105,9 +119,9 @@ namespace DesertGecko.EditorTools
 
             // --- 2. kat: patronun odası (solda) ve koridor ---
             p.BankProp("saat", 50.4f, BankF2 - 0.05f);
-            p.BankProp("tablo_mesa", 54f, BankF2 + 2.2f, LevelPainter.BankPropOrder - 1);
-            p.BankProp("tablo_banker", 57.8f, BankF2 + 2f, LevelPainter.BankPropOrder - 1);
-            p.BankProp("tablo_egri", 61f, BankF2 + 1.9f, LevelPainter.BankPropOrder - 1);
+            p.BankProp("tablo_mesa", 54f, BankF2 + 1.5f, LevelPainter.BankPropOrder - 1);
+            p.BankProp("tablo_banker", 57.8f, BankF2 + 1.35f, LevelPainter.BankPropOrder - 1);
+            
             p.BankProp("koltuk", 58.9f, BankF2 - 0.05f, LevelPainter.BankPropOrder - 1);
             p.BankProp("masa", 57.6f, BankF2 - 0.05f);
             p.BankProp("avize", 54.6f, BankF2 - 0.05f, -9);
@@ -116,7 +130,7 @@ namespace DesertGecko.EditorTools
             p.BankProp("dolap", 64f, BankF2 - 0.05f);
             p.BankProp("devrik_sandalye", 75.5f, BankF2 - 0.05f);
             p.BankProp("avize_2", 79.5f, BankF2 - 0.05f, -9);
-            p.BankStairs(71.5f, BankF2, 66.5f, 8.5f);
+            p.BankStairs(71.5f, BankF2, 66.5f, BankF3 - 1f);
             p.BankHang("sarkan_tahta", 85f, BankF3 - BankSlab, LevelPainter.BankSlabOrder - 1);
             p.BankLamp(82f, BankF3 - BankSlab);
             p.Jackal(78f, BankF2);
@@ -129,18 +143,19 @@ namespace DesertGecko.EditorTools
                 "Patron Bey,\n\nKasanın şifresini yine\nunutmayın diye yazıyorum:\n\n7 - 3 - 9\n\n" +
                 "Çatıdaki kaçış kapısının\nanahtarı kasada duruyor.\n\n- Veznedar");
             p.BankProp("not_masa", 54f, BankF3 - 0.05f);
-            p.BankProp("arsiv", 50.6f, BankF3 - 0.05f);
+            p.BankProp("arsiv", 50.6f, BankF3 - 0.05f, LevelPainter.BankPropOrder, 0.88f);
             p.BankProp("kagit_yigini", 59.5f, BankF3 - 0.05f, -9, 0.5f);
-            p.BankProp("arsiv", 62.3f, BankF3 - 0.05f);
+            p.BankProp("arsiv", 62.3f, BankF3 - 0.05f, LevelPainter.BankPropOrder, 0.88f);
             p.BankLamp(57f, BankF4 - BankSlab);
             p.Snake(60.5f, BankF3);
-            p.BankProp("kitaplik", 76.5f, BankF3 - 0.05f);
+            p.BankProp("kitaplik", 76.5f, BankF3 - 0.05f, LevelPainter.BankPropOrder, 0.88f);
             p.BankProp("para_cuvali", 80.5f, BankF3 - 0.05f);
             p.BankProp("para_torba", 84f, BankF3 - 0.05f, -9);
             p.Scorpion(79f, BankF3);
             p.Jackal(85f, BankF3);
             p.CrystalLine(80f, BankF3 + 1.7f, 3, 1f);
             p.Sign(87.6f, BankF3, "Sütuna yapış, tırman");
+            p.BankProp("tablo_egri", 86.6f, BankF3 + 0.9f, LevelPainter.BankPropOrder - 1, 0.85f); // merdivenin solunda eğri tablo
 
             // --- Çatı katı: kilitli kaçış kapısı ---
             p.DynamiteCrate(52f, BankF4);
@@ -203,13 +218,16 @@ namespace DesertGecko.EditorTools
             public void BankPanels(float x0, float x1, float floor, float height, params string[] sprites)
             {
                 float w = (x1 - x0) / sprites.Length;
+                // Arkada kat boyunda düz taş dolgu: üstteki döşemede delik olan yerde panelin üstü boş kalmasın
+                SpriteRenderer back = TiledArt(decor, Name("PanelArkasi"), BankArt("duvar_dolgu"), new Vector2((x0 + x1) / 2f + OriginX, floor),
+                    new Vector2(x1 - x0, height + BankSlab), BankPanelOrder - 1);
+                back.color = new Color(0.9f, 0.88f, 0.86f);
                 for (int i = 0; i < sprites.Length; i++)
                 {
                     Sprite s = BankArt(sprites[i]);
                     var sr = BankProp(sprites[i], x0 + w * (i + 0.5f), floor, BankPanelOrder);
-                    sr.transform.localScale = new Vector3(w / s.bounds.size.x, height / s.bounds.size.y, 1f);
-                    if (i > 0)
-                        BankPillar(x0 + w * i, floor, height, i % 3 == 2);
+                    // Komşu panelle 2 piksel üst üste biner: birleşimde çizgi kalmasın
+                    sr.transform.localScale = new Vector3((w + 2f / 32f) / s.bounds.size.x, height / s.bounds.size.y, 1f);
                 }
                 bareGround.Add((x0 + OriginX, x1 + OriginX)); // binanın içine çalı serpilmez
                 indoors.Add((x0 + OriginX - 3f, x1 + OriginX + 3f)); // duvarların dibine de
@@ -318,6 +336,59 @@ namespace DesertGecko.EditorTools
                 col.offset = new Vector2(0f, (top - bottom) / 2f);
                 platforms.Add((wx0, wx1, top));
                 Ladder(x0 - 0.1f, bottom, top);
+            }
+
+            /// <summary>
+            /// Yayvan çatı: korniş hizasından ortaya düz eğimle yükselen alçak beşik çatı. Saçağın iki ucunda oymalı
+            /// tahta, eğimin üstünde baca ve çatı pencereleri. Üstünde yürünür: iki eğim (RoofSlope).
+            /// </summary>
+            public void BankRoofTop(float x0, float x1, float baseY)
+            {
+                // Eğimli, alçak beşik çatı: düz kenarlı tek görsel (tools/gemini_banka_isle.py: banka_cati_ucgen,
+                // ROOF_W x ROOF_H birim), binanın genişliğine oturtulur
+                const float rise = 3.4f;
+                Sprite roof = BankArt("cati_ucgen");
+                float cx = (x0 + x1) / 2f;
+                var sr = BankProp("cati_ucgen", cx, baseY - 0.05f, BankWallOrder + 2);
+                sr.transform.localScale = new Vector3((x1 - x0) / roof.bounds.size.x, 1f, 1f);
+                float top = baseY + rise;
+                // Saçak uçları, baca, çatı pencereleri (eğimin üstüne oturur)
+                float half = (x1 - x0) / 2f;
+                float SlopeY(float x) => baseY + rise * (1f - Mathf.Abs(x - cx) / half);
+                BankProp("baca", cx + 7f, SlopeY(cx + 7f) - 0.6f, BankWallOrder + 1);
+                foreach (float dx in new[] { -14f, -5f, 9f })
+                    BankProp("cati_penceresi", cx + dx, SlopeY(cx + dx) - 1.7f, BankWallOrder + 4);
+                // Üstünde yürünür: saçaktan mahyaya iki eğim
+                SlopeLine(x0 + OriginX, baseY, cx + OriginX, top);
+                SlopeLine(cx + OriginX, top, x1 + OriginX, baseY);
+            }
+
+            /// <summary>Binanın altında 2 birimlik taş temel, üstü tahta döşeme (yalnız görüntü); temelin altı toprak.</summary>
+            public void BankGroundFloor(float x0, float x1, float y)
+            {
+                float wx0 = x0 + OriginX, wx1 = x1 + OriginX;
+                // Taş temel zeminin 2 birim altına kadar iner, altı yine toprak
+                const float depth = 2f;
+                SpriteRenderer found = TiledArt(decor, Name("BankaTemel"), BankArt("duvar_dolgu"), new Vector2((wx0 + wx1) / 2f, y - depth),
+                    new Vector2(wx1 - wx0, depth), BankSlabOrder);
+                found.color = new Color(0.62f, 0.58f, 0.55f);
+                Sprite s = BankArt("doseme");
+                TiledArt(decor, Name("BankaZemin"), s, new Vector2((wx0 + wx1) / 2f, y - s.bounds.size.y), new Vector2(wx1 - wx0, s.bounds.size.y), BankSlabOrder + 1);
+            }
+
+            /// <summary>Kornişin iki ucuna kemer ayaklı taş başlık: düz kesik görünmesin.</summary>
+            public void CorniceEnds(float x0, float x1, float y)
+            {
+                // Başlık kornişin ucuna eklenir: düz yüzü kornişin uç yüzüne yaslanır, kemeri dışarı taşar; üstü
+                // kornişin üstüyle aynı hizada. Görselde düz yüz solda, kemer sağa uzanır: sağ uçta olduğu gibi, sol
+                // uçta aynası.
+                // Başlık kornişin boyunda (küçültülür): üstü ve altı kornişle hizalı
+                Sprite k = BankArt("korniz_ucu");
+                float scale = (27f / 32f) / k.bounds.size.y;
+                float kw = k.bounds.size.x * scale;
+                // Kornişin ucuna dışarıdan eklenir: düz yüzü kornişin uç yüzüne yaslanır, kemeri dışarı taşar
+                BankProp("korniz_ucu", x0 - kw / 2f, y, BankWallOrder + 3, scale, flip: true);
+                BankProp("korniz_ucu", x1 + kw / 2f, y, BankWallOrder + 3, scale);
             }
 
             /// <summary>Çatının kornişi: binanın tepesinde boydan boya.</summary>

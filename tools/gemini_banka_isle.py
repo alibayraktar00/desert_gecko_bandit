@@ -53,9 +53,11 @@ SHEETS = {
     # Tam yan profil: patron koltuğu, devrik sandalye, dolu ve boş dinamit sandığı, yazı masası (bank açılı çıktı: atlanır)
     "banka2d_esya4": (3.0, ["koltuk", "devrik_sandalye", "dinamit_sandik", "dinamit_bos", None, "not_masa"]),
     # Tam yan profil (kamera yer hizasında): el arabası, yalak, kırık merdiven, kâğıt yığını, yerdeki kâğıtlar, para
-    "banka2d_esya3": (3.0, ["el_arabasi", "yalak", "merdiven_kirik", "kagit_yigini", "kagitlar_yerde", "para_dagilmis"]),
+    "banka2d_esya3": (3.0, ["el_arabasi", "yalak", None, "kagit_yigini", "kagitlar_yerde", "para_dagilmis"]),
     # Kapı sistemi ve dış duvar: kırık giriş kapısı, kapı çerçevesi, tahta enkazı, zincirli kilit, köşe taşı, kaide
     "banka2d_kapi2": (3.0, ["kirik_kapi", "kapi_cercevesi", "enkaz_tahta", "asma_kilit_zincir", None, "kaide"]),
+    # Çatı: kiremit şeridi (yan yana tekrar), mahya, baca, çatı penceresi, korniş başlığı (kemer ayaklı), saçak ucu
+    "banka2d_cati": (3.0, ["cati_kiremit", "cati_mahya", "baca", "cati_penceresi", "korniz_ucu", "sacak_ucu"]),
     "banka2d_doseme": (3.0, ["doseme", "doseme_kirik_sag", "doseme_kirik_sol", None, None]),
 }
 # Ad başına özel oran (büyük çizilen nesneler küçültülür)
@@ -74,6 +76,7 @@ SCALE = {
     "koltuk": 5.5, "devrik_sandalye": 5.2, "teker": 3.6, "dinamit_bos": 5.0,
     "el_arabasi": 3.3, "yalak": 4.2, "kagitlar_yerde": 3.5, "para_dagilmis": 3.6,
     "duvar_tas": 3.8,
+    "cati_kiremit": 6.0, "cati_mahya": 4.0, "baca": 3.75, "cati_penceresi": 4.4, "korniz_ucu": 5.5, "sacak_ucu": 6.5,
     "kirik_kapi": 3.4, "kapi_cercevesi": 3.4, "enkaz_tahta": 4.6, "asma_kilit_zincir": 6.5, "kaide": 5.6,
     # banka2d_esya4 ölçüleri (önceki sayfadaki aynı adların yerine geçer; sözlükte sonraki değer geçerli) "giris_kanat": 3.0, "kacis_kenar": 3.5, "kacis_kanat": 3.6,
 }
@@ -82,9 +85,9 @@ INSET = {"duvar_pencere": 9, "duvar_kirik_pencere": 9, "duvar_delik": 9, "duvar_
          "duvar_patron_yirtik": 9, "duvar_cati": 9, "duvar_tas": 4}
 DILATE = {"banka_patron": 1}
 # Yan yana tekrar eden şeritlerin uçlarındaki siyah çerçeve kesilir (kaynak pikseli): dikiş görünmesin
-HCROP = {"doseme": 8, "korniz": 60}
+HCROP = {"doseme": 8, "korniz": 60, "cati_kiremit": 6, "cati_mahya": 6}
 # İçi gri zeminle aynı renkte kalan kapalı boşluklar (posta arabasının pencereleri) şeffaf olur: arkasındaki ateş görünsün
-HOLES = {"posta_arabasi"}
+HOLES = {"posta_arabasi": 40, "bank": 22, "devrik_sandalye": 22}  # ad: zemin grisine renk uzaklığı eşiği
 MIN_AREA = 900  # kaynak pikseli; bundan küçük parçalar (taş kırıntısı) en yakın nesneye katılır
 
 
@@ -223,6 +226,9 @@ def extras():
         ys = np.nonzero(im[..., 3].any(1))[0]
         im = im[:ys.max() + 1]
         Image.fromarray(im).save(PROPS / f"banka_{name}.png")
+    # Sol kırık uç sağdakinin aynası: iki uç da birebir aynı biçimde döşemeye bağlanır
+    right_end = np.array(Image.open(PROPS / "banka_doseme_kirik_sag.png").convert("RGBA"))
+    Image.fromarray(right_end[:, ::-1]).save(PROPS / "banka_doseme_kirik_sol.png")
     # Giriş kapısı açık: önden görünen kanat dışarı doğru çaprazlanır. Menteşe tarafı (sağ) tam boyda, serbest
     # ucu (sol) bize yaklaştığı için biraz uzar; kanat daralır. Alt kenar yerde kalır.
     leaf = np.array(Image.open(PROPS / "banka_giris_kanat.png").convert("RGBA"))[:, ::-1]  # menteşeler sağda: duvar tarafı
@@ -285,6 +291,35 @@ def extras():
     panel = np.array(Image.open(PROPS / "banka_duvar_pencere.png").convert("RGBA"))
     Image.fromarray(panel[:, 4:36]).save(PROPS / "banka_duvar_dolgu.png")
     made.append(PROPS / "banka_duvar_dolgu.png")
+    # Eğimli çatı: kiremit dokusu düz kenarlı alçak bir üçgene dökülür (LevelBuilderBanka.BankRoofTop ile aynı ölçü:
+    # ROOF_W x ROOF_H birim). Eğim kenarlarında koyu çizgi ve saçak tahtası, tepede mahya.
+    ROOF_W, ROOF_H = 45.0, 3.4
+    rw, rh = int(round(ROOF_W * 32)), int(round(ROOF_H * 32))
+    sh = np.array(Image.open(PROPS / "banka_cati_kiremit.png").convert("RGBA"))[5:]  # üstteki tahta şeridi atılır
+    fill = np.median(sh[sh[..., 3] > 0][:, :3], axis=0) * 0.6
+    sh[sh[..., 3] == 0, :3] = fill.astype(np.uint8)  # kiremit aralarındaki boşluk: koyu gölge
+    sh[..., 3] = 255
+    th, tw = sh.shape[:2]
+    ys, xs = np.mgrid[0:rh, 0:rw]
+    roof = sh[ys % th, xs % tw].copy()
+    half = rw / 2
+    outline = np.array([0x22, 0x1A, 0x14, 0xFF], np.uint8)
+    eave = np.array([0x5A, 0x44, 0x30, 0xFF], np.uint8)
+    for x in range(rw):
+        edge_y = int(round(rh * (abs(x - half) / half)))  # üstten: ortada 0, uçlarda rh
+        roof[:edge_y, x] = 0
+        for k in range(4):  # eğim kenarı: koyu çizgi ve altında saçak tahtası
+            y = edge_y + k
+            if 0 <= y < rh:
+                roof[y, x] = outline if k == 0 or k == 3 else eave
+    roof[rh - 2:, :][roof[rh - 2:, :, 3] > 0] = outline  # alt kenar (korniş üstü)
+    Image.fromarray(roof).save(PROPS / "banka_cati_ucgen.png")
+    made.append(PROPS / "banka_cati_ucgen.png")
+    # Korniş kemeri: başlığın üst taş tablası kesilir, yalnız kemer kalır (kornişin altına oturur)
+    corbel = np.array(Image.open(PROPS / "banka_korniz_ucu.png").convert("RGBA"))
+    cut = int(corbel.shape[0] * 0.24)
+    Image.fromarray(corbel[cut:]).save(PROPS / "banka_korniz_kemeri.png")
+    made.append(PROPS / "banka_korniz_kemeri.png")
     print(f"banka_tabela_bank: {out.shape[1]}x{out.shape[0]}, banka_giris_kenar: {plank.shape[1]}x{plank.shape[0]}")
     return made
 
@@ -317,7 +352,7 @@ def main():
             mask = ndimage.binary_fill_holes(mask) & ~magenta(crop) if not inset else mask
             if name in HOLES:
                 border = np.concatenate([rgb[:4].reshape(-1, 3), rgb[:, :4].reshape(-1, 3)])
-                near = np.abs(crop - np.median(border, axis=0)).sum(2) < 40
+                near = np.abs(crop - np.median(border, axis=0)).sum(2) < HOLES[name]
                 mask &= ~ndimage.binary_opening(near, iterations=2)
             if name in HCROP:
                 c = HCROP[name]
@@ -327,6 +362,8 @@ def main():
             if len(ys) == 0:
                 continue
             out = out[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            if inset:
+                out = out[2:-2, 2:-2]  # panelin kenarında kalan koyu çerçeve çizgisi: yan yana dizilince siyah çizgi olurdu
             path = PROPS / f"banka_{name}.png"
             Image.fromarray(out).save(path)
             made.append(path)
