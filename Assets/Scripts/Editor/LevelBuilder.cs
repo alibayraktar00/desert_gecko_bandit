@@ -466,35 +466,16 @@ namespace DesertGecko.EditorTools
             p.Crystal(25.5f, 4.3f);
             p.Crystal(30f, 3.3f);
 
-            p.Ground(34f, 56f, 1f);
-            p.Checkpoint(36f, 1f);
-            p.Sign(50.5f, 1f, "Yılan ölünce silahı düşer: üstünden geç\nK: ateş et, W + K: yukarı nişan");
-            p.Snake(47f, 1f);
-            p.Bug(41f, 2.4f);
-            p.Plant("kaktus_25", 51f, 1f);
+            p.Ground(34f, 99f, 1f);
+            p.Checkpoint(34.8f, 1f);
+            HarabeBanka(p);
 
-            // Kanyon duvarı: 11 birim tırmanış
-            p.ArrowSign(54.6f, 1f, "yukari"); // kanyonun tepesine tırman
-            p.Ground(56f, 79f, 12f);
-            p.CrystalLine(55.4f, 4f, 4, 2f, vertical: true);
-            p.Checkpoint(59f, 12f);
-            p.Scorpion(65f, 12f);
-            p.Jackal(73f, 12f);
-            p.Sign(77f, 12f, "J: uzaktaki silahı dille çek\nS + K: elindeki silahı bırak");
-            p.Plant("kaktus_05", 69f, 12f);
-            p.Platform(68f, 15.5f, "platform_04");
-            p.CrystalLine(66.5f, 16.3f, 4, 1f);
-
-            // Kanyonun üstünde biraz daha yüksek bir tepe (aşağı inilseydi süzülüşle bölüm atlanırdı)
-            p.Ground(82.5f, 98f, 14f);
-            p.Scorpion(86.5f, 14f);
-            p.Table(92.5f, 14f, "platform_10");
-            p.Crystal(92.5f, 16f);
-
-            // Uzun süzülüş: karşı taraf neredeyse aynı yükseklikte, süzülmeden geçilmez
-            p.ArrowSign(97.2f, 14f, "sag"); // uzun süzülüş: karşı tepe
-            p.CrystalArc(101f, 17.5f, 108f, 14.8f, 4);
-            p.Ground(109f, 143f, 13f);
+            // Bankanın kaçış kapısından çıkılan kayalık tepe
+            p.Ground(99f, 143f, 13f);
+            p.Checkpoint(101f, 13f);
+            p.BankProp("el_arabasi", 104f, 13f - 0.05f);
+            p.BankFlame(103.6f, 13.9f, 1.3f);
+            p.BankProp("varil_kirik", 107f, 13f - 0.05f);
             p.Checkpoint(112f, 13f);
             p.Scorpion(119f, 13f);
             p.Snake(127f, 13f);
@@ -1827,9 +1808,6 @@ namespace DesertGecko.EditorTools
         static void Dekor_KanyonDuvarlari(LevelPainter p)
         {
             p.Deco("yuz_agac_2", 13f, 0f);
-            p.Deco("yuz_kamp", 44f, 1f);
-            p.Deco("yuz_mezar", 62f, 12f);
-            p.Deco("yuz_cuval", 88.5f, 14f);
             p.Fence(109.5f, 121f, 13f);
             p.Deco("yuz_kova_direk", 133.5f, 13f);
         }

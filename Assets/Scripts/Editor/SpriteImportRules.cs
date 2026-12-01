@@ -120,6 +120,11 @@ namespace DesertGecko.EditorTools
                     settings.spriteMeshType = SpriteMeshType.FullRect;
                     settings.spriteBorder = new Vector4(0f, 15f, 0f, 9f);
                 }
+                else if (System.IO.Path.GetFileName(assetPath).StartsWith("banka_"))
+                {
+                    // Harabe banka (Level 1): döşeme, duvar ve korniz yan yana tekrar eder (Tiled), paneller gerilir.
+                    settings.spriteMeshType = SpriteMeshType.FullRect;
+                }
                 importer.SetTextureSettings(settings);
             }
             else if (isLayerArt)
@@ -161,6 +166,15 @@ namespace DesertGecko.EditorTools
         public static string ReimportLayerArt()
         {
             string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { LayerArtFolder.TrimEnd('/') });
+            foreach (string guid in guids)
+                AssetDatabase.ImportAsset(AssetDatabase.GUIDToAssetPath(guid), ImportAssetOptions.ForceUpdate);
+            return guids.Length + " görsel";
+        }
+
+        /// <summary>Harabe banka görsellerini (Props/banka_*) yeni kuralla (FullRect) yeniden içe aktarır.</summary>
+        public static string ReimportBankArt()
+        {
+            string[] guids = AssetDatabase.FindAssets("banka_ t:Texture2D", new[] { PropsFolder.TrimEnd('/') });
             foreach (string guid in guids)
                 AssetDatabase.ImportAsset(AssetDatabase.GUIDToAssetPath(guid), ImportAssetOptions.ForceUpdate);
             return guids.Length + " görsel";
