@@ -70,6 +70,15 @@ namespace DesertGecko.EditorTools
             string previous = EditorSceneManager.GetActiveScene().path;
             MainMenuBuilder.Build(TestSceneBuilder.Prepare());
             SceneCapture.Capture("Temp/Screenshots/MainMenu.png", new Vector3(0f, 1.5f, -10f));
+            // Level sayfası da görünsün (direğin solundaki tahta dahil). Sahne kaydedildi; bu yazılar kaydedilmez.
+            var signpost = Object.FindAnyObjectByType<SignpostMenu>();
+            if (signpost != null)
+            {
+                string[] page = LevelCatalog.Levels.Select((_, i) => $"Level {i + 1}").Append("Geri").ToArray(); // fazlası (Geri) tahtaya sığmazsa düşer
+                for (int i = 0; i < signpost.PlankCount; i++)
+                    signpost.SetText(i, i < page.Length ? page[i] : null);
+                SceneCapture.Capture("Temp/Screenshots/MainMenu_Leveller.png", new Vector3(0f, 1.5f, -10f));
+            }
             AssetDatabase.SaveAssets();
             if (!string.IsNullOrEmpty(previous) && File.Exists(previous))
                 EditorSceneManager.OpenScene(previous);
@@ -96,6 +105,14 @@ namespace DesertGecko.EditorTools
 
         [MenuItem("Desert Gecko/Levelleri Kur/Level 4")]
         public static string BuildLevel4() => BuildSingleLevel(3, Level_4);
+
+        [MenuItem("Desert Gecko/Levelleri Kur/Level 5")]
+        public static string BuildLevel5()
+        {
+            string result = BuildSingleLevel(4, Level_5);
+            SetBuildScenes(); // yeni sahne oyunun sahne listesine girsin ("Sonraki" düğmesi onu yükler)
+            return result;
+        }
 
         /// <summary>EditorBridge için: menü, level ve sahne listesi; bağlantı noktalarının görüntüsüyle.</summary>
         public static string BuildAllWithShots() => BuildAll("Temp/Screenshots") + " tasarım uyarısı";
@@ -267,7 +284,7 @@ namespace DesertGecko.EditorTools
             if (shotDir != null)
                 SceneCapture.Capture(Path.Combine(shotDir, "menu.png"), new Vector3(0f, 1.5f, -10f));
 
-            var definitions = new System.Action<LevelPainter>[] { Level_1, Level_2, Level_3, Level_4 };
+            var definitions = new System.Action<LevelPainter>[] { Level_1, Level_2, Level_3, Level_4, Level_5 };
             for (int i = 0; i < definitions.Length; i++)
             {
                 LevelCatalog.LevelInfo info = LevelCatalog.Levels[i];

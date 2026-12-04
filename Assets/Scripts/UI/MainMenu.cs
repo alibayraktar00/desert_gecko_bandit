@@ -78,11 +78,14 @@ namespace DesertGecko.UI
 
         void ShowLevels()
         {
-            int n = Mathf.Min(LevelCatalog.Count, signpost.PlankCount - 1);
-            var texts = new string[n + 1];
-            var actions = new Action[n + 1];
-            var fire = new bool[n + 1];
-            var pageInfos = new string[n + 1];
+            // Tabelada yer kalmazsa Geri tahtası da levele verilir; geri dönüş yine Esc / Backspace / gamepad B.
+            int n = Mathf.Min(LevelCatalog.Count, signpost.PlankCount);
+            bool backPlank = n < signpost.PlankCount;
+            int slots = n + (backPlank ? 1 : 0);
+            var texts = new string[slots];
+            var actions = new Action[slots];
+            var fire = new bool[slots];
+            var pageInfos = new string[slots];
             for (int i = 0; i < n; i++)
             {
                 int level = i;
@@ -95,9 +98,12 @@ namespace DesertGecko.UI
                     : "Yeni";
                 pageInfos[i] = $"{LevelCatalog.Levels[i].Title}  ({status})";
             }
-            texts[n] = "Geri";
-            actions[n] = ShowMain;
-            pageInfos[n] = "Ana menüye dön";
+            if (backPlank)
+            {
+                texts[n] = "Geri";
+                actions[n] = ShowMain;
+                pageInfos[n] = "Ana menüye dön";
+            }
             SetPage(texts, actions, fire, ShowMain, pageInfos, showVolume: false);
         }
 

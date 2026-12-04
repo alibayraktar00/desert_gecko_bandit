@@ -75,6 +75,10 @@ namespace DesertGecko.Player
         [Tooltip("Platformdan inerken verilen aşağı hız: süzülmeyle platformun içinde asılı kalınmasın")]
         [SerializeField] float dropThroughKick = 3f;
 
+        [Header("Kayan kum")]
+        [Tooltip("Kayarken yön tuşunun kayma hızına ekleyip çıkardığı")]
+        [SerializeField] float slideSteer = 2.5f;
+
         /// <summary>Sıcaklık sistemi bunu ayarlar (sıcakta &gt; 1, soğukta &lt; 1).</summary>
         public float SpeedMultiplier { get; set; } = 1f;
 
@@ -99,6 +103,8 @@ namespace DesertGecko.Player
         public bool IsSwinging => State == MoveState.Swinging;
         public Transform SwingAnchor => swingAnchor;
         public bool IsRiding => State == MoveState.Riding;
+        /// <summary>Kayan kum yamacında kayıyor.</summary>
+        public bool IsSliding => State == MoveState.Grounded && standingSlope != null && standingSlope.SlideSpeed > 0f;
         /// <summary>Kuyruğun takılı olduğu halat (kayarken); yoksa null.</summary>
         public Zipline RideLine => rideLine;
 
@@ -641,6 +647,9 @@ namespace DesertGecko.Player
             }
             else if (State == MoveState.Grounded || Time.time - lastGroundedTime <= coyoteTime)
             {
+                // Kayan kumdan zıplayan kaymanın hızını havada korur: uzun atlayışların yolu bu.
+                if (IsSliding)
+                    carryMomentum = true;
                 SetJumpVelocity(jumpHeight);
                 State = MoveState.Airborne;
                 lastGroundedTime = float.NegativeInfinity; // coyote ikinci kez kullanılmasın
@@ -685,6 +694,12 @@ namespace DesertGecko.Player
             float inputX = MovementLocked ? 0f : input.Move.x;
             float maxSpeed = (State == MoveState.Gliding ? glideHorizontalSpeed : runSpeed) * SpeedMultiplier;
             float target = inputX * maxSpeed + CarrierSpeedX;
+            if (IsSliding)
+            {
+                // Kayan kum: yokuş aşağı sürüklenir. Yön tuşu biraz hızlandırır ya da frenler, yukarı çıkarmaz.
+                float down = standingSlope.Downhill;
+                target = down * (standingSlope.SlideSpeed + inputX * down * slideSteer);
+            }
 
             if (carryMomentum)
             {

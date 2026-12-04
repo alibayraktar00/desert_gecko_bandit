@@ -714,6 +714,7 @@ MonoBehaviour:
   probeDepth: 0.06
   dropThroughTime: 0.3
   dropThroughKick: 3
+  slideSteer: 2.5
 --- !u!114 &85021552135620570
 MonoBehaviour:
   m_ObjectHideFlags: 0

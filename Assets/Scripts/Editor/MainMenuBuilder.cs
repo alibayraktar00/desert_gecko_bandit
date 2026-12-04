@@ -184,7 +184,7 @@ namespace DesertGecko.EditorTools
         }
 
         // ---- sol altta yön tabelası ----
-        const int Planks = 5;                    // en kalabalık sayfa: 4 level + Geri
+        const int Planks = 5;                    // en kalabalık sayfa: level seçimi (5 level; Geri tahtası yerine Esc)
         const float PoleCenterXPx = 62f;         // direğin ortası ekranın solundan
         const float PoleBottomPx = 364f;         // tümseğin altı biraz ekran dışında
         const float FirstPlankTopPx = 166f;      // ilk tahtanın üst kenarı (başlık tabelasının altı)
@@ -268,7 +268,8 @@ namespace DesertGecko.EditorTools
         static readonly (string text, string file)[] SignLabels =
         {
             ("Başla", "basla"), ("Devam Et", "devam"), ("Level Seç", "level"), ("Ayarlar", "ayarlar"), ("Çıkış", "cikis"),
-            ("Level 1", "level1"), ("Level 2", "level2"), ("Level 3", "level3"), ("Level 4", "level4"), ("Geri", "geri"),
+            ("Level 1", "level1"), ("Level 2", "level2"), ("Level 3", "level3"), ("Level 4", "level4"), ("Level 5", "level5"),
+            ("Geri", "geri"),
             ("Ses", "ses"), ("Tam Ekran", "tamekran"), ("Sıfırla", "sifirla"),
         };
 

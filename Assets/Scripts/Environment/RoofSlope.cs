@@ -13,6 +13,16 @@ namespace DesertGecko.Environment
         static readonly List<RoofSlope> All = new List<RoofSlope>();
 
         [SerializeField] Vector2 from, to;
+        [Tooltip("0: yürünen eğim. 0'dan büyükse kayan kum: üstünde durulmaz, bu hızla yokuş aşağı kayılır")]
+        [SerializeField] float slideSpeed;
+
+        /// <summary>Kayan kum yamacının kayma hızı; normal eğimde 0.</summary>
+        public float SlideSpeed => slideSpeed;
+
+        /// <summary>Yokuş aşağının x yönü (1 sağ, -1 sol).</summary>
+        public float Downhill => from.y > to.y ? 1f : -1f;
+
+        public void MakeSliding(float speed) => slideSpeed = speed;
 
         public void Configure(Vector2 a, Vector2 b)
         {

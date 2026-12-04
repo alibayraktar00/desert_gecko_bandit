@@ -25,6 +25,7 @@ namespace DesertGecko.Core
             new LevelInfo("Level_2", "2  Terk Edilmiş Maden", "Kızgın Kum Vadisi"),
             new LevelInfo("Level_3", "3  Ayaz Gecesi", "Kızgın Kum Vadisi"),
             new LevelInfo("Level_4", "4  Tozlu Dere", "Kızgın Kum Vadisi"),
+            new LevelInfo("Level_5", "5  Gümüş Damar", "Kızgın Kum Vadisi"),
         };
 
         public static int Count => Levels.Length;

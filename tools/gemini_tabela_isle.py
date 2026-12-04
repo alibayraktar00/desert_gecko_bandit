@@ -42,7 +42,7 @@ OUTLINE = (36, 14, 10)
 
 # oyundaki metin -> dosya adı; MainMenuBuilder.SignLabels ile aynı olmalı
 LABELS = {"basla": "BAŞLA", "devam": "DEVAM ET", "level": "LEVEL SEÇ", "ayarlar": "AYARLAR", "cikis": "ÇIKIŞ",
-          "level1": "LEVEL 1", "level2": "LEVEL 2", "level3": "LEVEL 3", "level4": "LEVEL 4", "geri": "GERİ",
+          "level1": "LEVEL 1", "level2": "LEVEL 2", "level3": "LEVEL 3", "level4": "LEVEL 4", "level5": "LEVEL 5", "geri": "GERİ",
           "ses": "SES", "tamekran": "TAM EKRAN", "sifirla": "SIFIRLA"}
 
 
