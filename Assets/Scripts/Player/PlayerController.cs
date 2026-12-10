@@ -812,6 +812,13 @@ namespace DesertGecko.Player
             jumpCut = false;
         }
 
+        /// <summary>Ara sahne: Gila'yı verilen yöne (1 sağ, -1 sol) döndürür.</summary>
+        public void Face(int direction)
+        {
+            if (direction != 0)
+                FacingDirection = direction > 0 ? 1 : -1;
+        }
+
         /// <summary>Ölüm gibi durumlarda fiziği tamamen durdurur (düşmez, çarpışmaz).</summary>
         public bool Frozen
         {

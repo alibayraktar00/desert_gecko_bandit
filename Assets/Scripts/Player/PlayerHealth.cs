@@ -207,6 +207,9 @@ namespace DesertGecko.Player
             PlayerRespawned?.Invoke();
         }
 
+        /// <summary>Ara sahne: Gila bu süre boyunca hasar almaz (yanıp sönmeden).</summary>
+        public void Shield(float seconds) => invincibleUntil = Mathf.Max(invincibleUntil, Time.time + seconds);
+
         void StartInvincibility(float duration)
         {
             invincibleUntil = Time.time + duration;

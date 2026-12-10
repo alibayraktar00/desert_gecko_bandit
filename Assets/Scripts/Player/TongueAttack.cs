@@ -620,6 +620,24 @@ namespace DesertGecko.Player
             }
         }
 
+        /// <summary>Ağzın dünya konumu (ara sahneler için).</summary>
+        public Vector2 Mouth => MouthPosition();
+
+        /// <summary>Ara sahne: dili ağızdan tip noktasına kadar uzatır; her kare yeniden çağrılır.</summary>
+        public void ExtendTo(Vector2 tip)
+        {
+            Vector2 mouth = MouthPosition();
+            Vector2 to = tip - mouth;
+            ShowTongue(mouth, to.sqrMagnitude > 0.0001f ? to.normalized : new Vector2(AttackSide(), 0f), to.magnitude);
+        }
+
+        /// <summary>Ara sahne: dili gizler.</summary>
+        public void HideTongue()
+        {
+            if (tongueRenderer != null)
+                tongueRenderer.enabled = false;
+        }
+
         void ShowTongue(Vector2 origin, Vector2 direction, float length)
         {
             if (tongueRenderer == null)

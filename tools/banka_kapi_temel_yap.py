@@ -1,7 +1,7 @@
 """Harabe banka (Level 1) düzeltmeleri, kaynak görseller zaten Props/ içinde:
 
 1. Giriş kapısı kareleri (banka_giris_ac_0..5): sağlam kanattan (banka_giris_kanat) üretilir. Eski kareler kırık
-   kanattan geliyordu, üst köşesi kopuk görünüyordu. Kanat içeri (arkaya) açılır: serbest ucu kısalır, gölgelenir.
+   kanattan geliyordu, üst köşesi kopuk görünüyordu. Kapalıyken önden tam kanat, içeri açıldıkça daralır.
 2. Asma kilidin sapı (banka_asma_kilit_zincir, banka_asma_kilit): sapın içindeki gri arka plan kesilmemişti,
    şeffaf yapılır.
 3. Taş temel (banka_temel): binanın altındaki 2 birimlik taş temel tek görsel. Yanları ve altı düz kesik yerine
@@ -30,29 +30,42 @@ def save(arr, name):
 
 
 # --- 1. Giriş kapısı kareleri ---
-def swing_frame(face, open_frac, grow, shade):
-    """gemini_banka_isle.py ile aynı: face menteşesi solda, önden görünen kanat. 0: kenarından, 1: tam önden."""
+# Kapalıyken kanat önden görünür ve kasanın iç boşluğunu doldurur (kapı kapalı belli olsun). Açılırken menteşesi
+# (sol) etrafında içeri döner: genişliği daralır, serbest ucu arkaya gidip kısalır, gölgelenir. 0 kapalı, 5 açık.
+# Ölçü kasaya göre (LevelBuilderBanka.DoorCase: banka_kapi_cercevesi 1.35 x 3.3 birime gerilir): iç boşluk
+# yaklaşık 28 x 92 piksel; kanat dikmelerin ardına 1'er piksel girer.
+DOOR_W, DOOR_H = 30, 92
+
+
+def fit_face(face, w, h):
+    """Kanadı w x h'ye indirir: en yakın komşu, piksel sanatı bozulmasın."""
     fh, fw = face.shape[:2]
-    nw = max(5, int(round(5 + (fw - 5) * open_frac)))
-    g = grow * open_frac
-    oh = int(np.ceil(fh * (1 + max(0.0, g)))) + 1
-    out = np.zeros((oh, nw, 4), np.uint8)
+    ys = np.minimum(fh - 1, ((np.arange(h) + 0.5) * fh / h).astype(int))
+    xs = np.minimum(fw - 1, ((np.arange(w) + 0.5) * fw / w).astype(int))
+    return face[ys][:, xs]
+
+
+def turn_frame(face, cos_a, shrink, shade):
+    """cos_a: görünen genişlik oranı (1 önden). shrink: serbest ucun kısalma oranı. shade: renk çarpanı."""
+    fh, fw = face.shape[:2]
+    nw = max(4, int(round(fw * cos_a)))
+    out = np.zeros((fh, nw, 4), np.uint8)
     for x in range(nw):
-        t = x / max(1, nw - 1)
-        colh = fh * (1 + g * t)
+        t = x / max(1, nw - 1)               # 0: menteşe, 1: serbest uç
+        colh = int(round(fh * (1 - shrink * t)))
         sx = min(fw - 1, int((x + 0.5) / nw * fw))
-        for y in range(int(colh)):
+        top = (fh - colh) // 2               # göz hizası kapının ortasında: üst ve alt eşit kısalır
+        for y in range(colh):
             sy = min(fh - 1, int(y / colh * fh))
-            out[oh - int(colh) + y, x] = face[sy, sx]
-    k = 1 - (1 - shade) * open_frac
-    out[..., :3] = (out[..., :3].astype(float) * k).astype(np.uint8)
-    ys = np.nonzero(out[..., 3].any(1))[0]
-    return out[ys.min():]
+            out[top + y, x] = face[sy, sx]
+    out[..., :3] = (out[..., :3].astype(float) * shade).astype(np.uint8)
+    return out
 
 
-face = load("giris_kanat")
-for i, f in enumerate((0.0, 0.15, 0.3, 0.45, 0.55, 0.62)):
-    save(swing_frame(face, f, -0.2, 0.68), f"giris_ac_{i}")
+face = fit_face(load("giris_kanat"), DOOR_W, DOOR_H)
+for i, (c, sh, k) in enumerate(((1.0, 0.0, 1.0), (0.82, 0.03, 0.9), (0.62, 0.06, 0.8), (0.44, 0.09, 0.7),
+                                (0.3, 0.11, 0.62), (0.2, 0.12, 0.55))):
+    save(turn_frame(face, c, sh, k), f"giris_ac_{i}")
 
 
 # --- 2. Asma kilit sapının içi ---

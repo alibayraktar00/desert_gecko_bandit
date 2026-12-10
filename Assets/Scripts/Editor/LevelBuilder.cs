@@ -366,7 +366,7 @@ namespace DesertGecko.EditorTools
         // Level 1: Kızgın Kum Vadisi, tek ve uzun bir yol. Üç bölüm ve aralarındaki iki iniş.
         // Bölümler kendi yerel x'iyle yazılır (OriginX), böylece biri uzayınca sadece sonrakilerin başlangıcı değişir.
         // Her bölüm alçaktan başlayıp tırmandığı için yükseklik birikmez: arka plan ve killY her yerde aynı çalışır.
-        const float KanyonX = 160f, AkbabaX = 325f;
+        const float KanyonX = 160f, AkbabaX = 344f; // Akbaba Gölgesi, önündeki Kuru Vaha kadar sağda (VahaL)
 
         static void Level_1(LevelPainter p)
         {
@@ -381,16 +381,17 @@ namespace DesertGecko.EditorTools
 
             p.OriginX = KanyonX;
             Bolum_KanyonDuvarlari(p);
-            Baglanti_MesayaSuzulus(p);
             Dekor_KanyonDuvarlari(p);
 
             p.OriginX = AkbabaX;
+            Bolum_KuruVaha(p);
+            Dekor_KuruVaha(p);
             Bolum_AkbabaGolgesi(p);
             Dekor_AkbabaGolgesi(p);
 
-            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(308f, 8f), new Vector2(325f, 4f), new Vector2(388f, 11f), new Vector2(355f, 8f), new Vector2(455f, 18f),
-                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(478f, 18f),
-                new Vector2(314f, 10f) });
+            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(AkbabaX - 50f, 7f), new Vector2(AkbabaX - 22f, 0f),
+                new Vector2(AkbabaX + 8f, 10f), new Vector2(AkbabaX + 20f, 20f), new Vector2(AkbabaX + 20f, 6f), new Vector2(407f, 11f), new Vector2(374f, 8f), new Vector2(474f, 18f),
+                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(497f, 18f) });
         }
 
         // İlk Adımlar: her mekaniği tabelayla tek tek öğreten eğitim bölümü.
@@ -488,60 +489,37 @@ namespace DesertGecko.EditorTools
             HarabeBanka(p);
 
             // Bankanın kaçış kapısından çıkılan kayalık tepe
-            p.Ground(99f, 143f, 13f);
+            p.Ground(99f, AkbabaX + VahaL - KanyonX, 13f); // sonunda Kuru Vaha'ya inilir
             p.Checkpoint(101f, 13f);
             p.BankProp("el_arabasi", 104f, 13f - 0.05f);
-            p.BankFlame(103.6f, 13.9f, 1.3f);
-            p.BankProp("varil_kirik", 107f, 13f - 0.05f);
+            // Arabanın kasası yanıyor: alevlerin dibi kasanın ön tahtasının arkasında kalır
+            p.BankFlame(104.2f, 13.55f, 1.05f, LevelPainter.BankPropOrder - 1, false);
+            p.BankFlame(104.9f, 13.5f, 1.35f, LevelPainter.BankPropOrder - 1);
+            p.BankFlame(105.4f, 13.55f, 0.95f, LevelPainter.BankPropOrder - 1, false);
+            p.BankProp("varil", 107f, 13f - 2f / 32f); // dik varil, dibi toprağa hafif gömülü
             p.Checkpoint(112f, 13f);
             p.Scorpion(119f, 13f);
-            p.Snake(127f, 13f);
-            p.Bug(123f, 14.3f);
-            p.Platform(131f, 16f, "platform_05");
-            p.CrystalLine(129.5f, 16.8f, 4, 1f);
-            p.Jackal(135f, 13f);
-            p.Plant("kaktus_28", 138f, 13f);
-        }
-
-        // Bağlantı 2: kanyonun ucundan karşıdaki kaya sekisine süzülüş (Akbaba Gölgesi'nin başı). Düşen oyuncu hemen
-        // kenardaki checkpoint'e döner. Seki 6 birim ötede, 5 birim alçakta: düz zıplamayla yetişilmez, süzülünce rahat.
-        // Vadi tabanına kadar inilseydi süzülüş çok uzuyor, oyuncu checkpoint'in üstünden havada geçip gidiyordu.
-        static void Baglanti_MesayaSuzulus(LevelPainter p)
-        {
-            p.Checkpoint(140f, 13f);
-            p.ArrowSign(142.4f, 13f, "sag"); // karşıdaki sekiye süzül
-            p.CrystalArc(145.5f, 15f, 155.5f, 10.4f, 5); // zıplayıp süzülenin yolu: tepe noktasından sekiye
+            p.Bug(121.5f, 14.3f);
+            p.ArrowSign(122.6f, 13f, "sag_asagi"); // vahaya iniş
         }
 
         // Akbaba Gölgesi: üstü kapalı, katman katman iki mesa. İlkinde tek yönlü platformlarla zikzak çıkılır,
         // ikincisinde tek yönlü kaya çıkıntılarıyla baca tırmanılır. Aralarda uzun süzülüşler.
         static void Bolum_AkbabaGolgesi(LevelPainter p)
         {
-            // Süzülüşün indiği seki, sonra basamakla vadi tabanına. Checkpoint sekinin ucunda: en uzun süzülüş de
-            // sekinin üstünde biter, kimse havada geçip gitmez.
-            p.Ground(-16f, -4f, 8f);
-            p.PlaceSign(-13.5f, 8f, "Akbaba Gölgesi");
-            p.Plant("kaktus_00", -10f, 8f);
-            p.Checkpoint(-5.5f, 8f);
-            p.Ground(-4f, 1f, 4f);
-            p.Ground(1f, 10f, 0f);
-
-            // Dar platformlar
-            p.Platform(13f, 2.5f, "platform_01");
-            p.Platform(17f, 4f, "platform_01");
-            p.Crystal(13f, 3.3f);
-            p.Crystal(17f, 4.8f);
-
-            p.Ground(20.5f, 64f, 3f); // mesanın alt katı dışarıdaki zeminle tek parça
+            // Önü Kuru Vaha (Bolum_KuruVaha): meydanın zemini mesanın alt katına kadar tek parça, girişte mühürlü kapı.
+            p.PlaceSign(19f, 3f, "Akbaba Gölgesi");
             p.Checkpoint(22.5f, 3f);
-            p.Plant("kaktus_19", 25f, 3f);
-            p.Sign(27.5f, 3f, "Kapalı mesa: platformlarla çık\nS + Space: platformdan in");
+            p.Sign(32f, 3f, "Kapalı mesa: platformlarla çık\nS + Space: platformdan in");
 
             // --- Birinci mesa: 3 kat. Duvar tırmanılamaz, katlar arası tek yol platformlar. ---
             const float floor1 = 3f, floor2 = 8f, floor3 = 13f, roof = 17f;
             p.BackWall(31f, 63f, floor1, roof);
             p.RockMass(27f, 31f, floor1 + 3f, roof);  // giriş tünelinin üstü
-            p.RockEdge(27f, 40f, floor1 + 3f, -1);
+            // Yamacın yüzü: Kuru Vaha'nın kaya çıkıntıları (9-14, 18-24) mesaya yaslanır, aralarında yüz görünür
+            p.RockEdge(27f, 9f, floor1 + 3f, -1);
+            p.RockEdge(27f, 18f, 14f, -1);
+            p.RockEdge(27f, 40f, 24f, -1);
             p.DoorFade(27f, -1, 4.5f, floor1, floor1 + 3f);
             p.RockMass(27f, 66f, roof, 60f);          // tavan
             p.RockMass(63f, 66f, GroundBottom, floor3 - 1f); // kalın sağ duvar, kapı en üst katta bir tünel
@@ -1825,13 +1803,11 @@ namespace DesertGecko.EditorTools
         static void Dekor_KanyonDuvarlari(LevelPainter p)
         {
             p.Deco("yuz_agac_2", 13f, 0f);
-            p.Fence(109.5f, 121f, 13f);
-            p.Deco("yuz_kova_direk", 133.5f, 13f);
+            p.Fence(106.5f, 117f, 13f);
         }
 
         static void Dekor_AkbabaGolgesi(LevelPainter p)
         {
-            p.Deco("yuz_tabela_yon_2", 6.5f, 0f);
             p.Deco("yuz_agac_1", 94f, 9f);
             p.Deco("yuz_cadir", 153.5f, 16f);
             p.Deco("yuz_aranan_kavanoz", 164.5f, 16f);
@@ -3110,13 +3086,16 @@ namespace DesertGecko.EditorTools
             /// Tavan ve dış cephe: katı kaya, Default katmanında. Gila çarpar ama yapışıp tırmanamaz;
             /// böylece mesanın üstüne çıkılıp katlar atlanamaz. Alt kenarından saçak sarkar.
             /// </summary>
-            public void RockMass(float xMin, float xMax, float yMin, float yMax)
+            /// <param name="climbable">true: zemin katmanında, yüzlerine yapışılıp tırmanılır (yamaçtan sarkan kaya çıkıntısı).</param>
+            public void RockMass(float xMin, float xMax, float yMin, float yMax, bool climbable = false)
             {
                 xMin += OriginX;
                 xMax += OriginX;
                 var size = new Vector2(xMax - xMin, yMax - yMin);
                 SpriteRenderer sr = TiledArt(geometry, Name("Kaya"), LayerArt(DeepArt),
                     new Vector2((xMin + xMax) / 2f, yMax), size, 2);
+                if (climbable)
+                    sr.gameObject.layer = ctx.GroundLayer;
                 var col = sr.gameObject.AddComponent<BoxCollider2D>();
                 col.size = size;
                 col.offset = new Vector2(0f, -size.y / 2f);
