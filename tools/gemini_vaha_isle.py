@@ -45,6 +45,36 @@ SHEETS = [
      "names": ["misir_dolgu", "misir_zemin", "misir_tavan", "misir_kenar", "misir_sutun_baslik", "misir_sutun", "misir_sutun_kaide"]},
     {"file": "vaha_misir_sutun.png", "pixel": 7, "merge": 1, "palette": 48,
      "names": ["misir_ayak_govde", "misir_ayak_ust", "misir_ayak_alt", "misir_ayak_kirik", None, "misir_ayak_kok"]},
+    {"file": "vaha_misir_suslar.png", "pixel": 7, "merge": 1, "palette": 48,
+     "names": ["misir_raf_sol", "misir_raf_sag", "misir_raf_alti", "misir_zincir_kandil", "misir_ag_sag",
+               "misir_tavan_catlak", None, "misir_bez", "misir_sarkit"]},
+    {"file": "vaha_misir_suslar2.png", "pixel": 7, "merge": 1, "palette": 48,
+     "names": ["misir_ag_sol", "misir_ag_orumcek", "misir_ag_raf", "misir_yumurta", "misir_zincir_kirik",
+               "misir_sarmasik", "misir_moloz_raf", "misir_konsol", "misir_yarasa", "misir_sancak_bocek"]},
+    {"file": "vaha_akbaba_esya.png", "pixel": 7, "merge": 1, "palette": 48,
+     "names": ["akb_heykel_kucuk", "akb_totem", "akb_yuva", "akb_kemik", "akb_adak", "akb_kabartma", "akb_kup",
+               "akb_bas", "akb_sunak", "akb_tuy", "akb_gunes", "akb_sutun_devrik", "akb_kertenkele", "akb_nis"]},
+    {"file": "vaha_akbaba_mimari.png", "pixel": 7, "merge": 1, "palette": 48,
+     "names": ["akb_kemer", "akb_tavan_kirik", "akb_sancak_uzun", "akb_sancak_kafatasi", "akb_perde", "akb_nis_buyuk",
+               "akb_baslik", "akb_sutun"]},
+    # Büyük kemer gerçek piksel boyutunda (6 px'lik bloklar): ayaklar kesildi (vaha_akbaba_kemer.png'nin 838. satırından
+    # aşağısı, sütunlar ayrı), kemer sütun başlıklarına oturur
+    {"file": "vaha_akbaba_kemer_ust.png", "pixel": 6, "merge": 1, "palette": 48,
+     "names": ["akb_kemer_buyuk", "akb_sancak_kartal", "akb_sancak_kafa", "akb_perde_buyuk"]},
+    # Akbaba Mührü (bölümün asıl toplanan parçası): koyu kırmızı mineli zeminde iri altın kartal, garnetli altın halka;
+    # tüm ve iki yarı aynı ölçekte (kaynak ~16 px ızgara, 20 ile biraz küçük çıkar)
+    {"file": "vaha_muhur_kartal.png", "pixel": 20, "merge": 1, "palette": 40,
+     "names": ["muhur_tam", "muhur_sol", "muhur_sag"]},
+    # Köşe süsleri: tavan-duvar köşe konsolları (sağ/sol duvar), raf altı payandası, kafatası mumluk, akbaba madalyon,
+    # köşeden sarkan zincirler, zemin-duvar köşe taşı
+    {"file": "vaha_akbaba_kose.png", "pixel": 7, "merge": 1, "palette": 48,
+     "names": ["akb_kose_konsol_sag", "akb_kose_konsol_sol", "akb_raf_payanda", "akb_mumluk", "akb_madalyon",
+               "akb_kose_zincir", "akb_kose_zemin"]},
+    # Zemin köşeleri: duvar dibine yığılan moloz (sağ/sol duvar), kemik yığını, devrik küp, adak tabletleri, kuru ot,
+    # yuva, devrik sütun tamburu
+    {"file": "vaha_akbaba_zemin_kose.png", "pixel": 7, "merge": 1, "palette": 48,
+     "names": ["akb_moloz_sag", "akb_moloz_sol", "akb_kemik_yigin", "akb_kup_devrik", "akb_tablet", "akb_ot",
+               "akb_yuva_kose", "akb_tambur"]},
 ]
 
 

@@ -7,7 +7,7 @@
 2) Sabit alevler silinir: kapi_mangal, tapinak_mesale, tapinak_kandil görsellerindeki çizili alev saydam olur (canlı
    alev üstüne konur). Alevin dibinin yeri (görselin alt ortasından, birim) ekrana yazılır: LevelBuilder'daki
    FlameAt değerleri. Gemini sayfaları yeniden işlenirse bu araç yeniden çalıştırılmalı.
-3) Sancak: tapinak_sancak kumaşı satır satır kaydırılarak 6 karelik dalga: Props/tapinak_sancak_0..5.png (çubuk sabit).
+3) Sancak: tapinak_sancak (ve akb_sancak_kartal/kafa) kumaşı satır satır kaydırılarak 6 karelik dalga: Props/tapinak_sancak_0..5.png (çubuk sabit).
 Çalıştır: python tools/alev_yap.py
 """
 import math
@@ -86,8 +86,12 @@ def strip_lamp():
     print("  tapinak_kandil: alev dibi alt ortadan (-0.344, 1.281) birim")
 
 
-def banner():
-    src = Image.open(PROPS / "tapinak_sancak.png").convert("RGBA")
+def banner(name="tapinak_sancak", pad=0):
+    src = Image.open(PROPS / f"{name}.png").convert("RGBA")
+    if pad:  # dalga kenardan taşmasın: iki yana eşit boşluk (alt orta pivot yerinde kalır)
+        padded = Image.new("RGBA", (src.width + 2 * pad, src.height), (0, 0, 0, 0))
+        padded.paste(src, (pad, 0))
+        src = padded
     w, h = src.size
     rod = 0
     # Çubuk: üstteki opak satırların genişliği en büyük olanlar
@@ -110,8 +114,8 @@ def banner():
                 nx = x + shift
                 if p[3] and 0 <= nx < w:
                     out.putpixel((nx, y), p)
-        out.save(PROPS / f"tapinak_sancak_{k}.png")
-    print(f"  tapinak_sancak_0..5.png (çubuk {rod} px)")
+        out.save(PROPS / f"{name}_{k}.png")
+    print(f"  {name}_0..5.png (çubuk {rod} px)")
 
 
 if __name__ == "__main__":
@@ -120,3 +124,5 @@ if __name__ == "__main__":
         strip_flame(n)
     strip_lamp()
     banner()
+    banner("akb_sancak_kartal", pad=3)  # son odanın uzun sancakları
+    banner("akb_sancak_kafa", pad=3)

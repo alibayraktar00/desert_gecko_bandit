@@ -101,7 +101,7 @@ namespace DesertGecko.Environment
                 case Phase.Waiting:
                 {
                     // Yuvada ya da yerde: hafifçe süzülür, ara ara parlar
-                    float bob = Mathf.Round(Mathf.Sin(Time.time * 2.4f) * 2f) / 32f;
+                    float bob = Mathf.Round(Mathf.Sin(Time.time * 1.8f) * 4f) / 32f; // havada hafif süzülür
                     transform.position = rest + Vector3.up * bob;
                     Sparkle(0.5f, 1.1f);
                     break;

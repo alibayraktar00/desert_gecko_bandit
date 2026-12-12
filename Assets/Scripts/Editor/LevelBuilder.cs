@@ -391,7 +391,7 @@ namespace DesertGecko.EditorTools
             Bolum_AkbabaGolgesi(p);
             Dekor_AkbabaGolgesi(p);
 
-            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(VahaX + 10f, 11f), new Vector2(VahaX + 64f, 10f), new Vector2(VahaX + 66f, 23f), new Vector2(VahaX + 98f, 31f), new Vector2(VahaX + 30f, 9f), new Vector2(VahaX + 40f, 1f), new Vector2(VahaX + 13f, 3.5f),
+            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(VahaX + 10f, 11f), new Vector2(VahaX + 64f, 10f), new Vector2(VahaX + 66f, 23f), new Vector2(VahaX + 78f, 32f), new Vector2(VahaX + 92f, 34f), new Vector2(VahaX + 111f, 31f), new Vector2(VahaX + 64f, 29f), new Vector2(VahaX + 90f, 40f), new Vector2(VahaX + 80f, 23f), new Vector2(VahaX + 67f, 19f), new Vector2(VahaX + 96f, 26f), new Vector2(VahaX + 111f, 37f), new Vector2(VahaX + 75f, 36f), new Vector2(VahaX + 30f, 9f), new Vector2(VahaX + 40f, 1f), new Vector2(VahaX + 13f, 3.5f),
                 new Vector2(VahaX + 76f, 17f), new Vector2(VahaX + 75f, 31f), new Vector2(VahaX + 62f, 16f), new Vector2(403f, 11f), new Vector2(370f, 8f), new Vector2(470f, 18f),
                 new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(493f, 18f) });
         }
@@ -520,12 +520,14 @@ namespace DesertGecko.EditorTools
             p.RockMass(27f, 31f, floor1 + 3f, roof);  // giriş tünelinin üstü
             // Yamacın yüzü: Kuru Vaha'nın kaya çıkıntıları (9-14, 18-24) mesaya yaslanır, aralarında yüz görünür
             p.RockEdge(27f, 20f, floor1 + 3f, -1); // koridor (vahanın kaya tavanının altı)
-            p.RockEdge(27f, 46f, 41f, -1);
             p.DoorFade(27f, -1, 4.5f, floor1, floor1 + 3f);
-            // Tavan: Kuru Vaha'daki yıkıntı (y 26..38) mesanın içine x 48'e kadar uzanır (yıkıntının devamı, Vaha'da çizilir)
-            p.RockMass(27f, 66f, roof, 26f);
-            p.RockMass(48f, 66f, 26f, 38f);
-            p.RockMass(27f, 66f, 38f, 60f);
+            // Tavan: Kuru Vaha'daki yıkıntı (y 26..41.9) mesanın içine x 57.3'e kadar uzanır (yıkıntının devamı, Vaha'da çizilir)
+            // Yıkıntının kestirme tüneli (Vaha'da çizilir) bu kayanın içinden geçer: y 21.8..24.6, x 27..34.5; kuyusu 32..34.5
+            p.RockMass(27f, 66f, roof, 21.8f);
+            p.RockMass(34.5f, 66f, 21.8f, 26f);
+            p.RockMass(27f, 32f, 24.6f, 26f);
+            p.RockMass(57.3f, 66f, 26f, 41.9f); // yıkıntının son odasının sağ duvarı (Vaha x 120.3)
+            p.RockMass(27f, 66f, 41.9f, 60f);
             p.RockMass(63f, 66f, GroundBottom, floor3 - 1f); // kalın sağ duvar, kapı en üst katta bir tünel
             p.RockEdge(66f, floor3, GroundBottom, 1);
             p.RockMass(63f, 66f, floor3 + 3f, roof);

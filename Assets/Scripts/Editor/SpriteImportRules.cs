@@ -127,7 +127,7 @@ namespace DesertGecko.EditorTools
                 }
                 else if (System.IO.Path.GetFileName(assetPath).StartsWith("tapinak_") || System.IO.Path.GetFileName(assetPath).StartsWith("vaha_su")
                     || assetPath.EndsWith("/kapi_sutun.png") || assetPath.EndsWith("/kapi_esik.png")
-                    || System.IO.Path.GetFileName(assetPath).StartsWith("misir_"))
+                    || System.IO.Path.GetFileName(assetPath).StartsWith("misir_") || System.IO.Path.GetFileName(assetPath).StartsWith("akb_"))
                 {
                     // Kuru Vaha (Level 1): tapınak duvarı, friz ve su parçaları yan yana / üst üste tekrar eder (Tiled).
                     settings.spriteMeshType = SpriteMeshType.FullRect;
@@ -191,7 +191,7 @@ namespace DesertGecko.EditorTools
         public static string ReimportOasisArt()
         {
             int count = 0;
-            foreach (string filter in new[] { "tapinak_ t:Texture2D", "vaha_su t:Texture2D", "kapi_sutun t:Texture2D", "kapi_esik t:Texture2D", "misir_ t:Texture2D" })
+            foreach (string filter in new[] { "tapinak_ t:Texture2D", "vaha_su t:Texture2D", "kapi_sutun t:Texture2D", "kapi_esik t:Texture2D", "misir_ t:Texture2D", "akb_ t:Texture2D" })
                 foreach (string guid in AssetDatabase.FindAssets(filter, new[] { PropsFolder.TrimEnd('/') }))
                 {
                     AssetDatabase.ImportAsset(AssetDatabase.GUIDToAssetPath(guid), ImportAssetOptions.ForceUpdate);
