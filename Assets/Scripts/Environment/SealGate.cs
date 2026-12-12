@@ -17,17 +17,23 @@ namespace DesertGecko.Environment
     ///
     /// Gila kapıya dayanınca: yarılar eksikse kaç tane eksik olduğunu söyler. İkisi de alındıysa birleşme sahnesi
     /// oynar: yarılar köşeden uçup yuvanın iki yanında süzülür, titreyerek birbirine yaklaşır, çarpışıp kaynaşır
-    /// (beyaz parlama, kısa donma), tam mühür yuvaya oturur, taş kapı gürleyerek toprağa gömülür.
+    /// (beyaz parlama, kısa donma), tam mühür yuvaya oturur. Sonra kapı mührün ortasından ikiye ayrılır: yarığından
+    /// altın ışık sızar, kapı titrer, üst yarı lentonun içine kalkar, alt yarı eşiğin altına iner.
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public class SealGate : MonoBehaviour
     {
         [SerializeField] SealHalf leftHalf, rightHalf;
         [SerializeField] Sprite filledSprite, wholeSprite;
+        [Tooltip("Mührün ortasından bölünmüş yarılar (tools/muhur_kapi_bol.py): kapalı ve mühürlü hâli")]
+        [SerializeField] Sprite topSprite, bottomSprite, topFilledSprite, bottomFilledSprite;
         [SerializeField] Collider2D blocker;
+        [Tooltip("Kapının önündeki sunak (üst ortası): yarılar burada birleşir, tam mühür oradan yuvaya uçar. Boşsa yuvada.")]
+        [SerializeField] Transform altar;
         [Tooltip("Yuvanın ortası: kapının alt ortasından (birim)")]
         [SerializeField] Vector2 socketOffset = new Vector2(0f, 2f);
         [SerializeField] float pushRange = 2.2f;
+        [Tooltip("Ayrılma süresi: yarılar bu sürede lentoya ve eşiğe çekilir")]
         [SerializeField] float sinkTime = 2.6f;
         [Header("Tanıtım turu")]
         [Tooltip("Gila bu x'i (dünya) geçince tur bir kez oynar")]
@@ -47,6 +53,7 @@ namespace DesertGecko.Environment
         float nextPushAt;
         PlayerHealth player;
         Image ghost;
+        bool filled;
 
         public bool IsOpen => open;
         Vector2 Socket => (Vector2)home + socketOffset;
@@ -60,6 +67,10 @@ namespace DesertGecko.Environment
             mask.transform.SetParent(transform.parent, false);
             mask.transform.position = home;
             mask.sprite = sr.sprite;
+            // Yalnız kapının sırasını açar: başka maskeli görsellere (tapınak taşı dolgusu) dokunmasın
+            mask.isCustomRangeActive = true;
+            mask.backSortingOrder = sr.sortingOrder - 1;
+            mask.frontSortingOrder = sr.sortingOrder;
             sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
         }
 
@@ -79,7 +90,9 @@ namespace DesertGecko.Environment
                 StartCoroutine(Tour());
                 return;
             }
-            if (Time.time < nextPushAt || Mathf.Abs(p.x - home.x) > pushRange || p.y < home.y - 0.5f || p.y > home.y + 3f)
+            bool atGate = Mathf.Abs(p.x - home.x) <= pushRange;
+            bool atAltar = altar != null && Mathf.Abs(p.x - altar.position.x) <= 1.3f;
+            if (Time.time < nextPushAt || !(atGate || atAltar) || p.y < home.y - 0.5f || p.y > home.y + 3f)
                 return;
             nextPushAt = Time.time + 1.8f;
             int have = (leftHalf != null && leftHalf.Collected ? 1 : 0) + (rightHalf != null && rightHalf.Collected ? 1 : 0);
@@ -91,7 +104,9 @@ namespace DesertGecko.Environment
             }
             OneShotSound.Play(pushSound, 0.7f);
             PixelBurst.Spawn(Socket, dustColor, 4, 1.5f, 0.35f);
-            WorldMessage.Show(transform, 5.2f, have == 0 ? "Yuva boş. Mührün iki yarısı lazım." : "Bir yarı daha lazım.", font, 2.4f);
+            string text = atAltar ? (have == 0 ? "Sunak boş. Mührün iki yarısı buraya konur." : "Bir yarı daha lazım.")
+                : (have == 0 ? "Yuva boş. Mührün iki yarısı lazım." : "Bir yarı daha lazım.");
+            WorldMessage.Show(atAltar ? altar : transform, atAltar ? 2.2f : 5.2f, text, font, 2.4f);
         }
 
         // ---------------------------------------------------------------- tanıtım turu
@@ -157,6 +172,7 @@ namespace DesertGecko.Environment
             Camera cam = follow != null ? follow.GetComponent<Camera>() : null;
             float baseSize = cam != null ? cam.orthographicSize : 5f;
             Vector2 socket = Socket;
+            Vector2 join = altar != null ? (Vector2)altar.position + Vector2.up * 0.9f : socket;
             if (pc == null)
             {
                 leftHalf.Use();
@@ -172,13 +188,13 @@ namespace DesertGecko.Environment
             CinematicOverlay.Bars(true, 0.45f);
             if (follow != null)
             {
-                follow.SetFocus(((Vector2)player.transform.position + socket) / 2f + Vector2.up * 0.3f, 0.5f);
+                follow.SetFocus(((Vector2)player.transform.position + join) / 2f + Vector2.up * 0.3f, 0.5f);
                 follow.ZoomTo(baseSize * 0.62f, 0.8f);
             }
             for (float t = 0f; t < 1f && !pc.IsGrounded; t += Time.deltaTime)
                 yield return null;
             pc.Frozen = true;
-            pc.Face(socket.x >= player.transform.position.x ? 1 : -1);
+            pc.Face(join.x >= player.transform.position.x ? 1 : -1);
             yield return Hold(pc, 0.4f, null);
 
             // 2) Yarılar köşeden çıkar, yay çizip yuvanın iki yanına gelir.
@@ -187,7 +203,7 @@ namespace DesertGecko.Environment
             PixelBurst.Spawn(fromL, sparkColor, 6, 2f, 0.3f);
             PixelBurst.Spawn(fromR, sparkColor, 6, 2f, 0.3f);
             const float apart = 1.5f;
-            Vector2 restL = socket + new Vector2(-apart, 0.2f), restR = socket + new Vector2(apart, 0.2f);
+            Vector2 restL = join + new Vector2(-apart, 0.2f), restR = join + new Vector2(apart, 0.2f);
             yield return Hold(pc, 0.9f, k =>
             {
                 float e = k * k * (3f - 2f * k);
@@ -197,7 +213,7 @@ namespace DesertGecko.Environment
             });
             if (follow != null)
             {
-                follow.SetFocus(socket, 0.6f);
+                follow.SetFocus(join, 0.6f);
                 follow.ZoomTo(baseSize * 0.5f, 1.2f);
             }
             WorldMessage.Show(player.transform, 2.4f, "Akbaba Mührü...", font, 1.6f);
@@ -210,7 +226,7 @@ namespace DesertGecko.Environment
 
             // 3) Birbirlerini çekerler: titreyerek yaklaşır, son anda çarpışır.
             float gapL = leftHalf.HalfWidth, gapR = rightHalf.HalfWidth;
-            Vector2 meetL = socket + new Vector2(-gapL, 0f), meetR = socket + new Vector2(gapR, 0f);
+            Vector2 meetL = join + new Vector2(-gapL, 0f), meetR = join + new Vector2(gapR, 0f);
             float nextSpark = 0f;
             yield return Hold(pc, 1.1f, k =>
             {
@@ -221,7 +237,7 @@ namespace DesertGecko.Environment
                 if (k >= nextSpark)
                 {
                     nextSpark = k + 0.12f;
-                    PixelBurst.Spawn(socket, sparkColor, 2, 1.2f + k * 2f, 0.25f);
+                    PixelBurst.Spawn(join, sparkColor, 2, 1.2f + k * 2f, 0.25f);
                 }
             });
             leftHalf.Use();
@@ -231,9 +247,9 @@ namespace DesertGecko.Environment
             OneShotSound.Play(joinSound, 1f);
             CinematicOverlay.Flash(0.3f);
             HitStop.Request(0.09f);
-            CameraShake.AddAt(socket, 0.35f);
-            PixelBurst.Spawn(socket, sparkColor, 24, 5f, 0.6f);
-            PixelBurst.Spawn(socket, Color.white, 10, 3f, 0.35f);
+            CameraShake.AddAt(join, 0.35f);
+            PixelBurst.Spawn(join, sparkColor, 24, 5f, 0.6f);
+            PixelBurst.Spawn(join, Color.white, 10, 3f, 0.35f);
 
             // 4) Tam mühür bir an parlar, sonra yuvaya oturur.
             var whole = new GameObject("AkbabaMuhru").AddComponent<SpriteRenderer>();
@@ -244,8 +260,30 @@ namespace DesertGecko.Environment
             {
                 float s = 1f + Mathf.Sin(k * Mathf.PI) * 0.35f;
                 whole.transform.localScale = Vector3.one * s;
-                whole.transform.position = (Vector3)socket + Vector3.down * (wholeMid * s) + Vector3.up * (Mathf.Sin(k * Mathf.PI) * 0.4f);
+                whole.transform.position = (Vector3)join + Vector3.down * (wholeMid * s) + Vector3.up * (Mathf.Sin(k * Mathf.PI) * 0.4f);
             });
+            if (altar != null)
+            {
+                // Sunaktan kalkar, kıvılcım saçarak yay çizip kapının yuvasına uçar; kamera peşinden
+                if (follow != null)
+                    follow.SetFocus((join + socket) / 2f + Vector2.up * 0.5f, 0.6f);
+                OneShotSound.Play(flySound, 0.9f);
+                float nextTrail = 0f;
+                yield return Hold(pc, 1.1f, k =>
+                {
+                    float e = k * k * (3f - 2f * k);
+                    Vector2 at = Vector2.Lerp(join, socket, e) + Vector2.up * (Mathf.Sin(k * Mathf.PI) * 1.4f);
+                    whole.transform.position = (Vector3)at + Vector3.down * wholeMid;
+                    whole.transform.localEulerAngles = new Vector3(0f, 0f, Mathf.Sin(k * Mathf.PI * 2f) * 12f);
+                    if (k >= nextTrail)
+                    {
+                        nextTrail = k + 0.08f;
+                        PixelBurst.Spawn(at, sparkColor, 2, 0.8f, 0.4f);
+                    }
+                });
+                if (follow != null)
+                    follow.SetFocus(socket, 0.5f);
+            }
             Destroy(whole.gameObject);
             Fill();
             OneShotSound.Play(slamSound, 0.8f);
@@ -275,38 +313,94 @@ namespace DesertGecko.Environment
 
         void Fill()
         {
+            filled = true;
             if (filledSprite != null)
                 sr.sprite = filledSprite;
             PixelBurst.Spawn(Socket, sparkColor, 12, 3f, 0.5f);
         }
 
+        /// <summary>Kapı mührün ortasından ikiye ayrılır: üst yarı yukarı, alt yarı aşağı (maske dışında kalan kaybolur).</summary>
         IEnumerator Sink()
         {
-            float height = sr.sprite != null ? sr.sprite.bounds.size.y : 4.5f;
+            Sprite topArt = filled && topFilledSprite != null ? topFilledSprite : topSprite;
+            Sprite bottomArt = filled && bottomFilledSprite != null ? bottomFilledSprite : bottomSprite;
+            if (topArt == null || bottomArt == null)
+            {
+                yield return Slide(sr.transform, Vector3.down * (sr.sprite != null ? sr.sprite.bounds.size.y : 4f), sinkTime, null);
+                Finish();
+                yield break;
+            }
+            float split = bottomArt.bounds.size.y, topH = topArt.bounds.size.y;
+            SpriteRenderer top = Half("UstYari", topArt, home + Vector3.up * split);
+            SpriteRenderer bottom = Half("AltYari", bottomArt, home);
+            sr.enabled = false;
+            Vector3 seam = home + Vector3.up * split;
+            float half = sr.sprite != null ? sr.sprite.bounds.extents.x : 1f;
+
+            // 1) Çatlak: mührün iki yanından yarık açılır, altın ışık sızar, kapı titrer.
+            var glow = new GameObject("Yarik").AddComponent<SpriteRenderer>();
+            glow.sprite = PixelSprite();
+            glow.color = new Color(1f, 0.85f, 0.45f, 0f);
+            glow.sortingOrder = sr.sortingOrder + 2;
+            glow.transform.position = seam;
+            OneShotSound.Play(rumbleSound, 0.8f);
+            for (float t = 0f; t < 0.9f; t += Time.deltaTime)
+            {
+                float k = t / 0.9f;
+                float jitter = Mathf.Round(Mathf.Sin(t * 70f) * (1f + k)) / 32f;
+                top.transform.position = seam + new Vector3(jitter, k * 2f / 32f, 0f);
+                bottom.transform.position = home + new Vector3(-jitter, 0f, 0f);
+                glow.transform.localScale = new Vector3(half * 2f * k, 2f / 32f + k * 3f / 32f, 1f);
+                glow.color = new Color(1f, 0.85f, 0.45f, k);
+                if (UnityEngine.Random.value < 0.25f)
+                    PixelBurst.Spawn(seam + new Vector3(UnityEngine.Random.Range(-half, half), 0f, 0f), sparkColor, 1, 1.5f, 0.3f);
+                if (k > 0.5f)
+                    CameraShake.AddAt(home, 0.04f);
+                yield return null;
+            }
+            OneShotSound.Play(slamSound, 0.7f);
+            CinematicOverlay.Flash(0.15f);
+            CameraShake.AddAt(seam, 0.3f);
+            PixelBurst.Spawn(seam, sparkColor, 18, 4f, 0.5f);
+            PixelBurst.Spawn(seam, dustColor, 10, 3f, 0.6f);
+
+            // 2) Ayrılma: üst yarı lentoya, alt yarı eşiğin altına; yarıktan ışık açılır, iki uçta toz.
             float nextRumble = 0f, nextDust = 0f;
             for (float t = 0f; t < sinkTime; t += Time.deltaTime)
             {
                 float k = t / sinkTime;
                 float e = k * k * (3f - 2f * k);
-                float jitter = Mathf.Round(Mathf.Sin(t * 60f) * 1.5f) / 32f;
-                transform.position = home + new Vector3(jitter, -height * e, 0f);
-                if (blocker != null && k > 0.6f)
+                float jitter = Mathf.Round(Mathf.Sin(t * 55f) * 1.5f * (1f - k)) / 32f;
+                top.transform.position = seam + new Vector3(jitter, (topH + 0.1f) * e + 2f / 32f, 0f);
+                bottom.transform.position = home + new Vector3(-jitter, -split * e, 0f);
+                float gap = (topH + split) * e;
+                glow.transform.position = seam + Vector3.up * (topH * e - split * e) / 2f;
+                glow.transform.localScale = new Vector3(half * 2f, Mathf.Max(5f / 32f, gap), 1f);
+                glow.color = new Color(1f, 0.85f, 0.45f, (1f - e) * 0.9f);
+                if (blocker != null && k > 0.55f)
                     blocker.enabled = false;
                 if (t >= nextRumble)
                 {
-                    nextRumble = t + 0.45f;
+                    nextRumble = t + 0.4f;
                     OneShotSound.Play(rumbleSound, 0.6f);
                     CameraShake.AddAt(home, 0.12f);
                 }
                 if (t >= nextDust)
                 {
-                    nextDust = t + 0.12f;
-                    float half = sr.sprite != null ? sr.sprite.bounds.extents.x : 1.2f;
-                    PixelBurst.Spawn(home + new Vector3(UnityEngine.Random.Range(-half, half), 0.1f, 0f), dustColor, 3, 2f, 0.5f);
+                    nextDust = t + 0.1f;
+                    float x = UnityEngine.Random.Range(-half, half);
+                    PixelBurst.Spawn(home + new Vector3(x, 0.1f, 0f), dustColor, 2, 2f, 0.5f);
+                    PixelBurst.Spawn(home + new Vector3(x, split + topH, 0f), dustColor, 2, 1.5f, 0.5f);
                 }
                 yield return null;
             }
-            transform.position = home + Vector3.down * height;
+            Destroy(glow.gameObject);
+            top.enabled = bottom.enabled = false;
+            Finish();
+        }
+
+        void Finish()
+        {
             sr.enabled = false;
             if (blocker != null)
                 blocker.enabled = false;
@@ -316,6 +410,45 @@ namespace DesertGecko.Environment
             CameraShake.AddAt(home, 0.3f);
             PixelBurst.Spawn(home + Vector3.up * 0.2f, dustColor, 16, 4f, 0.6f);
             WorldMessage.Show(player != null ? player.transform : transform, 2.6f, "Yol açıldı!", font, 1.6f);
+        }
+
+        SpriteRenderer Half(string name, Sprite art, Vector3 at)
+        {
+            var h = new GameObject(name).AddComponent<SpriteRenderer>();
+            h.transform.SetParent(transform.parent, false);
+            h.transform.position = at;
+            h.sprite = art;
+            h.sortingOrder = sr.sortingOrder;
+            h.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+            return h;
+        }
+
+        static IEnumerator Slide(Transform target, Vector3 by, float duration, Action<float> step)
+        {
+            Vector3 from = target.position;
+            for (float t = 0f; t < duration; t += Time.deltaTime)
+            {
+                float k = t / duration;
+                target.position = from + by * (k * k * (3f - 2f * k));
+                step?.Invoke(k);
+                yield return null;
+            }
+            target.position = from + by;
+        }
+
+        static Sprite pixel;
+
+        /// <summary>1x1 beyaz piksel: yarıktan sızan ışık şeridi bununla ölçeklenir.</summary>
+        static Sprite PixelSprite()
+        {
+            if (pixel == null)
+            {
+                var tex = new Texture2D(1, 1) { filterMode = FilterMode.Point };
+                tex.SetPixel(0, 0, Color.white);
+                tex.Apply();
+                pixel = Sprite.Create(tex, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
+            }
+            return pixel;
         }
 
         /// <summary>duration boyunca her kare step(0..1) çağırır; Gila kilitli kalır.</summary>

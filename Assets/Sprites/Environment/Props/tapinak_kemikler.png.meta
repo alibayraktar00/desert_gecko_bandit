@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3ee71395a7dbc5e4f88e04f55bd235c7
+guid: 7a1141289a6e2a84e8a942402e0c7c23
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1244487379629192889
-    second: akbaba_yuva_0
+      213: -8833048685586751757
+    second: tapinak_kemikler_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: akbaba_yuva_0
+      name: tapinak_kemikler_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 66
-        height: 20
+        width: 91
+        height: 33
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 749ceb16251babee0800000000000000
-      internalID: -1244487379629192889
+      spriteID: 3fededb1505ba6580800000000000000
+      internalID: -8833048685586751757
       vertices: []
       indices: 
       edges: []

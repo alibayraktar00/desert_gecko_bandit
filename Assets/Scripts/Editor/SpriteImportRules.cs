@@ -125,6 +125,13 @@ namespace DesertGecko.EditorTools
                     // Harabe banka (Level 1): döşeme, duvar ve korniz yan yana tekrar eder (Tiled), paneller gerilir.
                     settings.spriteMeshType = SpriteMeshType.FullRect;
                 }
+                else if (System.IO.Path.GetFileName(assetPath).StartsWith("tapinak_") || System.IO.Path.GetFileName(assetPath).StartsWith("vaha_su")
+                    || assetPath.EndsWith("/kapi_sutun.png") || assetPath.EndsWith("/kapi_esik.png")
+                    || System.IO.Path.GetFileName(assetPath).StartsWith("misir_"))
+                {
+                    // Kuru Vaha (Level 1): tapınak duvarı, friz ve su parçaları yan yana / üst üste tekrar eder (Tiled).
+                    settings.spriteMeshType = SpriteMeshType.FullRect;
+                }
                 importer.SetTextureSettings(settings);
             }
             else if (isLayerArt)
@@ -178,6 +185,19 @@ namespace DesertGecko.EditorTools
             foreach (string guid in guids)
                 AssetDatabase.ImportAsset(AssetDatabase.GUIDToAssetPath(guid), ImportAssetOptions.ForceUpdate);
             return guids.Length + " görsel";
+        }
+
+        /// <summary>Kuru Vaha görsellerini (Props/tapinak_*, vaha_su*) yeni kuralla (FullRect) yeniden içe aktarır.</summary>
+        public static string ReimportOasisArt()
+        {
+            int count = 0;
+            foreach (string filter in new[] { "tapinak_ t:Texture2D", "vaha_su t:Texture2D", "kapi_sutun t:Texture2D", "kapi_esik t:Texture2D", "misir_ t:Texture2D" })
+                foreach (string guid in AssetDatabase.FindAssets(filter, new[] { PropsFolder.TrimEnd('/') }))
+                {
+                    AssetDatabase.ImportAsset(AssetDatabase.GUIDToAssetPath(guid), ImportAssetOptions.ForceUpdate);
+                    count++;
+                }
+            return count + " görsel";
         }
 
         static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)

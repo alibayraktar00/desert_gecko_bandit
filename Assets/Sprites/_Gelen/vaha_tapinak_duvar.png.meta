@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 08cb24924ef9d01479ffa0854545a4dc
+guid: 9f3bceb99becdc947ba22e4e945b3a62
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1522005776310599862
-    second: akbaba_kapi_dolu_0
+      213: 7445677131503193616
+    second: vaha_tapinak_duvar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 7
+  alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: akbaba_kapi_dolu_0
+      name: vaha_tapinak_duvar_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 82
-        height: 146
+        width: 3061
+        height: 1312
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a4ff9e47fcfb0eae0800000000000000
-      internalID: -1522005776310599862
+      spriteID: 01e4f77f6eb545760800000000000000
+      internalID: 7445677131503193616
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -149,7 +149,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      vaha_tapinak_duvar_0: 7445677131503193616
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -366,7 +366,7 @@ namespace DesertGecko.EditorTools
         // Level 1: Kızgın Kum Vadisi, tek ve uzun bir yol. Üç bölüm ve aralarındaki iki iniş.
         // Bölümler kendi yerel x'iyle yazılır (OriginX), böylece biri uzayınca sadece sonrakilerin başlangıcı değişir.
         // Her bölüm alçaktan başlayıp tırmandığı için yükseklik birikmez: arka plan ve killY her yerde aynı çalışır.
-        const float KanyonX = 160f, AkbabaX = 344f; // Akbaba Gölgesi, önündeki Kuru Vaha kadar sağda (VahaL)
+        const float KanyonX = 160f, AkbabaX = VahaX + 63f; // Akbaba Gölgesi'nin girişi Kuru Vaha'nın kapısından sonraki koridorun sonunda
 
         static void Level_1(LevelPainter p)
         {
@@ -383,15 +383,17 @@ namespace DesertGecko.EditorTools
             Bolum_KanyonDuvarlari(p);
             Dekor_KanyonDuvarlari(p);
 
-            p.OriginX = AkbabaX;
+            p.OriginX = VahaX;
             Bolum_KuruVaha(p);
             Dekor_KuruVaha(p);
+
+            p.OriginX = AkbabaX;
             Bolum_AkbabaGolgesi(p);
             Dekor_AkbabaGolgesi(p);
 
-            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(AkbabaX - 50f, 7f), new Vector2(AkbabaX - 22f, 0f),
-                new Vector2(AkbabaX + 8f, 10f), new Vector2(AkbabaX + 20f, 20f), new Vector2(AkbabaX + 20f, 6f), new Vector2(407f, 11f), new Vector2(374f, 8f), new Vector2(474f, 18f),
-                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(497f, 18f) });
+            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(VahaX + 10f, 11f), new Vector2(VahaX + 30f, 9f), new Vector2(VahaX + 40f, 1f), new Vector2(VahaX + 13f, 3.5f),
+                new Vector2(VahaX + 76f, 17f), new Vector2(VahaX + 75f, 31f), new Vector2(VahaX + 62f, 16f), new Vector2(403f, 11f), new Vector2(370f, 8f), new Vector2(470f, 18f),
+                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(493f, 18f) });
         }
 
         // İlk Adımlar: her mekaniği tabelayla tek tek öğreten eğitim bölümü.
@@ -489,7 +491,7 @@ namespace DesertGecko.EditorTools
             HarabeBanka(p);
 
             // Bankanın kaçış kapısından çıkılan kayalık tepe
-            p.Ground(99f, AkbabaX + VahaL - KanyonX, 13f); // sonunda Kuru Vaha'ya inilir
+            p.Ground(99f, VahaX - KanyonX, 13f); // devamı Kuru Vaha'nın tepesi (Bolum_KuruVaha, oyulmuş kaya)
             p.Checkpoint(101f, 13f);
             p.BankProp("el_arabasi", 104f, 13f - 0.05f);
             // Arabanın kasası yanıyor: alevlerin dibi kasanın ön tahtasının arkasında kalır
@@ -499,17 +501,17 @@ namespace DesertGecko.EditorTools
             p.BankProp("varil", 107f, 13f - 2f / 32f); // dik varil, dibi toprağa hafif gömülü
             p.Checkpoint(112f, 13f);
             p.Scorpion(119f, 13f);
-            p.Bug(121.5f, 14.3f);
-            p.ArrowSign(122.6f, 13f, "sag_asagi"); // vahaya iniş
+            p.Bug(116f, 14.3f);
         }
 
         // Akbaba Gölgesi: üstü kapalı, katman katman iki mesa. İlkinde tek yönlü platformlarla zikzak çıkılır,
         // ikincisinde tek yönlü kaya çıkıntılarıyla baca tırmanılır. Aralarda uzun süzülüşler.
         static void Bolum_AkbabaGolgesi(LevelPainter p)
         {
-            // Önü Kuru Vaha (Bolum_KuruVaha): meydanın zemini mesanın alt katına kadar tek parça, girişte mühürlü kapı.
-            p.PlaceSign(19f, 3f, "Akbaba Gölgesi");
-            p.Checkpoint(22.5f, 3f);
+            // Önü Kuru Vaha (Bolum_KuruVaha): mühürlü kapıdan sonra kaya tavanın altındaki koridordan buraya inilir.
+            p.Ground(21f, 64f, 3f); // Kuru Vaha'nın koridorunun ucundan buraya atlanır; mesanın alt katıyla tek parça
+            p.PlaceSign(22.8f, 3f, "Akbaba Gölgesi");
+            p.Checkpoint(25.6f, 3f);
             p.Sign(32f, 3f, "Kapalı mesa: platformlarla çık\nS + Space: platformdan in");
 
             // --- Birinci mesa: 3 kat. Duvar tırmanılamaz, katlar arası tek yol platformlar. ---
@@ -517,9 +519,9 @@ namespace DesertGecko.EditorTools
             p.BackWall(31f, 63f, floor1, roof);
             p.RockMass(27f, 31f, floor1 + 3f, roof);  // giriş tünelinin üstü
             // Yamacın yüzü: Kuru Vaha'nın kaya çıkıntıları (9-14, 18-24) mesaya yaslanır, aralarında yüz görünür
-            p.RockEdge(27f, 9f, floor1 + 3f, -1);
-            p.RockEdge(27f, 18f, 14f, -1);
-            p.RockEdge(27f, 40f, 24f, -1);
+            p.RockEdge(27f, 20f, floor1 + 3f, -1); // koridor (vahanın kaya tavanının altı)
+            p.RockEdge(27f, 38f, 26f, -1);         // tavanın üstündeki yıkıntının sağ duvarı
+            p.RockEdge(27f, 46f, 41f, -1);
             p.DoorFade(27f, -1, 4.5f, floor1, floor1 + 3f);
             p.RockMass(27f, 66f, roof, 60f);          // tavan
             p.RockMass(63f, 66f, GroundBottom, floor3 - 1f); // kalın sağ duvar, kapı en üst katta bir tünel
@@ -3089,9 +3091,22 @@ namespace DesertGecko.EditorTools
             /// <param name="climbable">true: zemin katmanında, yüzlerine yapışılıp tırmanılır (yamaçtan sarkan kaya çıkıntısı).</param>
             public void RockMass(float xMin, float xMax, float yMin, float yMax, bool climbable = false)
             {
+                bool temple = TempleAt != null && TempleAt((xMin + xMax) / 2f, (yMin + yMax) / 2f);
                 xMin += OriginX;
                 xMax += OriginX;
                 var size = new Vector2(xMax - xMin, yMax - yMin);
+                if (temple)
+                {
+                    SpriteRenderer stone = TempleBody(Name("TapinakTas"), xMin, xMax, yMin, yMax, 2, top: true, bottom: true, sky: false);
+                    if (climbable)
+                        stone.gameObject.layer = ctx.GroundLayer;
+                    var box = stone.gameObject.AddComponent<BoxCollider2D>();
+                    box.size = size;
+                    box.offset = new Vector2(0f, -size.y / 2f);
+                    rockMasses.Add((xMin, xMax, yMin, yMax));
+                    rockObjects[(xMin, xMax, yMin, yMax)] = stone.transform;
+                    return;
+                }
                 SpriteRenderer sr = TiledArt(geometry, Name("Kaya"), LayerArt(DeepArt),
                     new Vector2((xMin + xMax) / 2f, yMax), size, 2);
                 if (climbable)
@@ -3103,6 +3118,98 @@ namespace DesertGecko.EditorTools
                 Fringe(sr.transform, xMin, xMax, yMin);
                 rockMasses.Add((xMin, xMax, yMin, yMax));
                 rockObjects[(xMin, xMax, yMin, yMax)] = sr.transform;
+            }
+
+            /// <summary>
+            /// Bu bölge tapınak taşı mı (yerel x, dünya y): Slab ve RockMass toprak yerine Mısır tapınağı taşıyla çizilir
+            /// (Kuru Vaha). Boşsa her yer toprak.
+            /// </summary>
+            public System.Func<float, float, bool> TempleAt;
+
+            /// <summary>Bu nokta açık hava mı (yerel x, dünya y): tapınak taşının gökyüzüne bakan üstüne kum/toprak katmanı gelir.</summary>
+            public System.Func<float, float, bool> SkyAt;
+
+            /// <summary>
+            /// Tapınak taşı gövdesi (tools/gemini_vaha_isle.py misir_*): oturtulmuş kumtaşı blok dolgu; üstü açıksa taş
+            /// zemin kenarı (gökyüzüne bakıyorsa toprak/kum katmanı: tapınak kumun altında), altı açıksa hiyeroglifli
+            /// tavan şeridi. Koordinatlar dünya. Yalnızca görsel; çarpışmayı çağıran kurar.
+            /// </summary>
+            SpriteRenderer TempleBody(string name, float xMin, float xMax, float yMin, float yMax, int order, bool top, bool bottom, bool sky)
+            {
+                Sprite fill = TestSceneBuilder.Prop("misir_dolgu"), floorArt = TestSceneBuilder.Prop("misir_zemin"),
+                    ceilingArt = TestSceneBuilder.Prop("misir_tavan");
+                var size = new Vector2(xMax - xMin, yMax - yMin);
+                var sr = new GameObject(name).AddComponent<SpriteRenderer>();
+                sr.transform.SetParent(geometry);
+                sr.transform.position = new Vector3((xMin + xMax) / 2f, yMax, 0f);
+                sr.sprite = fill;
+                sr.drawMode = SpriteDrawMode.Tiled;
+                sr.size = size;
+                sr.sortingOrder = order;
+                sr.gameObject.layer = ctx.GroundLayer;
+                // Dolgu tek parça (TempleFill, dünyaya hizalı): parçalar arasında blok deseni kaymasın. Bu gövde
+                // yalnız maskesini koyar, dolgu maskelerin içinde görünür.
+                sr.sprite = null;
+                if (fill != null && TempleFillArea.width > 0f)
+                {
+                    EnsureTempleFill(fill);
+                    var mask = new GameObject("TasMaskesi").AddComponent<SpriteMask>();
+                    mask.transform.SetParent(sr.transform);
+                    mask.sprite = ctx.Solid;
+                    Vector2 unit = ctx.Solid.bounds.size;
+                    mask.transform.localScale = new Vector3(size.x / unit.x, size.y / unit.y, 1f);
+                    mask.transform.position = new Vector3((xMin + xMax) / 2f, (yMin + yMax) / 2f, 0f);
+                    mask.isCustomRangeActive = true; // yalnız dolguyu açar (kapının maskeli yarılarını etkilemesin)
+                    mask.backSortingOrder = TempleFillOrder - 1;
+                    mask.frontSortingOrder = TempleFillOrder;
+                }
+                if (bottom && ceilingArt != null)
+                {
+                    float h = Mathf.Min(ceilingArt.bounds.size.y, size.y);
+                    Strip(sr.transform, "TavanSeridi", ceilingArt, xMin, xMax, yMin, yMin + h, order + 1);
+                }
+                if (top && sky)
+                {
+                    // Gökyüzüne bakan üst: toprak katmanı ve pürüzlü kenar, altından taş başlar (tapınak kumun altında)
+                    Sprite soil = LayerArt(SoilArt), rim = LayerArt(RimArt);
+                    float h = Mathf.Min(size.y, soil.bounds.size.y);
+                    TiledArt(sr.transform, "Kum", soil, new Vector2((xMin + xMax) / 2f, yMax), new Vector2(size.x, h), order + 1);
+                    TiledArt(sr.transform, "Kenar", rim, new Vector2((xMin + xMax) / 2f, yMax + RimRise), new Vector2(size.x, rim.bounds.size.y), order + 2);
+                }
+                else if (top && floorArt != null)
+                {
+                    float h = Mathf.Min(floorArt.bounds.size.y, size.y);
+                    Strip(sr.transform, "ZeminSeridi", floorArt, xMin, xMax, yMax - h + 2f / 32f, yMax + 2f / 32f, order + 1);
+                }
+                return sr;
+            }
+
+            /// <summary>Tapınak taşı dolgusunun kapladığı alan (yerel x, dünya y); TempleAt ile birlikte verilir.</summary>
+            public Rect TempleFillArea;
+
+            const int TempleFillOrder = 1;
+            SpriteRenderer templeFill;
+
+            void EnsureTempleFill(Sprite fill)
+            {
+                if (templeFill != null)
+                    return;
+                Rect a = TempleFillArea;
+                templeFill = Strip(geometry, Name("TapinakDolgu"), fill, a.xMin + OriginX, a.xMax + OriginX, a.yMin, a.yMax, TempleFillOrder);
+                templeFill.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+            }
+
+            /// <summary>Alt orta pivotlu (Props) bir görseli x0..x1 / y0..y1 alanına döşer.</summary>
+            static SpriteRenderer Strip(Transform parent, string name, Sprite sprite, float x0, float x1, float y0, float y1, int order)
+            {
+                var sr = new GameObject(name).AddComponent<SpriteRenderer>();
+                sr.transform.SetParent(parent);
+                sr.transform.position = new Vector3((x0 + x1) / 2f, y0, 0f);
+                sr.sprite = sprite;
+                sr.drawMode = SpriteDrawMode.Tiled;
+                sr.size = new Vector2(x1 - x0, y1 - y0);
+                sr.sortingOrder = order;
+                return sr;
             }
 
             /// <summary>Tavanın alt yüzü: katmanlı toprak ters çevrilir, açık kenarı aşağı, odaya bakar.</summary>
@@ -3175,12 +3282,17 @@ namespace DesertGecko.EditorTools
             public void Slab(float xMin, float xMax, float top, float thickness = 1f, bool register = false, bool fringe = true,
                 bool climbable = true, bool surface = true)
             {
+                bool temple = TempleAt != null && TempleAt((xMin + xMax) / 2f, top - thickness / 2f);
+                bool sky = surface && SkyAt != null && SkyAt((xMin + xMax) / 2f, top + 0.25f);
                 xMin += OriginX;
                 xMax += OriginX;
                 var size = new Vector2(xMax - xMin, thickness);
                 var center = new Vector2((xMin + xMax) / 2f, top);
-                SpriteRenderer sr = surface ? SoilBody(geometry, Name("Doseme"), center, size, 1)
+                SpriteRenderer sr = temple ? TempleBody(Name("TapinakTas"), xMin, xMax, top - thickness, top, 1, surface, fringe, sky)
+                    : surface ? SoilBody(geometry, Name("Doseme"), center, size, 1)
                     : TiledArt(geometry, Name("Kaya"), LayerArt(DeepArt), center, size, 1);
+                if (temple)
+                    fringe = false; // tapınak taşının alt kenarı TempleBody'de (hiyeroglifli şerit)
                 sr.gameObject.layer = ctx.GroundLayer;
                 var col = sr.gameObject.AddComponent<BoxCollider2D>();
                 col.size = size;
