@@ -22,7 +22,7 @@ RIM_RISE = 3  # mg_ust yüzeyin bu kadar üstüne taşar (LevelBuilder RimRise)
 
 PONDS = [
     # ad, x0, x1 (görsel), alt y, toprak üstü G, merkez, yarı genişlik, su yüzeyi, derinlik, karanlık, boş tutulacak dikdörtgenler
-    dict(name="vaha_golet", x0=24.5, x1=37.5, bottom=5.0, ground=7.5, cx=31.0, hw=5.6, surface=7.25, depth=1.55, dark=False,
+    dict(name="vaha_golet", x0=24.5, x1=37.5, bottom=3.2, ground=7.5, cx=31.0, hw=5.6, surface=7.25, depth=1.55, dark=False,
          keep_out=[(13.0, 28.0, 2.0, 4.5), (28.0, 32.0, -0.5, 5.2)]),
     dict(name="vaha_havuz", x0=26.5, x1=33.5, bottom=-7.0, ground=-4.0, cx=30.0, hw=2.3, surface=-4.1, depth=0.85, dark=True,
          keep_out=[]),

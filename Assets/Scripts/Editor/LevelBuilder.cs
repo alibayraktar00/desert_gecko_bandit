@@ -391,7 +391,7 @@ namespace DesertGecko.EditorTools
             Bolum_AkbabaGolgesi(p);
             Dekor_AkbabaGolgesi(p);
 
-            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(VahaX + 10f, 11f), new Vector2(VahaX + 30f, 9f), new Vector2(VahaX + 40f, 1f), new Vector2(VahaX + 13f, 3.5f),
+            p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(VahaX + 10f, 11f), new Vector2(VahaX + 64f, 10f), new Vector2(VahaX + 66f, 23f), new Vector2(VahaX + 98f, 31f), new Vector2(VahaX + 30f, 9f), new Vector2(VahaX + 40f, 1f), new Vector2(VahaX + 13f, 3.5f),
                 new Vector2(VahaX + 76f, 17f), new Vector2(VahaX + 75f, 31f), new Vector2(VahaX + 62f, 16f), new Vector2(403f, 11f), new Vector2(370f, 8f), new Vector2(470f, 18f),
                 new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(493f, 18f) });
         }
@@ -520,10 +520,12 @@ namespace DesertGecko.EditorTools
             p.RockMass(27f, 31f, floor1 + 3f, roof);  // giriş tünelinin üstü
             // Yamacın yüzü: Kuru Vaha'nın kaya çıkıntıları (9-14, 18-24) mesaya yaslanır, aralarında yüz görünür
             p.RockEdge(27f, 20f, floor1 + 3f, -1); // koridor (vahanın kaya tavanının altı)
-            p.RockEdge(27f, 38f, 26f, -1);         // tavanın üstündeki yıkıntının sağ duvarı
             p.RockEdge(27f, 46f, 41f, -1);
             p.DoorFade(27f, -1, 4.5f, floor1, floor1 + 3f);
-            p.RockMass(27f, 66f, roof, 60f);          // tavan
+            // Tavan: Kuru Vaha'daki yıkıntı (y 26..38) mesanın içine x 48'e kadar uzanır (yıkıntının devamı, Vaha'da çizilir)
+            p.RockMass(27f, 66f, roof, 26f);
+            p.RockMass(48f, 66f, 26f, 38f);
+            p.RockMass(27f, 66f, 38f, 60f);
             p.RockMass(63f, 66f, GroundBottom, floor3 - 1f); // kalın sağ duvar, kapı en üst katta bir tünel
             p.RockEdge(66f, floor3, GroundBottom, 1);
             p.RockMass(63f, 66f, floor3 + 3f, roof);
@@ -3005,6 +3007,8 @@ namespace DesertGecko.EditorTools
                             // Omuz: gövdenin tepesi açıkta (üstüne başka gövde oturmuyor). Köşe: tavandan sarkan gövdenin altı.
                             bool topCap = b >= r.top - eps && !solids.Any(s => Mathf.Abs(s.bottom - r.top) < eps && s.xMin < x + 0.5f && s.xMax > x - 0.5f);
                             bool bottomCap = r.hangs && a <= r.bottom + eps && !solids.Any(s => Mathf.Abs(s.top - r.bottom) < eps && s.xMin < x + 0.5f && s.xMax > x - 0.5f);
+                            if (StoneSides.Any(t => t.Contains(new Vector2(x, (a + b) / 2f))))
+                                continue; // taş kenarı level tanımı çiziyor (StoneEdge)
                             DrawFace(r.parent, x, a, b, side, topCap, bottomCap, r.order);
                         }
                     }
@@ -3114,8 +3118,12 @@ namespace DesertGecko.EditorTools
                 var col = sr.gameObject.AddComponent<BoxCollider2D>();
                 col.size = size;
                 col.offset = new Vector2(0f, -size.y / 2f);
-                Underside(sr.transform, xMin, xMax, yMin, size.y, 2);
-                Fringe(sr.transform, xMin, xMax, yMin);
+                // Altı taş kuşakla örtülen kütle (NoFringe): katmanlı alt yüz ve saçak çizilmez
+                if (!NoFringe.Any(r => r.Contains(new Vector2((xMin + xMax) / 2f, yMin + 0.25f))))
+                {
+                    Underside(sr.transform, xMin, xMax, yMin, size.y, 2);
+                    Fringe(sr.transform, xMin, xMax, yMin);
+                }
                 rockMasses.Add((xMin, xMax, yMin, yMax));
                 rockObjects[(xMin, xMax, yMin, yMax)] = sr.transform;
             }
@@ -3183,6 +3191,12 @@ namespace DesertGecko.EditorTools
                 }
                 return sr;
             }
+
+            /// <summary>Bu alanlarda (dünya x ve y) gövdenin yan yüzü toprak yamaçla örtülmez: taş kenarı level çizer.</summary>
+            public readonly List<Rect> StoneSides = new List<Rect>();
+
+            /// <summary>Bu alanlarda (dünya x ve y) döşemenin ve kaya kütlesinin altından toprak saçağı sarkmaz.</summary>
+            public readonly List<Rect> NoFringe = new List<Rect>();
 
             /// <summary>Tapınak taşı dolgusunun kapladığı alan (yerel x, dünya y); TempleAt ile birlikte verilir.</summary>
             public Rect TempleFillArea;
@@ -3282,6 +3296,21 @@ namespace DesertGecko.EditorTools
             public void Slab(float xMin, float xMax, float top, float thickness = 1f, bool register = false, bool fringe = true,
                 bool climbable = true, bool surface = true)
             {
+                if (TempleAt != null)
+                {
+                    // Tapınak sınırını geçen döşeme ikiye bölünür: bir yanı toprak, öbürü taş
+                    float midY = top - thickness / 2f;
+                    bool first = TempleAt(xMin + 0.25f, midY);
+                    for (float cut = xMin + 0.5f; cut < xMax - 0.01f; cut += 0.5f)
+                        if (TempleAt(cut + 0.25f, midY) != first)
+                        {
+                            Slab(xMin, cut, top, thickness, register, fringe, climbable, surface);
+                            Slab(cut, xMax, top, thickness, register, fringe, climbable, surface);
+                            return;
+                        }
+                }
+                if (fringe && NoFringe.Any(r => r.Contains(new Vector2((xMin + xMax) / 2f + OriginX, top - thickness / 2f))))
+                    fringe = false;
                 bool temple = TempleAt != null && TempleAt((xMin + xMax) / 2f, top - thickness / 2f);
                 bool sky = surface && SkyAt != null && SkyAt((xMin + xMax) / 2f, top + 0.25f);
                 xMin += OriginX;

@@ -43,6 +43,8 @@ SHEETS = [
      "names": [None, None, "kapi_sunak", "tapinak_sancak", "tapinak_mesale", "tapinak_moloz"]},
     {"file": "vaha_misir_tas.png", "pixel": 7, "merge": 1, "palette": 48,
      "names": ["misir_dolgu", "misir_zemin", "misir_tavan", "misir_kenar", "misir_sutun_baslik", "misir_sutun", "misir_sutun_kaide"]},
+    {"file": "vaha_misir_sutun.png", "pixel": 7, "merge": 1, "palette": 48,
+     "names": ["misir_ayak_govde", "misir_ayak_ust", "misir_ayak_alt", "misir_ayak_kirik", None, "misir_ayak_kok"]},
 ]
 
 
