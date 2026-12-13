@@ -392,8 +392,8 @@ namespace DesertGecko.EditorTools
             Dekor_AkbabaGolgesi(p);
 
             p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(VahaX + 10f, 11f), new Vector2(VahaX + 64f, 10f), new Vector2(VahaX + 66f, 23f), new Vector2(VahaX + 78f, 32f), new Vector2(VahaX + 92f, 34f), new Vector2(VahaX + 111f, 31f), new Vector2(VahaX + 64f, 29f), new Vector2(VahaX + 90f, 40f), new Vector2(VahaX + 80f, 23f), new Vector2(VahaX + 67f, 19f), new Vector2(VahaX + 96f, 26f), new Vector2(VahaX + 111f, 37f), new Vector2(VahaX + 75f, 36f), new Vector2(VahaX + 30f, 9f), new Vector2(VahaX + 40f, 1f), new Vector2(VahaX + 13f, 3.5f),
-                new Vector2(VahaX + 76f, 17f), new Vector2(VahaX + 75f, 31f), new Vector2(VahaX + 62f, 16f), new Vector2(403f, 11f), new Vector2(370f, 8f), new Vector2(470f, 18f),
-                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(493f, 18f) });
+                new Vector2(VahaX + 76f, 17f), new Vector2(VahaX + 75f, 31f), new Vector2(VahaX + 62f, 16f), new Vector2(403f, 11f), new Vector2(370f, 8f), new Vector2(491f, 25f),
+                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(503f, 25f), new Vector2(AkbabaX + 90f, 22f), new Vector2(AkbabaX + 124f, 25f) });
         }
 
         // İlk Adımlar: her mekaniği tabelayla tek tek öğreten eğitim bölümü.
@@ -504,8 +504,8 @@ namespace DesertGecko.EditorTools
             p.Bug(116f, 14.3f);
         }
 
-        // Akbaba Gölgesi: üstü kapalı, katman katman iki mesa. İlkinde tek yönlü platformlarla zikzak çıkılır,
-        // ikincisinde tek yönlü kaya çıkıntılarıyla baca tırmanılır. Aralarda uzun süzülüşler.
+        // Akbaba Gölgesi: önce üstü kapalı, katman katman bir mesa (tek yönlü platformlarla zikzak),
+        // sonra havada dönen sütunlar (yapış, öbür yüze taşın), dikenli kule üstünden süzülüş ve uçan sütunlar.
         static void Bolum_AkbabaGolgesi(LevelPainter p)
         {
             // Önü Kuru Vaha (Bolum_KuruVaha): mühürlü kapıdan sonra kaya tavanın altındaki koridordan buraya inilir.
@@ -559,61 +559,67 @@ namespace DesertGecko.EditorTools
             p.CrystalLine(50f, floor3 + 2.8f, 2, 2f);
             p.Jackal(59f, floor3);
 
-            // Süzülüş: karşı taraf yüksekte, sonraki bölümler atlanamaz
-            p.ArrowSign(62.5f, floor3, "sag"); // kapıdan atla, süzül
-            p.CrystalArc(68f, floor3 + 3f, 76f, floor3 - 0.6f, 5);
-            p.Ground(78f, 97f, 9f);
-            p.Checkpoint(80f, 9f);
-            p.Scorpion(85f, 9f);
-            p.Table(90f, 9f, "platform_09");
-            p.Plant("kaktus_06", 94f, 9f);
+            // Mesanın kapısından aşağıdaki düzlüğe inilir: nefes alma, checkpoint, dönen sütunların tanıtımı.
+            p.Ground(66f, 83f, 9f, climbable: false);
+            p.Checkpoint(69f, 9f);
+            p.Sign(76f, 9f, "Bronz göbekli sütunlar döner!\nYapış, seni öbür yüze taşısın");
+            p.Plant("kaktus_06", 72.5f, 9f);
+            p.Bug(80.5f, 10.3f);
 
-            // Çift zıplamalık boşluk
-            p.Crystal(99f, 12.5f);
+            // --- Dönen Sütunlar (kullanıcının çizimi, sayfa 5; sayfa sola çevrilir): iki sıra dönen sütun arasında
+            // baca gibi yukarı. Yüzüne yapışınca sütun yarım tur döner, Gila'yı öbür yüzüne taşır; karşı sıraya
+            // duvar zıplamasıyla geçilir. Sıralar arası 4-4.5 birim. Aşağısı uçurum: düşen ölür.
+            p.MechanicPassage(83f, 110f); // sütunlar menzil kontrolünün bilmediği bir geçiş
+            p.SpinColumn(87.5f, 13.5f, "akb_donen_sutun_kisa");   // ilk sütun: düzlükten zıplanır
+            p.SpinColumn(93f, 17f, "akb_donen_sutun_kisa");       // karşı sıra
+            p.SpinColumn(87.5f, 20.5f, "akb_donen_sutun_kisa");
+            p.SpinColumn(84f, 23.5f, "akb_donen_sutun_orta");     // sol yandaki
+            p.SpinColumn(88f, 27f, "akb_donen_sutun_orta");
+            p.SpinColumn(93f, 28.5f, "akb_donen_sutun_kisa");
+            p.SpinColumn(98.5f, 29f, "akb_donen_sutun");          // son sütun: buradan süzülünür
+            p.CrystalArc(83.5f, 11f, 86.5f, 13.5f, 3);
+            p.Crystal(90.2f, 16.5f);
+            p.Crystal(90.2f, 19.5f);
+            p.Crystal(85.8f, 22.5f);
+            p.Crystal(90.5f, 28f);
+            p.Crystal(95.7f, 29.8f);
 
-            // --- İkinci mesa: tek yönlü kaya çıkıntılarıyla baca. ---
-            const float baseY = 7f, shaftRoof = 23f;
-            p.Ground(101.5f, 128f, baseY);
-            p.Snake(108f, baseY);
-            p.BackWall(113f, 127f, baseY, shaftRoof);
-            p.RockMass(109f, 113f, baseY + 3f, shaftRoof);
-            p.RockEdge(109f, 40f, baseY + 3f, -1);
-            p.DoorFade(109f, -1, 4.5f, baseY, baseY + 3f);
-            p.RockMass(109f, 131f, shaftRoof, 60f);
-            // Bacanın çıkışı: tünelin tabanı kayanın kendisi (en üst çıkıntıyla aynı hizada), dışarı taşan çıkıntı yok.
-            p.RockMass(127f, 131f, GroundBottom, 19.2f); // çıkıntının hemen altında: taşlı çıkıntı kayanın üstünde görünsün
-            p.RockMass(127f, 131f, 22.5f, shaftRoof);
-            p.DoorFade(131f, 1, 4.5f, 19.5f, 22.5f);
-            p.Sign(110.5f, baseY, "Çıkıntılardan aşağıdan\nzıplayarak geçebilirsin");
+            // Tepesi dikenli kaya kulesi: son sütunun altında, üstünden süzülerek geçilir.
+            p.Ground(96.5f, 102.5f, 23.5f, climbable: false);
+            p.ThornTop(96.5f, 102.5f, 23.5f);
+            p.CrystalArc(100.5f, 31.5f, 109.5f, 23f, 6);
 
-            p.Ledge(114f, 120f, 9.5f);
-            p.Crystal(116.5f, 10.3f);
-            p.Ledge(121f, 126f, 12f);
-            p.Bug(123.5f, 13.3f);
-            p.Ledge(114f, 120f, 14.5f);
-            p.Crystal(116.5f, 15.3f);
-            p.Ledge(121f, 126f, 17f);
-            p.Crystal(123.5f, 17.8f);
-            p.Ledge(121f, 133f, 19.5f, register: true); // en üst çıkıntı tünelden dışarı uzanır
-            // Dışarı taşan ucu boşlukta kalmasın: sütundan dışarı çıkan bir kaya dili onu taşır (yüzü pürüzlü, altı yuvarlak).
-            p.RockMass(131f, 133f, 16.8f, 19.2f);
+            // Çimenli iniş yeri: nefes alma, checkpoint.
+            p.Ground(110f, 116.5f, 21.5f, climbable: false);
+            p.Checkpoint(111.5f, 21.5f);
+            p.Sign(113.5f, 21.5f, "Kemikli kuleye tutunulmaz:\nüstüne in");
+            p.Bug(115.8f, 22.8f);
 
-            // Son süzülüş ve akrep sürüsü
-            p.CrystalArc(132f, 22.5f, 139f, 19.8f, 4);
-            p.Ground(142f, 170f, 16f);
-            p.Checkpoint(144f, 16f);
-            p.Scorpion(150f, 16f);
-            p.Bug(153f, 17.3f);
-            p.Jackal(156f, 16f);
-            p.Snake(162f, 16f);
-            p.Table(159f, 16f, "platform_13");
-            p.Plant("kaktus_17", 147f, 16f);
-            p.Goal(167f, 16f);
+            // --- Uçan sütunlar (sayfa 6): yüzlerine yapışılır; aradaki kemikli kuleye tutunulmaz, üstüne inilir.
+            p.MechanicPassage(116.5f, 126f); // uçan sütuna yapışarak çıkılır
+            p.FloatingColumn(120.5f, 27f, "akb_ucan_sutun_uzun");
+            p.Crystal(120.5f, 28f);
+            p.Ground(126f, 128.5f, 21.3f, climbable: false);       // tutunmak yok
+            p.Deco("akb_heykel_kucuk", 127.2f, 21.3f);
+            p.FloatingColumn(133f, 25.2f, "akb_ucan_sutun_uzun");
+            p.Crystal(133f, 26.2f);
+
+            // Son düzlük ve akrep sürüsü: yüzüne tutunulmaz.
+            const float finalY = 22.5f;
+            p.Ground(138f, 170f, finalY, climbable: false);
+            p.Checkpoint(141f, finalY);
+            p.Plant("kaktus_17", 144f, finalY);
+            p.Scorpion(148f, finalY);
+            p.Bug(151f, finalY + 1.3f);
+            p.Jackal(154f, finalY);
+            p.Table(157f, finalY, "platform_13");
+            p.Snake(160f, finalY);
+            p.Goal(166f, finalY);
             p.Boundary(170f);
 
             // Botun izlediği yol; test bu noktaları sırayla gezer.
-            p.Route(58f, floor1 + 2.5f, 54.5f, floor2, 38.5f, floor2 + 2.5f, 41.5f, floor3, 66f, floor3, 79f, 9f,
-                110f, baseY, 114.5f, 9.5f, 121.5f, 12f, 119.3f, 14.5f, 121.5f, 17f, 124f, 19.5f, 130f, 19.5f, 167f, 16f);
+            p.Route(58f, floor1 + 2.5f, 54.5f, floor2, 38.5f, floor2 + 2.5f, 41.5f, floor3, 66f, floor3, 75f, 9f,
+                111.5f, 21.5f, 120.5f, 27f, 127.2f, 21.3f, 133f, 25.2f, 166f, finalY);
         }
 
         // Level 2: Terk Edilmiş Maden. Orta zorluk. Her bölümün kendine ait bir fikri var, tekrar eden geçiş yok:
@@ -1814,9 +1820,8 @@ namespace DesertGecko.EditorTools
 
         static void Dekor_AkbabaGolgesi(LevelPainter p)
         {
-            p.Deco("yuz_agac_1", 94f, 9f);
-            p.Deco("yuz_cadir", 153.5f, 16f);
-            p.Deco("yuz_aranan_kavanoz", 164.5f, 16f);
+            p.Deco("yuz_cadir", 151.5f, 22.5f);
+            p.Deco("yuz_aranan_kavanoz", 162.5f, 22.5f);
         }
 
         // =====================================================================
@@ -3500,6 +3505,8 @@ namespace DesertGecko.EditorTools
                 // Lav gölünün bazalt kayaları (tools/gemini_lav_platform_isle.py): üstte tek sıra siyah çerçeve
                 { "lav_bazalt_uzun", (2, 0.92f) }, { "lav_bazalt_orta", (2, 0.92f) }, { "lav_bazalt_kisa", (2, 0.9f) },
                 { "lav_kirik_1", (2, 0.85f) }, { "lav_kirik_2", (2, 0.85f) },
+                // Akbaba Gölgesi'nin uçan sütunları (tools/gemini_akbaba_sutun_isle.py): üstte kuru ot
+                { "akb_ucan_sutun_uzun", (4, 0.85f) }, { "akb_ucan_sutun_kisa", (5, 0.85f) },
             };
 
             /// <summary>Lavın üstünde duran sağlam bazalt kaya: tek yönlü, alttan zıplanır.</summary>
@@ -3508,6 +3515,99 @@ namespace DesertGecko.EditorTools
                 OneWayProp("Bazalt", centerX + OriginX, top, sprite);
                 float half = TestSceneBuilder.Prop(sprite).bounds.size.x / 2f;
                 platforms.Add((centerX + OriginX - half, centerX + OriginX + half, top));
+            }
+
+            /// <summary>
+            /// Havada asılı dönen dikey sütun (SpinningColumn): yüzüne yapışan Gila'yı yarım tur dönüp öbür yüzüne
+            /// taşır. (centerX, centerY): sütunun ortası, dönüş merkezi.
+            /// </summary>
+            public void SpinColumn(float centerX, float centerY, string sprite = "akb_donen_sutun")
+            {
+                float wx = centerX + OriginX;
+                Sprite art = TestSceneBuilder.Prop(sprite);
+                Vector2 size = art != null ? (Vector2)art.bounds.size : new Vector2(1.25f, 4f);
+
+                var root = new GameObject(Name("DonenSutun"));
+                root.transform.SetParent(actors);
+                root.transform.position = new Vector2(wx, centerY);
+
+                var body = new GameObject("Govde") { layer = ctx.GroundLayer };
+                body.transform.SetParent(root.transform, false);
+                var col = body.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(size.x * 0.8f, size.y * 0.96f);
+
+                // Görselin kökü sütunun ortasında; sprite alt ortadan pivotlu olduğu için yarım boy aşağıda durur.
+                var visual = new GameObject("Gorsel").transform;
+                visual.SetParent(body.transform, false);
+                var sr = new GameObject("Tas").AddComponent<SpriteRenderer>();
+                sr.transform.SetParent(visual, false);
+                if (art != null)
+                {
+                    sr.sprite = art;
+                    sr.transform.localPosition = new Vector2(0f, -size.y / 2f);
+                }
+                else
+                {
+                    sr.sprite = ctx.Solid;
+                    Vector2 unit = ctx.Solid.bounds.size;
+                    sr.transform.localScale = new Vector3(size.x / unit.x, size.y / unit.y, 1f);
+                    sr.color = new Color32(0x9C, 0x5A, 0x3C, 0xFF);
+                }
+                sr.sortingOrder = 2;
+
+                root.AddComponent<SpinningColumn>().Configure(body.transform, col, visual);
+            }
+
+            /// <summary>
+            /// Havada asılı kaya sütunu: üstünde durulur, climbable ise yüzüne yapışılır. Sivri dibi çarpışmaz.
+            /// top: yürünen yüzey.
+            /// </summary>
+            public void FloatingColumn(float centerX, float top, string sprite, bool climbable = true)
+            {
+                float wx = centerX + OriginX;
+                Sprite art = TestSceneBuilder.Prop(sprite);
+                Vector2 size = art != null ? (Vector2)art.bounds.size : new Vector2(1.5f, 4f);
+                var surface = Surface(sprite);
+                float solidHeight = size.y * 0.72f; // sivrilen dibin üstüne kadar
+                var go = new GameObject(Name("UcanSutun")) { layer = ctx.GroundLayer };
+                go.transform.SetParent(geometry);
+                go.transform.position = new Vector2(wx, top + surface.depth - size.y);
+                var sr = go.AddComponent<SpriteRenderer>();
+                if (art != null)
+                    sr.sprite = art;
+                else
+                {
+                    sr.sprite = ctx.Solid;
+                    Vector2 unit = ctx.Solid.bounds.size;
+                    sr.transform.localScale = new Vector3(size.x / unit.x, size.y / unit.y, 1f);
+                    sr.color = new Color32(0x9C, 0x5A, 0x3C, 0xFF);
+                }
+                sr.sortingOrder = 1;
+                var col = go.AddComponent<BoxCollider2D>();
+                float scaleY = art != null ? 1f : go.transform.localScale.y;
+                col.size = new Vector2(size.x * surface.width / go.transform.localScale.x, solidHeight / scaleY);
+                col.offset = new Vector2(0f, (size.y - surface.depth - solidHeight / 2f) / scaleY);
+                if (!climbable)
+                {
+                    go.AddComponent<NoClimbSurface>();
+                }
+                platforms.Add((wx - size.x / 2f, wx + size.x / 2f, top));
+            }
+
+            /// <summary>
+            /// Menzil kontrolünün bilmediği bir mekanikle geçilen aralık (dönen ya da yapışılan sütunlar):
+            /// fromX kenarından toX'e kadarki boşluk uyarı vermez.
+            /// </summary>
+            public void MechanicPassage(float fromX, float toX) => teleports.Add((fromX + OriginX, toX + OriginX));
+
+            /// <summary>Zeminin tepesini kaplayan dikenli çalı: basan ölür, üstünden süzülerek geçilir.</summary>
+            public void ThornTop(float xMin, float xMax, float top)
+            {
+                float x0 = xMin + OriginX, x1 = xMax + OriginX;
+                var random = new System.Random(Mathf.RoundToInt(x0 * 13f + top * 5f));
+                for (float x = x0 + 0.4f; x < x1 - 0.2f; x += 0.8f + (float)random.NextDouble() * 0.3f)
+                    ThornArt("dikenli_cali", x, top - 0.15f, random.NextDouble() < 0.5, 4, 0.85f);
+                DeadlyBox("DikenBolgesi", x0, x1, top - 0.1f, top + 0.7f);
             }
 
             static (float depth, float width) Surface(string sprite) =>
@@ -5070,15 +5170,27 @@ namespace DesertGecko.EditorTools
                 if (floor == null)
                     Debug.LogWarning("[DesertGecko] Kapağın altında yol zemini bulunamadı.");
 
-                // Kapak kalkınca görünen delik: zeminin görselinin önünde karanlık
+                // Kapak kalkınca görünen delik: zeminin görselinin önünde karanlık. Kenarları tırtıklı toprak
+                // (tools/kapak_delik_yap.py: 2 birimlik delik, yanlara taşan tırtık; genişliğe göre yatay ölçeklenir)
                 var hole = new GameObject("Delik").AddComponent<SpriteRenderer>();
                 hole.transform.SetParent(root.transform);
-                hole.sprite = ctx.Solid;
-                hole.color = new Color32(0x14, 0x09, 0x07, 0xFF);
-                Vector2 unit = ctx.Solid.bounds.size;
-                hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY - holeDepth / 2f + 0.05f);
-                hole.transform.localScale = new Vector3((width - 0.1f) / unit.x, (holeDepth + 0.1f) / unit.y, 1f);
                 hole.sortingOrder = 3;
+                Sprite holeArt = TestSceneBuilder.Prop("kapak_delik");
+                if (holeArt != null)
+                {
+                    hole.sprite = holeArt;
+                    float sx = width / (64f / 32f);
+                    hole.transform.localScale = new Vector3(sx, (holeDepth + 0.15f) / holeArt.bounds.size.y, 1f);
+                    hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY - holeDepth - 0.05f); // alt orta pivot
+                }
+                else
+                {
+                    hole.sprite = ctx.Solid;
+                    hole.color = new Color32(0x14, 0x09, 0x07, 0xFF);
+                    Vector2 unit = ctx.Solid.bounds.size;
+                    hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY - holeDepth / 2f + 0.05f);
+                    hole.transform.localScale = new Vector3((width - 0.1f) / unit.x, (holeDepth + 0.1f) / unit.y, 1f);
+                }
 
                 // Menteşe sağ uçta; kapak görseli (menteşesi solda çizilmiş) aynalanıp onun soluna uzanır
                 var hinge = new GameObject("Mentese").transform;

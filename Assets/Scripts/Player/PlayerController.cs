@@ -103,6 +103,9 @@ namespace DesertGecko.Player
         public bool IsSwinging => State == MoveState.Swinging;
         public Transform SwingAnchor => swingAnchor;
         public bool IsRiding => State == MoveState.Riding;
+        public bool IsClinging => State == MoveState.WallCling;
+        /// <summary>Yapışılan duvarın yönü: -1 sol, 1 sağ, 0 yok.</summary>
+        public int WallSide => wallContact;
         /// <summary>Kayan kum yamacında kayıyor.</summary>
         public bool IsSliding => State == MoveState.Grounded && standingSlope != null && standingSlope.SlideSpeed > 0f;
         /// <summary>Kuyruğun takılı olduğu halat (kayarken); yoksa null.</summary>
@@ -810,6 +813,26 @@ namespace DesertGecko.Player
             State = MoveState.Airborne;
             rising = false;
             jumpCut = false;
+        }
+
+        /// <summary>
+        /// Gila'yı verilen yere koyup oradaki duvara yapıştırır (dönen sütun onu öbür yüzüne taşıyınca).
+        /// wallDirection: duvarın Gila'ya göre yönü (1 sağda, -1 solda).
+        /// </summary>
+        public void ClingTo(Vector2 position, int wallDirection)
+        {
+            swingAnchor = null;
+            EndRide(false, false);
+            carryMomentum = false;
+            body.position = position;
+            transform.position = position;
+            body.linearVelocity = Vector2.zero;
+            wallContact = wallDirection;
+            State = MoveState.WallCling;
+            FacingDirection = wallDirection;
+            airJumpsLeft = 1;
+            jumpCut = false;
+            rising = false;
         }
 
         /// <summary>Ara sahne: Gila'yı verilen yöne (1 sağ, -1 sol) döndürür.</summary>

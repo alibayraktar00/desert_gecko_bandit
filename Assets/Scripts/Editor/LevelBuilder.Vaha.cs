@@ -226,7 +226,7 @@ namespace DesertGecko.EditorTools
             p.RockMass(roofStep, 90f, roof2, 60f);
             p.ShrineWall(64.2f, mazeEnd, slabTop, roof2); // sol ucu sütunun arkasında; sütunun altında kırık tuğla kenar
             // Taş çerçeve: tavanların altında hiyeroglifli kuşak, basamağın yüzü, sağ uçtaki duvar ve sol uç taş kenar
-            p.StoneBand(63f, roofStep, mazeRoof, mazeRoof + 1.7f);
+            p.StoneBand(63f, roofStep + 0.45f, mazeRoof, mazeRoof + 1.7f); // sağ ucu sütunun kenarına biner (kırık uçtan toprak görünmesin)
             p.StoneBand(roofStep - 1f, mazeEnd, roof2, roof2 + 1.7f, soilLeft: true); // sol ucu toprağa bakar (yüzü basamağın taş kenarı çizer)
             // Tavanın alt çizgisi düz kalmasın: kırık taş sarkıntılar (akb_tavan_kirik); son odada kemerler var
             p.CeilingBreakup(64.5f, roofStep - 0.2f, mazeRoof, 71.1f, 76.2f); // işaretli iki yer boş
@@ -1193,7 +1193,7 @@ namespace DesertGecko.EditorTools
                 else
                 {
                     // outerFace false: dış yüz düz dolgu (bir sütuna yaslanır; kırık kenarın koyu çizgisi görünmesin)
-                    TileProp("misir_dolgu", x - 1f, outerFace ? x - w * 0.5f : x, yMin, yMax, 4);
+                    TileProp("misir_dolgu", x - 1f, outerFace ? x - w * 0.5f : x + 0.45f, yMin, yMax, 4); // düz yüz sütunun kenarına biner: arada toprak görünmesin
                     if (outerFace)
                         TileProp("misir_kenar", x - w, x, yMin, yMax, 6);
                     TileProp("misir_kenar", x - 1f + 0.15f - w, x - 1f + 0.15f, yMin, yMax, 5).flipX = true;
