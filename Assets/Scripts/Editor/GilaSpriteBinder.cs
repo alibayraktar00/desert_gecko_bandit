@@ -56,6 +56,8 @@ namespace DesertGecko.EditorTools
                 SetFrames(so, "glideFrames", LoadFrames("glide"));
                 SetFrames(so, "wallFrames", LoadFrames("wall"));
                 SetFrames(so, "rideFrames", LoadFrames("asili")); // halatta kuyruktan asılı
+                SetFrames(so, "swimFrames", LoadFrames("yuz")); // suda kürek (tools/gemini_gila_yuz_isle.py)
+                SetFrames(so, "climbOutFrames", LoadFrames("sudan_cik")); // kıyıya tırmanış (tools/gemini_gila_yuz_isle.py)
                 so.FindProperty("riseFrame").objectReferenceValue = LoadFrames("rise").FirstOrDefault();
                 so.FindProperty("apexFrame").objectReferenceValue = LoadFrames("apex").FirstOrDefault();
                 so.FindProperty("fallFrame").objectReferenceValue = LoadFrames("fall").FirstOrDefault();

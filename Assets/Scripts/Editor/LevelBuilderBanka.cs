@@ -98,7 +98,7 @@ namespace DesertGecko.EditorTools
                 "duvar_cati", "duvar_cati", "duvar_cati");
 
             // --- 1. kat: lobi. İçeri girilince kapı çöker; checkpoint kapının hemen içinde. ---
-            // Bütün bina tek checkpoint: içeri girince Gila ölürse kapının hemen içinde doğar (görselsiz)
+            // Her katın güvenli ucunda görselsiz checkpoint: Gila ölürse en baştan değil, ulaştığı katta doğar
             p.SilentCheckpoint(50.6f, BankF1);
             p.BankProp("bank", 56f, BankF1 - 0.05f);
             p.BankProp("gise", 64.5f, BankF1 - 0.05f, LevelPainter.BankPropOrder, 0.9f);
@@ -139,6 +139,7 @@ namespace DesertGecko.EditorTools
             p.Bug(73.5f, BankF2 + 1.3f);
             p.Sign(85.5f, BankF2, "J: uzaktaki silahı dille çek\nS + K: elindeki silahı bırak");
             p.CrystalLine(76f, BankF2 + 1.7f, 3, 1f);
+            p.SilentCheckpoint(89f, BankF2); // tavandaki delikten çıkılan uç, çakaldan uzak
 
             // --- 3. kat: arşiv. Solda şifre notu, sağda çatı katına tırmanılan taş sütun ---
             NotePickup note = p.Note(55.7f, BankF3,
@@ -156,6 +157,7 @@ namespace DesertGecko.EditorTools
             p.Scorpion(79f, BankF3);
             p.Jackal(85f, BankF3);
             p.CrystalLine(80f, BankF3 + 1.7f, 3, 1f);
+            p.SilentCheckpoint(68.5f, BankF3); // merdivenin çıktığı yer, yılanla akrebin arası
             p.Sign(87.6f, BankF3, "Sütuna yapış, tırman");
             p.BankProp("tablo_egri", 86.6f, BankF3 + 0.9f, LevelPainter.BankPropOrder - 1, 0.85f); // merdivenin solunda eğri tablo
 
@@ -168,12 +170,14 @@ namespace DesertGecko.EditorTools
             p.Snake(70f, BankF4);
             p.Bug(56f, BankF4 + 1.3f);
             p.CrystalLine(66.5f, BankF4 + 1.6f, 4, 1f);
+            p.SilentCheckpoint(88f, BankF4); // sütundan çıkılan uç, kaçış kapısının önü
 
             BankKey key = p.Vault(51.6f, BankF2, note, "7 - 3 - 9");
             p.EscapeDoor(BankRight, BankRight + BankWallThick, BankF4, BankF4 + BankDoorTop, key);
 
             // --- Dışarı: kapının önündeki kırık saçak, karşı tepeye atlanır ---
-            p.BankFloor(BankRight + BankWallThick, 96.2f, BankF4, brokenRight: true);
+            // Saçak kapının altından başlar: duvarın tepesi zemin katmanında değil, Gila orada havada sayılıp süzülüyordu.
+            p.BankFloor(BankRight, 96.2f, BankF4, brokenRight: true);
             p.BankProp("iskelet_oturan", 96.6f, BankF1 - 0.05f);
             p.BankProp("teker", 98.2f, BankF1 - 0.05f, -9);
             p.ArrowSign(95.2f, BankF4, "sag");

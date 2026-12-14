@@ -16,7 +16,7 @@ namespace DesertGecko.Environment
     /// toplanan yarılar onun üstüne oturur.
     ///
     /// Gila kapıya dayanınca: yarılar eksikse kaç tane eksik olduğunu söyler. İkisi de alındıysa birleşme sahnesi
-    /// oynar: yarılar köşeden uçup yuvanın iki yanında süzülür, titreyerek birbirine yaklaşır, çarpışıp kaynaşır
+    /// oynar: Gila yarıları diliyle sunağın iki yanına yerleştirir, yarılar süzülür, titreyerek birbirine yaklaşır, çarpışıp kaynaşır
     /// (beyaz parlama, kısa donma), tam mühür yuvaya oturur. Sonra kapı mührün ortasından ikiye ayrılır: yarığından
     /// altın ışık sızar, kapı titrer, üst yarı lentonun içine kalkar, alt yarı eşiğin altına iner.
     /// </summary>
@@ -197,20 +197,17 @@ namespace DesertGecko.Environment
             pc.Face(join.x >= player.transform.position.x ? 1 : -1);
             yield return Hold(pc, 0.4f, null);
 
-            // 2) Yarılar köşeden çıkar, yay çizip yuvanın iki yanına gelir.
-            Vector3 fromL = leftHalf.TakeOut(), fromR = rightHalf.TakeOut();
-            OneShotSound.Play(flySound, 0.8f);
-            PixelBurst.Spawn(fromL, sparkColor, 6, 2f, 0.3f);
-            PixelBurst.Spawn(fromR, sparkColor, 6, 2f, 0.3f);
+            // 2) Gila yarıları dille yerleştirir: her yarı ağzında belirir, dil uzayıp onu sunağın yanına taşır,
+            //    dil geri çekilir. Önce sol, sonra sağ yarı.
             const float apart = 1.5f;
             Vector2 restL = join + new Vector2(-apart, 0.2f), restR = join + new Vector2(apart, 0.2f);
-            yield return Hold(pc, 0.9f, k =>
-            {
-                float e = k * k * (3f - 2f * k);
-                float arc = Mathf.Sin(k * Mathf.PI) * 1.6f;
-                leftHalf.Pose(Vector2.Lerp(fromL, restL, e) + Vector2.up * arc, (1f - e) * 540f);
-                rightHalf.Pose(Vector2.Lerp(fromR, restR, e) + Vector2.up * arc, -(1f - e) * 540f);
-            });
+            var tongue = player.GetComponent<TongueAttack>();
+            leftHalf.TakeOut();
+            rightHalf.TakeOut();
+            leftHalf.Pose(new Vector2(-9999f, -9999f), 0f); // sırası gelene kadar görünmesin
+            rightHalf.Pose(new Vector2(-9999f, -9999f), 0f);
+            yield return PlaceWithTongue(pc, tongue, leftHalf, restL, 1f);
+            yield return PlaceWithTongue(pc, tongue, rightHalf, restR, -1f);
             if (follow != null)
             {
                 follow.SetFocus(join, 0.6f);
@@ -311,6 +308,34 @@ namespace DesertGecko.Environment
             pc.MovementLocked = false;
         }
 
+        /// <summary>Yarı Gila'nın ağzında belirir; dil onu ucunda taşıyarak rest noktasına uzanır, sonra geri çekilir.</summary>
+        IEnumerator PlaceWithTongue(PlayerController pc, TongueAttack tongue, SealHalf half, Vector2 rest, float spin)
+        {
+            Vector2 Mouth() => tongue != null ? tongue.Mouth : (Vector2)player.transform.position + Vector2.up * 0.6f;
+            Vector2 start = Mouth();
+            half.Pose(start, 0f);
+            OneShotSound.Play(flySound, 0.7f);
+            PixelBurst.Spawn(start, sparkColor, 6, 1.6f, 0.3f);
+            // Dil fırlar: yarı ucunda, hafif yay çizerek
+            yield return Hold(pc, 0.45f, k =>
+            {
+                float e = 1f - (1f - k) * (1f - k);
+                Vector2 tip = Vector2.Lerp(Mouth(), rest, e) + Vector2.up * (Mathf.Sin(k * Mathf.PI) * 0.35f);
+                tongue?.ExtendTo(tip);
+                half.Pose(tip, spin * (1f - e) * 25f);
+            });
+            PixelBurst.Spawn(rest, sparkColor, 4, 1.2f, 0.25f);
+            OneShotSound.Play(pushSound, 0.6f);
+            // Dil bırakır ve geri çekilir; yarı yerinde süzülür
+            yield return Hold(pc, 0.22f, k =>
+            {
+                tongue?.ExtendTo(Vector2.Lerp(rest, Mouth(), k * k));
+                half.Pose(rest + Vector2.up * (Mathf.Sin(k * Mathf.PI) * 0.06f), 0f);
+            });
+            tongue?.HideTongue();
+            yield return Hold(pc, 0.15f, null);
+        }
+
         void Fill()
         {
             filled = true;
@@ -341,7 +366,7 @@ namespace DesertGecko.Environment
             var glow = new GameObject("Yarik").AddComponent<SpriteRenderer>();
             glow.sprite = PixelSprite();
             glow.color = new Color(1f, 0.85f, 0.45f, 0f);
-            glow.sortingOrder = sr.sortingOrder + 2;
+            glow.sortingOrder = sr.sortingOrder - 1; // kapı yarılarının arkasında: yalnız aradaki yarıkta görünür
             glow.transform.position = seam;
             OneShotSound.Play(rumbleSound, 0.8f);
             for (float t = 0f; t < 0.9f; t += Time.deltaTime)
@@ -373,10 +398,10 @@ namespace DesertGecko.Environment
                 float jitter = Mathf.Round(Mathf.Sin(t * 55f) * 1.5f * (1f - k)) / 32f;
                 top.transform.position = seam + new Vector3(jitter, (topH + 0.1f) * e + 2f / 32f, 0f);
                 bottom.transform.position = home + new Vector3(-jitter, -split * e, 0f);
-                float gap = (topH + split) * e;
-                glow.transform.position = seam + Vector3.up * (topH * e - split * e) / 2f;
-                glow.transform.localScale = new Vector3(half * 2f, Mathf.Max(5f / 32f, gap), 1f);
-                glow.color = new Color(1f, 0.85f, 0.45f, (1f - e) * 0.9f);
+                // Yarıktan sızan ışık ince bir şerit olarak kalır ve söner: arkadaki taş geçit görünür
+                glow.transform.position = seam;
+                glow.transform.localScale = new Vector3(half * 2f, 4f / 32f, 1f);
+                glow.color = new Color(1f, 0.85f, 0.45f, Mathf.Clamp01(1f - k * 3f) * 0.9f);
                 if (blocker != null && k > 0.55f)
                     blocker.enabled = false;
                 if (t >= nextRumble)

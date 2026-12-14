@@ -49,6 +49,7 @@ namespace DesertGecko.Player
         PlayerVisual visual;
         SpriteRenderer bodyRenderer;
         SpriteRenderer overlay;
+        SpriteRenderer holster; // yüzerken silah sırta bağlı (elde değil)
         float nextFireAt;
         float firedAt = -10f;
         static int nextShotId; // saçma taneleri aynı atış numarasını taşır
@@ -108,11 +109,25 @@ namespace DesertGecko.Player
             // böylece yumruk kabzayı kavrar, namlu ve dururken öne uzanan kol görünür.
             overlay.sortingOrder = bodyRenderer != null ? bodyRenderer.sortingOrder + 1 : sortingOrder;
             overlay.enabled = false;
+
+            var back = new GameObject("BeldekiSilah");
+            back.transform.SetParent(visualRoot, false);
+            back.transform.localPosition = HolsterOffset;
+            back.transform.localEulerAngles = new Vector3(0f, 0f, 8f);
+            back.transform.localScale = Vector3.one * 0.7f;
+            holster = back.AddComponent<SpriteRenderer>();
+            holster.sortingLayerID = overlay.sortingLayerID;
+            holster.sharedMaterial = overlay.sharedMaterial;
+            holster.sortingOrder = overlay.sortingOrder;
+            holster.enabled = false;
         }
+
+        // Yüzme karelerinde sırtın üstü (görselin yerel birimi, sağa bakarken)
+        static readonly Vector3 HolsterOffset = new Vector3(-0.1f, 0.62f, 0f);
 
         void Update()
         {
-            if (!IsArmed)
+            if (!IsArmed || controller.IsSwimming)
             {
                 input.ConsumeFire(); // silahsızken basılan K, silah alınınca kendiliğinden ateşlenmesin
                 return;
@@ -517,6 +532,13 @@ namespace DesertGecko.Player
             overlay.sprite = sprite;
             // Hasar sonrası yanıp sönme ve kamuflaj gövdeyle birlikte işlesin.
             bool bodyVisible = bodyRenderer == null || bodyRenderer.enabled;
+            if (holster != null)
+            {
+                holster.sprite = IsArmed ? Current.Icon : null;
+                holster.enabled = controller.IsSwimming && holster.sprite != null && bodyVisible && health.IsAlive;
+                if (bodyRenderer != null)
+                    holster.color = new Color(1f, 1f, 1f, bodyRenderer.color.a);
+            }
             overlay.enabled = sprite != null && bodyVisible && health.IsAlive;
             if (bodyRenderer != null)
                 overlay.color = new Color(1f, 1f, 1f, bodyRenderer.color.a);
@@ -525,10 +547,10 @@ namespace DesertGecko.Player
         /// <summary>Gövdenin şu anki karesi: silah bu karedeki yumruğun yerine oturur.</summary>
         Sprite BodyFrame => visual != null ? visual.BaseFrame : null;
 
-        /// <summary>Duvarda ve dilde sallanırken silah çizilmez: o karelerde yumruk başka yerde.</summary>
+        /// <summary>Duvarda, dilde sallanırken ve yüzerken silah elde çizilmez (yüzerken sırtta: holster).</summary>
         bool ShowsArm() =>
             controller.State != PlayerController.MoveState.WallCling && controller.State != PlayerController.MoveState.Swinging
-            && controller.State != PlayerController.MoveState.Riding
+            && controller.State != PlayerController.MoveState.Riding && controller.State != PlayerController.MoveState.Swimming
             && (visual == null || !visual.PoseOverridden);
     }
 }

@@ -430,7 +430,7 @@ namespace DesertGecko.EditorTools
             p.Plant("kaktus_16", 68f, 6f);
 
             // Duvar tırmanma
-            p.Sign(73.5f, 6f, "Duvara doğru bas: yapış\nW / S: tırman");
+            p.Sign(70.5f, 6f, "Duvara doğru bas: yapış\nW / S: tırman"); // duvardan uzakta: parşömen merdivene taşmasın
             p.Ground(76f, 92f, 12f);
             p.Ladder(75.5f, 6f, 12.6f);
             p.CrystalLine(75.4f, 8f, 3, 1.3f, vertical: true);
@@ -517,6 +517,7 @@ namespace DesertGecko.EditorTools
             // --- Birinci mesa: 3 kat. Duvar tırmanılamaz, katlar arası tek yol platformlar. ---
             const float floor1 = 3f, floor2 = 8f, floor3 = 13f, roof = 17f;
             p.BackWall(31f, 63f, floor1, roof);
+            p.BackWall(27f, 31f, floor1, floor1 + 3f); // giriş tünelinin arkası: mağaraya girerken gökyüzü görünmesin
             p.RockMass(27f, 31f, floor1 + 3f, roof);  // giriş tünelinin üstü
             // Yamacın yüzü: Kuru Vaha'nın kaya çıkıntıları (9-14, 18-24) mesaya yaslanır, aralarında yüz görünür
             p.RockEdge(27f, 20f, floor1 + 3f, -1); // koridor (vahanın kaya tavanının altı)
@@ -562,7 +563,7 @@ namespace DesertGecko.EditorTools
             // Mesanın kapısından aşağıdaki düzlüğe inilir: nefes alma, checkpoint, dönen sütunların tanıtımı.
             p.Ground(66f, 83f, 9f, climbable: false);
             p.Checkpoint(69f, 9f);
-            p.Sign(76f, 9f, "Bronz göbekli sütunlar döner!\nYapış, seni öbür yüze taşısın");
+            p.Sign(76f, 9f, "Bronz göbekli sütuna yapış: döner,\nseni öbür yüze taşır. Üstünde durma!");
             p.Plant("kaktus_06", 72.5f, 9f);
             p.Bug(80.5f, 10.3f);
 
@@ -5170,27 +5171,17 @@ namespace DesertGecko.EditorTools
                 if (floor == null)
                     Debug.LogWarning("[DesertGecko] Kapağın altında yol zemini bulunamadı.");
 
-                // Kapak kalkınca görünen delik: zeminin görselinin önünde karanlık. Kenarları tırtıklı toprak
-                // (tools/kapak_delik_yap.py: 2 birimlik delik, yanlara taşan tırtık; genişliğe göre yatay ölçeklenir)
+                // Kapak kalkınca görünen delik: altındaki koridorun mağara rengi (siyah değil), yüzeyin toprağının ve
+                // pürüzlü kenarının önünde: açılınca ağızda toprak kalmasın.
                 var hole = new GameObject("Delik").AddComponent<SpriteRenderer>();
                 hole.transform.SetParent(root.transform);
-                hole.sortingOrder = 3;
-                Sprite holeArt = TestSceneBuilder.Prop("kapak_delik");
-                if (holeArt != null)
-                {
-                    hole.sprite = holeArt;
-                    float sx = width / (64f / 32f);
-                    hole.transform.localScale = new Vector3(sx, (holeDepth + 0.15f) / holeArt.bounds.size.y, 1f);
-                    hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY - holeDepth - 0.05f); // alt orta pivot
-                }
-                else
-                {
-                    hole.sprite = ctx.Solid;
-                    hole.color = new Color32(0x14, 0x09, 0x07, 0xFF);
-                    Vector2 unit = ctx.Solid.bounds.size;
-                    hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY - holeDepth / 2f + 0.05f);
-                    hole.transform.localScale = new Vector3((width - 0.1f) / unit.x, (holeDepth + 0.1f) / unit.y, 1f);
-                }
+                hole.sortingOrder = 6;
+                hole.sprite = ctx.Solid;
+                hole.color = new Color32(0x2B, 0x1C, 0x1E, 0xFF); // koridorun mağara dolgusunun ortalama rengi
+                Vector2 holeUnit = ctx.Solid.bounds.size;
+                float holeTop = floorY + 0.35f; // kenarın üstüne çıkan pürüzü de örter
+                hole.transform.position = new Vector2((wx0 + wx1) / 2f, (holeTop + floorY - holeDepth - 0.05f) / 2f);
+                hole.transform.localScale = new Vector3(width / holeUnit.x, (holeTop - floorY + holeDepth + 0.05f) / holeUnit.y, 1f);
 
                 // Menteşe sağ uçta; kapak görseli (menteşesi solda çizilmiş) aynalanıp onun soluna uzanır
                 var hinge = new GameObject("Mentese").transform;
@@ -5201,7 +5192,7 @@ namespace DesertGecko.EditorTools
                 board.transform.SetParent(hinge, false);
                 board.sprite = art;
                 board.flipX = true;
-                board.sortingOrder = 4;
+                board.sortingOrder = 7; // açılınca deliğin önünde sarkar
                 float artW = art != null ? art.bounds.size.x : width, artH = art != null ? art.bounds.size.y : 0.3f;
                 board.transform.localPosition = new Vector3(-artW / 2f + 0.1f, -0.02f, 0f);
 
@@ -6023,8 +6014,8 @@ namespace DesertGecko.EditorTools
                 scaler.referencePixelsPerUnit = ParchmentPpu;
                 var rect = (RectTransform)canvasGo.transform;
                 rect.sizeDelta = new Vector2(320f, 80f);
-                rect.localScale = Vector3.one / ParchmentPpu;
-                rect.localPosition = new Vector3(0f, ParchmentCenterY, 0f);
+                rect.localScale = Vector3.one * (ParchmentScale / ParchmentPpu);
+                rect.localPosition = new Vector3(0f, ParchmentCenterY * ParchmentScale, 0f);
                 var group = canvasGo.AddComponent<CanvasGroup>();
                 group.alpha = 0f;
                 group.interactable = false;
@@ -6082,6 +6073,7 @@ namespace DesertGecko.EditorTools
             const float ParchmentPpu = 32f;
             const float ParchmentHeight = 57f;     // tutamak boyu (sanat pikseli)
             const float ParchmentCenterY = 2.75f;  // parşömenin ortası tabelanın dibinden (dünya birimi)
+            const float ParchmentScale = 0.8f;     // sahnede az yer kaplasın (kullanıcı: parşömenler çok büyük)
             const int ParchmentFontSize = 10;      // sanat pikseli (1080p'de ~30 ekran pikseli)
             static readonly Color ParchmentInk = new Color32(0x3B, 0x24, 0x14, 0xFF);
 

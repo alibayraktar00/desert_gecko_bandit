@@ -12,7 +12,7 @@ namespace DesertGecko.Player
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(PlayerInputReader))]
     public class PlayerController : MonoBehaviour
     {
-        public enum MoveState { Grounded, Airborne, WallCling, Gliding, Swinging, Riding }
+        public enum MoveState { Grounded, Airborne, WallCling, Gliding, Swinging, Riding, Swimming, ClimbingOut }
 
         [Header("Koşma")]
         [SerializeField] float runSpeed = 5.5f;
@@ -39,6 +39,20 @@ namespace DesertGecko.Player
         [Header("Süzülme")]
         [SerializeField] float glideFallSpeed = 1.8f;
         [SerializeField] float glideHorizontalSpeed = 4.5f;
+
+        [Header("Yüzme")]
+        [SerializeField] float swimSpeed = 3.6f;
+        [Tooltip("Suyun içinde Space: yukarı kulaç hızı")]
+        [SerializeField] float swimStroke = 4.5f;
+        [Tooltip("Tuşa basılmazken yüzeye doğru yükselme hızı")]
+        [SerializeField] float swimBuoyancy = 2.4f;
+        [Tooltip("Sudaki hızın hedefe yaklaşma hızı (birim/sn²): kulaç yavaşça söner")]
+        [SerializeField] float swimDrag = 12f;
+        [Tooltip("Gövdenin ortası yüzeyin bu kadar altında durur: sırt ve baş su yüzeyinde")]
+        [SerializeField] float surfaceDepth = 0.08f;
+        [Tooltip("Kıyıya doğru yüzerken kıyının üstü yüzeyden en çok bu kadar yüksekse tırmanıp çıkar")]
+        [SerializeField] float climbOutReach = 1.3f;
+        [SerializeField] float climbOutTime = 0.5f;
 
         [Header("Duvar")]
         [SerializeField] float wallClimbSpeed = 2.5f;
@@ -104,6 +118,10 @@ namespace DesertGecko.Player
         public Transform SwingAnchor => swingAnchor;
         public bool IsRiding => State == MoveState.Riding;
         public bool IsClinging => State == MoveState.WallCling;
+        public bool IsSwimming => State == MoveState.Swimming;
+        public bool IsClimbingOut => State == MoveState.ClimbingOut;
+        /// <summary>Sudan çıkışın ilerleyişi (0..1): görsel karesi buna göre seçilir.</summary>
+        public float ClimbOutProgress => State == MoveState.ClimbingOut ? Mathf.Clamp01((Time.time - climbStart) / climbOutTime) : 0f;
         /// <summary>Yapışılan duvarın yönü: -1 sol, 1 sağ, 0 yok.</summary>
         public int WallSide => wallContact;
         /// <summary>Kayan kum yamacında kayıyor.</summary>
@@ -144,6 +162,9 @@ namespace DesertGecko.Player
         const float SlopeSnapAbove = 0.2f, SlopeSnapBelow = 0.35f; // inişte bir adımlık iniş, düşüşte bir adımlık düşüş payı
 
         float thermalUntil, thermalSpeed;
+        float waterUntil, waterSurface;
+        float climbStart;
+        Vector2 climbFrom, climbTo;
 
         Transform swingAnchor;
         float swingLength, swingTargetLength;
@@ -201,7 +222,14 @@ namespace DesertGecko.Player
                 Ride();
                 return;
             }
+            if (State == MoveState.ClimbingOut)
+            {
+                ClimbOut();
+                return;
+            }
             UpdateState();
+            if (State == MoveState.Swimming && TryStartClimbOut())
+                return;
             HandleJump();
             ApplyHorizontal();
             ApplyVertical();
@@ -427,6 +455,63 @@ namespace DesertGecko.Player
             thermalUntil = Time.time + Time.fixedDeltaTime * 1.5f;
         }
 
+        bool InWater => Time.time < waterUntil && box.bounds.center.y < waterSurface + 0.02f;
+
+        /// <summary>Su bölgesi her fizik adımında çağırır: Gila yüzer (surfaceY: suyun yüzeyi).</summary>
+        public void TouchWater(float surfaceY)
+        {
+            waterSurface = surfaceY;
+            waterUntil = Time.time + Time.fixedDeltaTime * 1.5f;
+        }
+
+        /// <summary>
+        /// Yüzeyde kıyıya doğru yüzerken: önündeki kıyının üstü yakınsa Gila tutunup sudan çıkar (önce yukarı, sonra
+        /// kıyının üstüne). Çıkış karelerini PlayerVisual oynatır.
+        /// </summary>
+        bool TryStartClimbOut()
+        {
+            float dir = MovementLocked ? 0f : input.Move.x;
+            if (Mathf.Abs(dir) < 0.5f || box.bounds.center.y < waterSurface - 0.45f)
+                return false;
+            int side = dir > 0f ? 1 : -1;
+            Bounds b = box.bounds;
+            Vector2 probe = new Vector2(b.center.x + side * (b.extents.x + 0.3f), waterSurface + climbOutReach + 0.1f);
+            RaycastHit2D hit = Physics2D.Raycast(probe, Vector2.down, climbOutReach + 0.6f, groundMask);
+            if (hit.collider == null || hit.collider.isTrigger || hit.point.y < waterSurface - 0.05f || hit.distance < 0.05f)
+                return false;
+            // Kıyının üstünde Gila'ya yer olmalı
+            Vector2 land = new Vector2(hit.point.x + side * 0.15f, hit.point.y);
+            if (Physics2D.OverlapBox(land + new Vector2(0f, box.offset.y + 0.05f), box.size * 0.9f, 0f, groundMask) != null)
+                return false;
+            climbFrom = body.position;
+            climbTo = land;
+            climbStart = Time.time;
+            FacingDirection = side;
+            State = MoveState.ClimbingOut;
+            body.gravityScale = 0f;
+            body.linearVelocity = Vector2.zero;
+            return true;
+        }
+
+        void ClimbOut()
+        {
+            float k = Mathf.Clamp01((Time.time - climbStart) / climbOutTime);
+            // %60: kıyının kenarına kadar kalkar (suyun içinde, kıyının yanında); kalanında kıyının üstüne sürünür
+            float rise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(k / 0.6f));
+            float over = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((k - 0.5f) / 0.5f));
+            Vector2 at = new Vector2(Mathf.Lerp(climbFrom.x, climbTo.x, over), Mathf.Lerp(climbFrom.y, climbTo.y + 0.06f, rise));
+            body.linearVelocity = Vector2.zero;
+            body.MovePosition(at);
+            if (k < 1f)
+                return;
+            body.position = climbTo + new Vector2(0f, 0.02f);
+            body.gravityScale = baseGravityScale;
+            State = MoveState.Grounded;
+            lastGroundedTime = Time.time;
+            airJumpsLeft = 1;
+            waterUntil = 0f;
+        }
+
         // Üstünde durulan hareketli platformun yatay hızı: oyuncu onunla birlikte taşınır.
         float CarrierSpeedX
         {
@@ -545,6 +630,16 @@ namespace DesertGecko.Player
         void UpdateState()
         {
             MoveState previous = State;
+            if (InWater)
+            {
+                // Suda: dibe çökmez, yüzer. Çift zıplama yenilenir (sudan çıkınca kullanılabilir).
+                State = MoveState.Swimming;
+                airJumpsLeft = 1;
+                rising = false;
+                jumpCut = false;
+                carryMomentum = false;
+                return;
+            }
             Vector2 move = input.Move;
             // Yükselen platform oyuncuyu yukarı iter; bu hız zıplama sayılmasın.
             Rigidbody2D carrier = standingOneWay != null ? standingOneWay.attachedRigidbody : null;
@@ -637,6 +732,22 @@ namespace DesertGecko.Player
                 return;
             }
 
+            if (State == MoveState.Swimming)
+            {
+                if (box.bounds.max.y > waterSurface - 0.15f)
+                {
+                    // Yüzeydeyken Space: sudan zıplayarak çıkar.
+                    SetJumpVelocity(jumpHeight);
+                    State = MoveState.Airborne;
+                    StartRise();
+                    Jumped?.Invoke();
+                }
+                else
+                    body.linearVelocity = new Vector2(body.linearVelocity.x, swimStroke); // kulaç: yukarı itiş
+                lastJumpPressTime = float.NegativeInfinity;
+                return;
+            }
+
             if (State == MoveState.WallCling)
             {
                 int away = -wallContact;
@@ -695,7 +806,7 @@ namespace DesertGecko.Player
 
             Vector2 v = body.linearVelocity;
             float inputX = MovementLocked ? 0f : input.Move.x;
-            float maxSpeed = (State == MoveState.Gliding ? glideHorizontalSpeed : runSpeed) * SpeedMultiplier;
+            float maxSpeed = (State == MoveState.Gliding ? glideHorizontalSpeed : State == MoveState.Swimming ? swimSpeed : runSpeed) * SpeedMultiplier;
             float target = inputX * maxSpeed + CarrierSpeedX;
             if (IsSliding)
             {
@@ -737,6 +848,21 @@ namespace DesertGecko.Player
                     v.y = Mathf.Abs(climb) > 0.1f ? climb * wallClimbSpeed * SpeedMultiplier : -wallSlideSpeed;
                     body.linearVelocity = v;
                     return;
+
+                case MoveState.Swimming:
+                {
+                    body.gravityScale = 0f;
+                    float swim = MovementLocked ? 0f : input.Move.y;
+                    float target = Mathf.Abs(swim) > 0.1f ? swim * swimSpeed : swimBuoyancy;
+                    v.y = Mathf.MoveTowards(v.y, target, swimDrag * Time.fixedDeltaTime);
+                    // Yüzeyde durur: baş sudan çıkar, daha yukarı (zıplamadan) çıkılmaz.
+                    float rest = waterSurface - surfaceDepth;
+                    float center = box.bounds.center.y;
+                    if (center > rest - 0.02f && v.y > 0f)
+                        v.y = Mathf.Min(v.y, Mathf.Max(0f, (rest - center) / Time.fixedDeltaTime));
+                    body.linearVelocity = v;
+                    return;
+                }
 
                 case MoveState.Gliding:
                     if (InThermal)

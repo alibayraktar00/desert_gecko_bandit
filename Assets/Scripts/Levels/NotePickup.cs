@@ -34,6 +34,8 @@ namespace DesertGecko.Levels
         [SerializeField] float combatRadius = 11f;
         [Tooltip("Nottan bu kadar yukarıdaki düşmanlar sayılmaz (raftaki yılan)")]
         [SerializeField] float ignoreAbove = 3f;
+        [Tooltip("Nottan bu kadar aşağıdaki düşmanlar sayılmaz (alt kattaki koridor, kapağın altı)")]
+        [SerializeField] float ignoreBelow = 2.5f;
 
         [Header("Açılış (sn, gerçek zaman)")]
         [SerializeField] float dimTime = 0.2f;
@@ -92,8 +94,8 @@ namespace DesertGecko.Levels
                 if (!e.IsAlive)
                     continue;
                 Vector2 d = e.transform.position - home;
-                if (d.y > ignoreAbove)
-                    continue;
+                if (d.y > ignoreAbove || d.y < -ignoreBelow)
+                    continue; // başka katta: notu okumaya engel değil
                 if (d.magnitude <= combatRadius)
                     return false;
             }

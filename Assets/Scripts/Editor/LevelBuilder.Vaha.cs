@@ -51,9 +51,10 @@ namespace DesertGecko.EditorTools
                 // sürer: U1 (sola) → U2 (sağa) → U3 havuz (sola) → sızıntı bacası → tünel → tapınak
                 // Üst kol P1'in inişinde kesik (x 56..58 toprak): tapınağa sağ kuyudan inip alt koldan dolaşılır, sol
                 // kuyudan çıkılır
-                R(42f, 56f, 4.5f, 7.5f), R(58f, 70f, 4.5f, 7.5f), R(52f, 56f, -1f, 4.5f), R(66f, 70f, -1f, 4.5f), R(52f, 70f, -1f, 2f),
-                R(42f, 44.5f, 3.5f, 4.5f),
-                R(42f, 50f, 0.5f, 3.5f), R(47.5f, 50f, -0.5f, 0.5f),
+                R(43.5f, 56f, 4.5f, 7.5f), R(58f, 70f, 4.5f, 7.5f), R(52f, 56f, -1f, 4.5f), R(66f, 70f, -1f, 4.5f), R(52f, 70f, -1f, 2f),
+                // Sol ucu çanaktan (x 42) 1.5 içeride: köşe ile yüzey arasındaki kaya ince kalıyordu
+                R(43.5f, 46f, 3.5f, 4.5f),
+                R(43.5f, 50f, 0.5f, 3.5f), R(47.5f, 50f, -0.5f, 0.5f),
                 R(26f, 50f, -4f, -0.5f),
                 // Sızıntı bacası (göletin altı, taş raflarla çıkılır) ve tapınağa giden tünel
                 R(28f, 32f, -0.5f, 5.2f),
@@ -98,6 +99,7 @@ namespace DesertGecko.EditorTools
             p.PlaceSign(8f, top, "Kuru Vaha");
             p.Checkpoint(24f, basin); // çanağın ortasında, palmiyenin önünde değil: uzaktan görünsün
             p.Pond("vaha_golet", 31f, 3.2f);
+            p.Water(25.4f, 36.6f, 5.6f, 7.26f); // göletin suyu: yüzülür. Yalnız çukurun içi (altındaki koridora taşmasın)
             p.Bug(31f, 8.3f);
             p.CrystalArc(10.5f, 14.6f, 16f, 12.2f, 3);
 
@@ -109,7 +111,6 @@ namespace DesertGecko.EditorTools
                 "Öbürü tavanın üstündeki\nyıkıntıda.\n\n- Patron");
             p.TrapDoor(63.8f, 65.8f, top, 1f, note); // üst koridorun (P1) ortasında, notun sağında
             p.Sign(60.2f, top, "Patronun notunu oku");
-            p.Sign(56.6f, top, "İskelelerden tavanın\nüstüne çık");
             p.Ledge(53f, 56f, 15.4f, style: "plat_tahta");
             p.Ledge(57f, 60f, 17.8f, style: "plat_tahta");
             p.Ledge(53f, 56f, 20.2f, style: "plat_tahta");
@@ -124,14 +125,21 @@ namespace DesertGecko.EditorTools
             p.RockMass(61f, exitX0, slabBottom, slabTop - 1f);
             p.RockMass(exitX1, 90f, slabBottom, tunnelY0);
             p.RockMass(exitX0, 90f, tunnelY1, slabTop - 1f);
+            // Tünelin ve kuyunun içi tapınak taşı (toprak değil): dışarıdan gizli toprak örter, girince taş duvar görünür
             p.DarkBack(exitX0, wellX1, tunnelY0, tunnelY1);
             p.DarkBack(exitX0, exitX1, slabBottom, tunnelY0);
             p.DarkBack(wellX0, wellX1, tunnelY1, shrineFloorY);
+            p.ShrineWall(exitX0, wellX1, tunnelY0, tunnelY1);
+            p.ShrineWall(wellX0, wellX1, tunnelY1, shrineFloorY);
             // Tünelin içi ve örtüsü düz toprak: saçak ve katmanlı alt yüz yok (sert zemin gibi duruyordu)
             p.NoFringe.Add(W(exitX0, 130f, tunnelY1 - 0.1f, tunnelY1 + 0.5f));
             p.NoFringe.Add(W(97f, 130f, tunnelY0 - 0.1f, tunnelY0 + 0.6f));
             p.SoilSecret(exitX0, wellX1, tunnelY0, tunnelY1);   // dışarıdan düz toprak, Gila girince saydamlaşır
             p.SoilSecret(wellX0, wellX1, tunnelY1, ruinFloor - 0.95f);
+            // Tünelin tabanı: taş döşeme ve zemin katmanında yürünen yüzey (kayalar Default katmanında: Gila üstlerinde
+            // havada sayılıp yürüyemiyordu).
+            p.StoneFloor(exitX1, wellX1, tunnelY0, rim: false);
+            p.WalkFloor(exitX1, wellX1, tunnelY0);
             p.Slab(61f, 93.3f, ruinFloor, 1f + ruinFloor - slabTop, fringe: false, surface: false); // içi her yerdeki eski toprak
             // Ev mantığı: tavan kayası toprak, revakın tavanı onun altına oturan taş kuşak (hiyeroglifli şerit)
             p.StoneBand(60.5f, 90f, slabBottom, slabBottom + 1.7f); // tek parça: tünelin ağzı başta hiç görünmez
@@ -147,12 +155,11 @@ namespace DesertGecko.EditorTools
             p.Brazier(74.6f, top);
             p.Brazier(82.6f, top);
             float beam = slabBottom - 0.55f - 0.84f; // tavan kirişinin alt kenarı (TemplePorch)
-            p.ShrineHang("tapinak_sancak", 70.9f, beam, -11); // dış sütunun üstünde
+            p.ShrineHang("tapinak_sancak", 70.35f, beam, -11); // dış sütunun üstünde
             p.ShrineHang("tapinak_sancak", 87.6f, beam);
             p.ShrineProp("tapinak_mesale", 75.8f, 15.6f, -12);
             p.LiveFlame(75.8f, 15.6f + 0.95f, 0.7f, -11);
             p.Glow(75.8f, 16.9f, new Color(1f, 0.66f, 0.3f), 3f, 0.3f);
-            p.ShrineProp("tapinak_moloz", 71.4f, top, 5); // dış sütunun kırılıp düşen alt parçası
             // Kapının arkası: kısa salon, ucundan mesanın önüne (Akbaba Gölgesi, y 3) atlanır
             p.ArrowSign(83.4f, top, "sag_asagi");
 
@@ -173,7 +180,6 @@ namespace DesertGecko.EditorTools
             p.Ledge(52f, 56f, 4.5f, style: "plat_tas");
 
             // ---------------------------------------------------------------- 1. parça: yer altı
-            p.Sign(46.5f, 4.5f, "Sola yürü, aşağı atla");
             p.CrystalLine(44f, 5.2f, 4, 1.4f);
             p.Scorpion(47f, 0.5f);
             p.CrystalLine(44f, 1.2f, 3, 1.5f);
@@ -276,7 +282,7 @@ namespace DesertGecko.EditorTools
                 p.LastDecor().transform.localScale = new Vector3(k, k, 1f);
             }
             p.ShrineProp("akb_mumluk", 98.9f, 37.1f, -10);
-            p.LiveFlame(98.82f, 38.62f, 0.35f, -9);
+            p.LiveFlame(98.91f, 38.41f, 0.35f, -9); // fitilin üstünde (görselin 8. satırı), çizili alevi örter
             p.Glow(98.9f, 38.4f, new Color(1f, 0.72f, 0.38f), 2.6f, 0.14f);
             p.ShrineProp("akb_madalyon", 90.1f, 33.3f, -13);
             // Zemin köşeleri: duvar diplerinde moloz, kemik, tablet, ot
@@ -300,7 +306,7 @@ namespace DesertGecko.EditorTools
             p.ShrineWallEnd(64.2f, ruinFloor - 0.3f, ruinFloor - 0.3f + wallEndH, -1); // zemine oturan tam parça
             p.ShrineWallEnd(64.2f, 29.6f - wallEndH, 29.6f, -1); // sütunun dibine uzanan tam parça (ikisi üst üste) // sol giriş: katmanlı kırık tuğla kenar, tek tam parça (yarım döşeme üstte çizgi bırakıyordu)
             p.ShrineBlock(63f, 64.5f, 29.5f, mazeRoof, hanging: true, plainTop: true); // dış duvar: lotus kökü dışarı taşmasın
-            p.Checkpoint(65.5f, ruinFloor);
+            p.Checkpoint(69.2f, ruinFloor); // tahtanın (65..68, 29.3) altında kaktüs tahtaya giriyordu
             p.Ledge(65f, 68f, 29.3f, style: "plat_tahta");
             p.Ledge(67.5f, 70.5f, 32f, style: "plat_tahta");
             p.CrystalLine(66.5f, 30.1f, 3, 1f);
@@ -384,7 +390,7 @@ namespace DesertGecko.EditorTools
             const float basin = 7.5f;
             p.Deco("vaha_palmiye_uzun", 21.4f, basin, -9);
             p.Deco("vaha_palmiye_egik", 39.6f, basin, -9);
-            p.Deco("vaha_tas_sag", 38.4f, basin, -8);
+            p.Deco("vaha_tas_yigin", 39.3f, basin, -8); // iki yarım görsel (vaha_tas_sag + vaha_tas_sol) tek yığın: sağı kesik durmasın
             // Sazlar suyun içinden çıkar: dipleri çukurun kıyısının (4) ve suyun (20) arkasında
             p.Deco("vaha_sazlik", 26.7f, 6.3f, 3);
             p.Deco("vaha_sazlik", 35.3f, 6.3f, 3);
@@ -505,26 +511,14 @@ namespace DesertGecko.EditorTools
             }
 
             /// <summary>
-            /// Göletten tavandaki çatlağa sızan su: çatlaktan kısa, ince bir sızıntı ve aralıklı damlalar; dipte küçük
-            /// halkalar. Şelale gibi kesintisiz akmaz.
+            /// Göletten tavandaki çatlağa sızan su: çatlaktan aralıklı damlalar. Şelale ve köpük yok.
             /// </summary>
             public void Seep(float x, float top, float bottom)
             {
-                Sprite stream = TestSceneBuilder.Prop("vaha_su_selale");
-                if (stream != null)
-                {
-                    float w = stream.bounds.size.x * 0.5f;
-                    SpriteRenderer sr = TileProp("vaha_su_selale", x - w / 2f, x + w / 2f, top - 1.1f, top, -8);
-                    sr.color = new Color(0.85f, 0.95f, 0.95f, 0.55f);
-                }
+                // Şelale ve dipteki köpük yok (kullanıcı): yalnız çatlaktan aralıklı damlalar
                 foreach (float dx in new[] { 0f, -0.25f, 0.3f })
-                    Drip(x + dx, top - 1.1f, bottom);
+                    Drip(x + dx, top - 0.2f, bottom);
                 Drip(x - 1.4f, top, bottom);
-                if (TestSceneBuilder.Prop("vaha_su_kopuk") != null)
-                {
-                    ShrineProp("vaha_su_kopuk", x, bottom - 0.15f, 22);
-                    occupied.RemoveAt(occupied.Count - 1);
-                }
             }
 
             /// <summary>
@@ -593,7 +587,43 @@ namespace DesertGecko.EditorTools
                     sr.sprite = s;
                     sr.sortingOrder = order;
                     sr.color = new Color(1f, 1f, 1f, alpha);
+                    if (suffix == "_su")
+                        Ripple(sr.gameObject.AddComponent<WaterRipple>(), s); // hafif dalgalanma
                 }
+            }
+
+            /// <summary>Dalgalanmanın yüzeyi: su görselinin ilk opak satırı ve o satırın genişliği (PNG'den okunur).</summary>
+            static void Ripple(WaterRipple ripple, Sprite water)
+            {
+                var tex = new Texture2D(2, 2);
+                if (!tex.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(water))))
+                    return;
+                int inset = 0, minX = tex.width, maxX = -1;
+                for (int y = tex.height - 1; y >= 0 && maxX < 0; y--, inset++)
+                    for (int x = 0; x < tex.width; x++)
+                        if (tex.GetPixel(x, y).a > 0.5f)
+                        {
+                            minX = Mathf.Min(minX, x);
+                            maxX = Mathf.Max(maxX, x);
+                        }
+                Object.DestroyImmediate(tex);
+                var so = new SerializedObject(ripple);
+                so.FindProperty("surfaceInset").intValue = Mathf.Max(0, inset - 1);
+                if (maxX > minX)
+                    so.FindProperty("surfaceWidth").floatValue = (maxX - minX) / 32f * 0.85f;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            /// <summary>Yüzülen su bölgesi (WaterZone): x0..x1, dipten yüzeye. Görseli ayrıca çizilir (Pond).</summary>
+            public void Water(float x0, float x1, float bottom, float surface)
+            {
+                var go = new GameObject(Name("Su"));
+                go.transform.SetParent(geometry);
+                go.transform.position = new Vector3((x0 + x1) / 2f + OriginX, (bottom + surface) / 2f, 0f);
+                var box = go.AddComponent<BoxCollider2D>();
+                box.isTrigger = true;
+                box.size = new Vector2(x1 - x0, surface - bottom);
+                go.AddComponent<WaterZone>();
             }
 
             /// <summary>Tapınak duvarının yıkık ucu (tools/tapinak_kenar_yap.py): x'ten sağa, tünelin yMin..yMax'ında.</summary>
@@ -1036,6 +1066,9 @@ namespace DesertGecko.EditorTools
                     if (band != null)
                         TileProp("misir_zemin", x - half - 0.1f, x + half + 0.1f, gateTop - 0.1f, gateTop + Mathf.Min(band.bounds.size.y, 0.7f), 5);
                 }
+                // Kapının arkası: koyu taş geçit. Kapı ortadan ayrılırken yarıkta bu taş görünür (düz ışık bloğu değil)
+                if (TestSceneBuilder.Prop("misir_dolgu") != null)
+                    TileProp("misir_dolgu", x - half, x + half, floor, gateTop, 2).color = new Color(0.45f, 0.38f, 0.32f, 1f);
                 if (TestSceneBuilder.Prop("kapi_esik") != null)
                     ShrineProp("kapi_esik", x, floor - 0.38f, 6);
             }
@@ -1060,8 +1093,7 @@ namespace DesertGecko.EditorTools
                 Vector2[] floorGaps = null, float[] pillars = null)
             {
                 ShrineWall(x0, x1, landing, ceilingY); // tek parça: iki parçada tuğla sıraları kayıyordu (döşemenin altı kayada gizli)
-                ShrineWallEnd(x1, landing, landing + 3.6f, 1); // mesanın tünel ağzına: tuğlalar kırılarak karanlığa dağılır
-                ShrineWallEnd(x0, floor, ceilingY, -1); // revağın dış ucu: tuğlalar kırılarak gökyüzüne açılır
+                // Duvarın iki ucu kırık kenar değil düz: uçlarını tam boy sütunlar örter (kullanıcı: tırtıklı kenar uyumsuz)
                 Sprite friz = TestSceneBuilder.Prop("tapinak_friz");
                 float fh = friz != null ? friz.bounds.size.y : 0.8f;
                 float from = x0;
@@ -1072,7 +1104,8 @@ namespace DesertGecko.EditorTools
                 }
                 StoneFloor(from, edge, floor, rimTo: edge - 1.1f); // alt geçişi inişin taş kenarının üstüne binmesin
                 float pillarTop = ceilingY + 0.1f; // tavandaki taş kuşağa kadar
-                EgyptColumn(x0 + 0.9f, floor, pillarTop, brokenAt: floor + 1.1f); // alt ucu kırık, parçaları yerde
+                EgyptColumn(x0 + 0.35f, floor, pillarTop); // revağın dış ucu: duvarın kenarı sütunun arkasında
+                EgyptColumn(x1 - 0.35f, landing, pillarTop); // mesaya bakan uç
                 foreach (float px in pillars ?? new float[0])
                     EgyptColumn(px, floor, pillarTop);
                 EgyptColumn(x1 - 2.4f, landing, pillarTop);
@@ -1100,6 +1133,16 @@ namespace DesertGecko.EditorTools
                     new Vector2(r1 - r0, rimArt.bounds.size.y), 5);
             }
 
+            /// <summary>Görünmez yürüme yüzeyi (zemin katmanı): üstü top'ta. Görseli ayrıca çizilir (ör. StoneFloor).</summary>
+            public void WalkFloor(float x0, float x1, float top)
+            {
+                const float thickness = 0.5f;
+                var go = new GameObject(Name("YurumeZemini")) { layer = ctx.GroundLayer };
+                go.transform.SetParent(geometry);
+                go.transform.position = new Vector3((x0 + x1) / 2f + OriginX, top - thickness / 2f, 0f);
+                go.AddComponent<BoxCollider2D>().size = new Vector2(x1 - x0, thickness);
+            }
+
             /// <summary>Gizli toprak (SecretRock) saçaksız ve alt yüzsüz: yalnız düz toprak ve çatlaklar.</summary>
             public void SoilSecret(float x0, float x1, float yMin, float yMax)
             {
@@ -1111,8 +1154,8 @@ namespace DesertGecko.EditorTools
 
             /// <summary>
             /// Tünelin meydana açılan ağzı (x0..x1, taş kuşak yMin..yMax): başta kuşak kesintisiz, burada yalnız görünmez
-            /// zemin (CrumbleCover, üstü walkTop'ta). Gila basınca çöker; açık ağız (karanlık delik ve kırık taş uçları,
-            /// kuşağın önünde) o an görünür.
+            /// zemin (CrumbleCover, üstü walkTop'ta), kuşağın altında iki taş kanat. Gila basınca kanatlar aşağı açılır;
+            /// açık ağız (karanlık delik, kuşağın önünde) o an görünür.
             /// </summary>
             public void TunnelMouth(float x0, float x1, float yMin, float yMax, float walkTop)
             {
@@ -1126,13 +1169,6 @@ namespace DesertGecko.EditorTools
                 hole.transform.position = new Vector3((x0 + x1) / 2f + OriginX, (yMin + walkTop) / 2f, 0f);
                 hole.color = CaveWallDark;
                 hole.sortingOrder = 7;
-                // Deliğin iki yanı kırık taş: soldaki kuşağın ucu sağa, sağdakinin ucu sola kırık (kuşağın önünde)
-                if (TestSceneBuilder.Prop("misir_raf_sag") is Sprite endR)
-                    TileProp("misir_raf_sag", x0 + 0.25f - endR.bounds.size.x, x0 + 0.25f, yMin - 0.05f, yMin - 0.05f + endR.bounds.size.y, 8)
-                        .transform.SetParent(open.transform, true);
-                if (TestSceneBuilder.Prop("misir_raf_sol") is Sprite endL)
-                    TileProp("misir_raf_sol", x1 - 0.25f, x1 - 0.25f + endL.bounds.size.x, yMin - 0.05f, yMin - 0.05f + endL.bounds.size.y, 8)
-                        .transform.SetParent(open.transform, true);
                 open.SetActive(false);
 
                 var cover = new GameObject(Name("TunelAgziOrtusu"));
@@ -1142,8 +1178,26 @@ namespace DesertGecko.EditorTools
                 var box = cover.AddComponent<BoxCollider2D>();
                 box.size = new Vector2(x1 - x0, walkTop - yMin);
                 box.offset = new Vector2(0f, (walkTop - yMin) / 2f);
+                // İki taş kanat: kuşağın alt kenarında ağzı kapatır (aşağıdan çıkış belli olsun), Gila tünelden
+                // gelince menteşelerinden aşağı açılır. Kırık taş uç yok (kullanıcı: kırık kenar uyumsuz).
+                Transform Leaf(string name, float hingeX, int side)
+                {
+                    var hinge = new GameObject(name).transform;
+                    hinge.SetParent(decor);
+                    hinge.position = new Vector3(hingeX + OriginX, yMin, 0f);
+                    var leaf = new GameObject("Kanat").AddComponent<SpriteRenderer>();
+                    leaf.transform.SetParent(hinge, false);
+                    leaf.sprite = TestSceneBuilder.Prop("tunel_kanat");
+                    float w = leaf.sprite != null ? leaf.sprite.bounds.size.x : (x1 - x0) / 2f;
+                    leaf.transform.localPosition = new Vector3(side * w / 2f, 0f, 0f); // alt ortadan pivotlu: kuşağın içinde
+                    leaf.flipX = side < 0;
+                    leaf.sortingOrder = 9;
+                    return hinge;
+                }
                 var so = new SerializedObject(cover.AddComponent<CrumbleCover>());
                 so.FindProperty("reveal").objectReferenceValue = open;
+                so.FindProperty("leftLeaf").objectReferenceValue = Leaf("SolKanat", x0, 1);
+                so.FindProperty("rightLeaf").objectReferenceValue = Leaf("SagKanat", x1, -1);
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 

@@ -36,6 +36,10 @@ namespace DesertGecko.Player
         [SerializeField] float wallFps = 8f;
         [Tooltip("Halatta kuyruğundan asılı kayma (Gila/asili). Boşsa zirve karesi")]
         [SerializeField] Sprite[] rideFrames;
+        [SerializeField] Sprite[] swimFrames;
+        [SerializeField] float swimFps = 10f;
+        [Tooltip("Sudan kıyıya tırmanış: bir kez, çıkışın ilerleyişine göre oynar")]
+        [SerializeField] Sprite[] climbOutFrames;
         [SerializeField] float rideFps = 10f;
         [Tooltip("Dikey hız bu aralıktayken zirve karesi gösterilir")]
         [SerializeField] float apexVelocityRange = 2.5f;
@@ -175,6 +179,16 @@ namespace DesertGecko.Player
                     fps = glideFps;
                     break;
 
+                case PlayerController.MoveState.Swimming:
+                    frames = HasFrames(swimFrames) ? swimFrames : Single(fallFrame);
+                    fps = v.magnitude > 0.4f ? swimFps : swimFps * 0.4f; // dururken yavaş kürek
+                    break;
+
+                case PlayerController.MoveState.ClimbingOut:
+                    frames = HasFrames(climbOutFrames) ? climbOutFrames : HasFrames(swimFrames) ? swimFrames : Single(riseFrame);
+                    fps = 0f;
+                    break;
+
                 case PlayerController.MoveState.Riding:
                     frames = HasFrames(rideFrames) ? rideFrames : Single(apexFrame);
                     fps = rideFps;
@@ -197,7 +211,9 @@ namespace DesertGecko.Player
             }
 
             animTime += Time.deltaTime * fps;
-            int index = (int)Mathf.Repeat(Mathf.Floor(animTime), frames.Length);
+            int index = controller.State == PlayerController.MoveState.ClimbingOut
+                ? Mathf.Min(frames.Length - 1, (int)(controller.ClimbOutProgress * frames.Length))
+                : (int)Mathf.Repeat(Mathf.Floor(animTime), frames.Length);
             Sprite shown = frames[index];
             // Süzülme kareleri düşüş karesinin pervaneli hali: el aynı yerde, silah düşüş pozunu kullanır.
             BaseFrame = frames == glideFrames && fallFrame != null ? fallFrame : shown;

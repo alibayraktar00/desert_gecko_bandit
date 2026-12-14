@@ -7,6 +7,7 @@ Bölünme satırı ekrana yazılır: SealGate'in splitHeight değeri (piksel / 3
 from pathlib import Path
 from PIL import Image
 
+MEDALLION_ROW = 57  # muhur_kapi_dolu.png: madalyon 47..67. satırlar
 PROPS = Path(__file__).resolve().parent.parent / "Assets/Sprites/Environment/Props"
 
 
@@ -26,7 +27,7 @@ def split_row(img):
 
 def main():
     closed = Image.open(PROPS / "muhur_kapi.png").convert("RGBA")
-    row = split_row(closed)
+    row = MEDALLION_ROW  # kullanıcı: tam madalyonun ortasından böl (eski: koyu yuvanın ortası, satır 49)
     for name in ("muhur_kapi", "muhur_kapi_dolu"):
         img = Image.open(PROPS / f"{name}.png").convert("RGBA")
         w, h = img.size
