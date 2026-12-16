@@ -109,7 +109,7 @@ namespace DesertGecko.EditorTools
                 "Çocuklar,\n\nAkbaba Mührü'nü ikiye\nböldüm, kimse geçemesin.\n\n" +
                 "Bir yarısı vahanın altındaki\neski tapınakta. Yolu bu\nnotun yanındaki kapaktan.\n\n" +
                 "Öbürü tavanın üstündeki\nyıkıntıda.\n\n- Patron");
-            p.TrapDoor(63.8f, 65.8f, top, 1f, note); // üst koridorun (P1) ortasında, notun sağında
+            TrapDoor hatch = p.TrapDoor(63.8f, 65.8f, top, 1f, note); // üst koridorun (P1) ortasında, notun sağında
             p.Sign(60.2f, top, "Patronun notunu oku");
             p.Ledge(53f, 56f, 15.4f, style: "plat_tahta");
             p.Ledge(57f, 60f, 17.8f, style: "plat_tahta");
@@ -120,11 +120,11 @@ namespace DesertGecko.EditorTools
 
             // Kaya tavan: iskelelerin sağından mesaya kadar. Kapı tavanın altına asılı, meydanın sağ ucunda.
             // Kestirme tünel (mühür yarısı alınınca açılır): son odanın zemininden kuyu (x 95..97.5), tavan kayasının
-            // içinden sola tünel (y 21.8..24.6), meydanın üstünde aşağı ağız (x 66.2..68.2); kapağın sağına düşülür
-            const float tunnelY0 = 21.8f, tunnelY1 = 24.6f, exitX0 = 66.2f, exitX1 = 68.2f, wellX0 = 95f, wellX1 = 97.5f;
-            p.RockMass(61f, exitX0, slabBottom, slabTop - 1f);
+            // içinden sola tünel, meydanın üstünde aşağı ağız (x 66.2..68.2); kapağın sağına düşülür. Tünelin tavanı
+            // doğrudan yıkıntının taş döşemesinin altı (arada toprak şerit yok: içeriden toprak görünmesin)
+            const float tunnelY0 = 21.8f, tunnelY1 = ruinFloor - 0.95f, exitX0 = 66.2f, exitX1 = 68.2f, wellX0 = 95f, wellX1 = 97.5f;
+            p.RockMass(61f, exitX0, slabBottom, tunnelY1);
             p.RockMass(exitX1, 90f, slabBottom, tunnelY0);
-            p.RockMass(exitX0, 90f, tunnelY1, slabTop - 1f);
             // Tünelin ve kuyunun içi tapınak taşı (toprak değil): dışarıdan gizli toprak örter, girince taş duvar görünür
             p.DarkBack(exitX0, wellX1, tunnelY0, tunnelY1);
             p.DarkBack(exitX0, exitX1, slabBottom, tunnelY0);
@@ -134,18 +134,20 @@ namespace DesertGecko.EditorTools
             // Tünelin içi ve örtüsü düz toprak: saçak ve katmanlı alt yüz yok (sert zemin gibi duruyordu)
             p.NoFringe.Add(W(exitX0, 130f, tunnelY1 - 0.1f, tunnelY1 + 0.5f));
             p.NoFringe.Add(W(97f, 130f, tunnelY0 - 0.1f, tunnelY0 + 0.6f));
-            p.SoilSecret(exitX0, wellX1, tunnelY0, tunnelY1);   // dışarıdan düz toprak, Gila girince saydamlaşır
-            p.SoilSecret(wellX0, wellX1, tunnelY1, ruinFloor - 0.95f);
+            p.SoilSecret(exitX0, wellX1, tunnelY0, tunnelY1);   // dışarıdan düz toprak, Gila girince saydamlaşır (kuyunun altı dahil)
             // Tünelin tabanı: taş döşeme ve zemin katmanında yürünen yüzey (kayalar Default katmanında: Gila üstlerinde
             // havada sayılıp yürüyemiyordu).
             p.StoneFloor(exitX1, wellX1, tunnelY0, rim: false);
             p.WalkFloor(exitX1, wellX1, tunnelY0);
-            p.Slab(61f, 93.3f, ruinFloor, 1f + ruinFloor - slabTop, fringe: false, surface: false); // içi her yerdeki eski toprak
+            p.Slab(61f, 93.3f, ruinFloor, ruinFloor - tunnelY1, fringe: false, surface: false); // taş döşemenin arkası; altı tünelin tavanı
             // Ev mantığı: tavan kayası toprak, revakın tavanı onun altına oturan taş kuşak (hiyeroglifli şerit)
-            p.StoneBand(60.5f, 90f, slabBottom, slabBottom + 1.7f); // tek parça: tünelin ağzı başta hiç görünmez
-            p.TunnelMouth(exitX0, exitX1, slabBottom, slabBottom + 1.7f, tunnelY0); // Gila basınca çöker, ağız o an belirir
+            // Tek parça: tünelin ağzı başta hiç görünmez. Üst kenarındaki toprak geçişi tünelin tabanına binmesin
+            p.StoneBand(60.5f, 90f, slabBottom, slabBottom + 1.7f, rimTo: exitX0);
+            CrumbleCover mouth = p.TunnelMouth(exitX0, exitX1, slabBottom, slabBottom + 1.7f, tunnelY0); // kestirme açılınca kanatlar açılır
             // Tavanın üstü (yıkıntının tabanı) taş döşeme, sol ucu taş kenar: kayanın görünen bütün kenarları taş
-            p.StoneFloor(60.5f, 93.9f, ruinFloor, rimFrom: 62.2f); // sağı son odanın taş temeli // yıkıntının tabanı (Akbaba'daki uzantı dahil), altında pürüzlü geçiş
+            // Yıkıntının tabanı (sağı son odanın taş temeli). Altındaki pürüzlü toprak geçişi yalnız tünelin solunda: tünelin
+            // tavanında toprak saçağı olmasın
+            p.StoneFloor(60.5f, 93.9f, ruinFloor, rimFrom: 62.2f, rimTo: exitX0);
             p.StoneSides.Add(new Rect(p.OriginX + 60.5f, slabBottom - 0.1f, 1f, ruinFloor - slabBottom + 0.2f)); // dünya x
             p.StoneEdge(60.5f, slabBottom + 1.2f, ruinFloor - 0.3f);
             SealGate gate = p.SealGateAt(80f, top, -1f, slabBottom);
@@ -171,7 +173,6 @@ namespace DesertGecko.EditorTools
             // Halka: üst kolda çekirdeğin üstünden sola gidilir; iki yandaki kuyulardan alt kola (ödül) inilir,
             // dış duvardaki taş raflardan geri çıkılır. Sol kuyunun ağzı tek yönlü: tapınağa yürürken düşülmez,
             // S + Space ile inilir.
-            p.Sign(64f, 4.5f, "Sağdaki kuyudan in,\nhalkadan dolaş");
             p.CrystalLine(57.5f, -0.2f, 8, 1.3f);
             p.Snake(61f, -1f);
             p.Bug(68f, 3f);
@@ -188,6 +189,7 @@ namespace DesertGecko.EditorTools
             p.Bug(42f, -2.7f);
             p.Seep(30.6f, 5.2f, -4.2f);
             p.Pond("vaha_havuz", 30f, -7f);
+            p.Water(27.7f, 32.3f, -5f, -4.1f); // havuzun suyu da yüzülür (içinde yürünüyordu)
             p.Ledge(29.6f, 32f, -1.9f, style: "plat_tas");
             p.Ledge(28f, 30.4f, 0.2f, style: "plat_tas");
             p.Sign(34.5f, -4f, "Taş raflardan\nyukarı çık");
@@ -210,10 +212,11 @@ namespace DesertGecko.EditorTools
             p.ShrineHang("tapinak_kokler", 14f, 7f);
             p.ShrineLamp(6.2f, 4.2f);
             p.ShrineLamp(11.2f, 4.2f);
-            p.Jackal(5.5f, 0f);
+            GameObject templeGuard = p.Jackal(5.5f, 0f);
             Sprite altar = TestSceneBuilder.Prop("tapinak_sunak");
             float altarTop = altar != null ? altar.bounds.size.y - 0.35f : 2f;
-            SealHalf left = p.SealHalfAt("muhur_sol", -1, 8.6f, altarTop, null);
+            // Tapınaktaki çakal ölmeden yarı alınmaz; yanındayken J ile dille alınır
+            SealHalf left = p.SealHalfAt("muhur_sol", -1, 8.6f, altarTop, null, templeGuard);
             p.ArrowSign(1f, 0f, "yukari"); // çıkış: taş raflardan tavandaki gizli bacaya
 
             // ---------------------------------------------------------------- 2. parça: tavanın üstündeki yıkıntı
@@ -339,21 +342,19 @@ namespace DesertGecko.EditorTools
             const float shrineFloor = 29.4f;
             p.RaisedFloor(93.9f, wellX0, ruinFloor - 0.95f, shrineFloor, edge: false); // tabana kadar taş temel, sol yüzü sütunun arkasında
             p.RaisedFloor(wellX1, mazeEnd, ruinFloor - 0.95f, shrineFloor, edge: false); // arası kestirme tünelin kuyusu
-            p.UnderRim(93.9f, wellX0, ruinFloor - 0.95f); // temelin altında toprakla geçiş
-            p.UnderRim(wellX1, mazeEnd, ruinFloor - 0.95f);
+            p.UnderRim(wellX1, mazeEnd, ruinFloor - 0.95f); // temelin altında toprakla geçiş (solu tünelin tavanı: taş)
             // Dönüş: yükseltilmiş zeminden basamaklı tahtalarla L'nin üstüne, oradan kapağa (her basamak tek zıplama)
             p.Ledge(97.2f, 99f, shrineFloor + 2.2f, style: "plat_tahta");
             p.Ledge(94.4f, 96.2f, shrineFloor + 4.5f, style: "plat_tahta");
             p.Checkpoint(98.6f, shrineFloor);
             p.CrystalLine(102.4f, shrineFloor + 0.8f, 4, 1.3f);
-            p.Snake(104.2f, shrineFloor);
-            p.Snake(111.4f, shrineFloor);
-            p.Scorpion(109.3f, shrineFloor);
+            GameObject[] roomGuards = { p.Snake(104.2f, shrineFloor), p.Snake(111.4f, shrineFloor), p.Scorpion(109.3f, shrineFloor) };
             // Son oda: ortada iki kemer, yanları kemerin duvarı; mühür yarısı kırık orta sütunun altındaki sunağın kâsesinde
             float shrineMid = p.VultureShrineRoom(101.5f, mazeEnd, shrineFloor, roof2);
             Sprite altarArt = TestSceneBuilder.Prop("kapi_sunak");
-            SealHalf right = p.SealHalfAt("muhur_sag", 1, shrineMid, shrineFloor + (altarArt != null ? altarArt.bounds.size.y - 0.1f : 2.2f), null); // kâsenin hemen üstünde havada
-            p.SealTunnelCover(wellX0, wellX1, ruinFloor - 0.95f, shrineFloor, right); // yarı alınınca çöker
+            // Kâsenin hemen üstünde havada. Odadaki iki yılan ve akrep ölmeden alınmaz
+            SealHalf right = p.SealHalfAt("muhur_sag", 1, shrineMid, shrineFloor + (altarArt != null ? altarArt.bounds.size.y - 0.1f : 2.2f), null, roomGuards);
+            p.SealTunnelCover(wellX0, wellX1, tunnelY1, shrineFloor, right, mouth); // yarı alınınca ara sahnede çöker, tünelin ağzı da açılır
 
             // ---------------------------------------------------------------- tanıtım turu
             Transform gateStop = p.Marker("TurKapi", 80f, top + 2.2f);
@@ -362,6 +363,15 @@ namespace DesertGecko.EditorTools
             p.SetupSealGate(gate, left, right, 4f,
                 new[] { gateStop, shrineStop, ruinStop },
                 new[] { "Akbaba Mührü'nün yuvası... boş.", "Bir yarısı vahanın altındaki tapınakta,", "öbürü tavanın üstündeki yıkıntıda!" });
+
+            // ---------------------------------------------------------------- kapak açılana kadar yer altı dolu toprak
+            // Sütunlar (x0, x1, üstteki yüzey): toprak katmanları yüzeyinkiyle aynı hizada sürer. Alanlar yüzeyin,
+            // basamak yamaçlarının ve göletin altında kalır; oyukların pürüzlü kenarlarını da (1.3 birim) örter.
+            p.CoverCaves(hatch, shrineStop, -8f,
+                new[] { (-1.3f, 14f, top), (14f, 17f, 11.5f), (17f, 20.5f, 9.5f), (20.5f, 42f, basin), (42f, 44.5f, 9.5f),
+                    (44.5f, 47f, 11.5f), (47f, 58f, top), (58f, 70f, top), (70f, 84f, top) },
+                new[] { (-1.3f, 14f, 10.5f), (14f, 17f, 9f), (17f, 20.5f, 7f), (20.5f, 32.1f, 5.25f), (32.1f, 37.6f, 3.25f),
+                    (37.6f, 42f, 5f), (42f, 56.5f, 7.55f), (56.5f, 82.5f, 12.05f) });
         }
 
         /// <summary>
@@ -413,6 +423,46 @@ namespace DesertGecko.EditorTools
         internal partial class LevelPainter
         {
             const int ShrineBackOrder = -17;
+
+            /// <summary>
+            /// Yer altını örten toprak (CaveCover): columns (x0, x1, yüzey) toprağın çizildiği sütunlar, zones (x0, x1, üst)
+            /// örtünün göründüğü alanlar, hepsi bottom'a kadar. Mağaradaki her şeyin önünde çizilir, kapak açılınca söner.
+            /// </summary>
+            public void CoverCaves(TrapDoor door, Transform peek, float bottom, (float x0, float x1, float surface)[] columns,
+                (float x0, float x1, float top)[] zones)
+            {
+                var root = new GameObject(Name("YerAltiOrtusu"));
+                root.transform.SetParent(geometry);
+                foreach (var (x0, x1, surface) in columns)
+                {
+                    SpriteRenderer body = SoilBody(root.transform, "Ortu", new Vector2((x0 + x1) / 2f + OriginX, surface),
+                        new Vector2(x1 - x0, surface - bottom), SecretOrder);
+                    Object.DestroyImmediate(body.transform.Find("Kenar").gameObject);
+                }
+                foreach (SpriteRenderer sr in root.GetComponentsInChildren<SpriteRenderer>())
+                    sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                Vector2 unit = ctx.Solid.bounds.size;
+                foreach (var (x0, x1, zoneTop) in zones)
+                {
+                    var mask = new GameObject("OrtuMaskesi").AddComponent<SpriteMask>();
+                    mask.transform.SetParent(root.transform);
+                    mask.sprite = ctx.Solid;
+                    mask.transform.localScale = new Vector3((x1 - x0) / unit.x, (zoneTop - bottom) / unit.y, 1f);
+                    mask.transform.position = new Vector3((x0 + x1) / 2f + OriginX, (bottom + zoneTop) / 2f, 0f);
+                    mask.isCustomRangeActive = true;
+                    mask.backSortingOrder = SecretOrder - 1;
+                    mask.frontSortingOrder = SecretOrder;
+                }
+                var so = new SerializedObject(root.AddComponent<CaveCover>());
+                so.FindProperty("door").objectReferenceValue = door;
+                so.FindProperty("peekPoint").objectReferenceValue = peek;
+                SerializedProperty areas = so.FindProperty("zones");
+                areas.arraySize = zones.Length;
+                for (int i = 0; i < zones.Length; i++)
+                    areas.GetArrayElementAtIndex(i).rectValue =
+                        new Rect(zones[i].x0 + OriginX, bottom, zones[i].x1 - zones[i].x0, zones[i].top - bottom);
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
 
             /// <summary>Kamera turunun durağı ve yazının çıktığı yer (görünmez).</summary>
             public Transform Marker(string name, float x, float y)
@@ -972,7 +1022,8 @@ namespace DesertGecko.EditorTools
             }
 
             /// <summary>Akbaba Mührü'nün bir yarısı: yerde (y alt kenar) ya da carrier'ın ağzında.</summary>
-            public SealHalf SealHalfAt(string sprite, int side, float x, float y, EnemyBase carrier)
+            /// <param name="guards">Bunlar ölmeden yarı alınamaz (odadaki düşmanlar). Yarı J ile, dille alınır.</param>
+            public SealHalf SealHalfAt(string sprite, int side, float x, float y, EnemyBase carrier, params GameObject[] guards)
             {
                 var go = new GameObject(Name(side < 0 ? "MuhurSolYari" : "MuhurSagYari")) { layer = LayerMask.NameToLayer("Default") };
                 go.transform.SetParent(actors);
@@ -989,7 +1040,14 @@ namespace DesertGecko.EditorTools
                 so.FindProperty("side").intValue = side;
                 so.FindProperty("carrier").objectReferenceValue = carrier;
                 so.FindProperty("pickupSound").objectReferenceValue = Audio("silah_al");
+                so.FindProperty("latchSound").objectReferenceValue = Audio("savurma");
                 so.FindProperty("font").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Font>(BankFont);
+                so.FindProperty("hint").objectReferenceValue = LeverHint(go.transform, (sr.sprite != null ? sr.sprite.bounds.size.y : 1.4f) + 0.5f);
+                EnemyBase[] enemies = guards.Where(g => g != null).Select(g => g.GetComponent<EnemyBase>()).Where(e => e != null).ToArray();
+                SerializedProperty list = so.FindProperty("guards");
+                list.arraySize = enemies.Length;
+                for (int i = 0; i < enemies.Length; i++)
+                    list.GetArrayElementAtIndex(i).objectReferenceValue = enemies[i];
                 so.ApplyModifiedPropertiesWithoutUndo();
                 return half;
             }
@@ -1028,9 +1086,11 @@ namespace DesertGecko.EditorTools
                 so.FindProperty("topFilledSprite").objectReferenceValue = TestSceneBuilder.Prop("muhur_kapi_dolu_ust");
                 so.FindProperty("bottomFilledSprite").objectReferenceValue = TestSceneBuilder.Prop("muhur_kapi_dolu_alt");
                 so.FindProperty("blocker").objectReferenceValue = col;
-                // Yuvanın ortası: kapının alt yarısının boyu (tools/muhur_kapi_bol.py, alttan 75 px)
-                Sprite lower = TestSceneBuilder.Prop("muhur_kapi_alt");
-                so.FindProperty("socketOffset").vector2Value = new Vector2(0f, lower != null ? lower.bounds.size.y : size.y * 0.6f);
+                // Yuvaya oturan küçük mühür (tools/muhur_yuva_yap.py). Yuvanın (deliğin) ortası kapının altından 63 px
+                // (muhur_kapi.png: 124 px boy, delik 47..74. satırlar); kapı yuvanın ortasının biraz üstünden bölünür
+                // (tools/muhur_kapi_bol.py, satır 57): mühür üst parçada kalır, alt parçada yuvanın boş yarısı.
+                so.FindProperty("socketSprite").objectReferenceValue = TestSceneBuilder.Prop("muhur_yuva");
+                so.FindProperty("socketOffset").vector2Value = new Vector2(0f, closed != null ? 63f / 32f : size.y * 0.5f);
                 so.FindProperty("font").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Font>(BankFont);
                 so.FindProperty("pushSound").objectReferenceValue = Audio("tambur_tik");
                 so.FindProperty("flySound").objectReferenceValue = Audio("savurma");
@@ -1066,9 +1126,7 @@ namespace DesertGecko.EditorTools
                     if (band != null)
                         TileProp("misir_zemin", x - half - 0.1f, x + half + 0.1f, gateTop - 0.1f, gateTop + Mathf.Min(band.bounds.size.y, 0.7f), 5);
                 }
-                // Kapının arkası: koyu taş geçit. Kapı ortadan ayrılırken yarıkta bu taş görünür (düz ışık bloğu değil)
-                if (TestSceneBuilder.Prop("misir_dolgu") != null)
-                    TileProp("misir_dolgu", x - half, x + half, floor, gateTop, 2).color = new Color(0.45f, 0.38f, 0.32f, 1f);
+                // Kapının arkası ayrıca çizilmez: revağın tuğla duvarı (TemplePorch) kapı açılınca çevresiyle aynı görünür
                 if (TestSceneBuilder.Prop("kapi_esik") != null)
                     ShrineProp("kapi_esik", x, floor - 0.38f, 6);
             }
@@ -1157,7 +1215,7 @@ namespace DesertGecko.EditorTools
             /// zemin (CrumbleCover, üstü walkTop'ta), kuşağın altında iki taş kanat. Gila basınca kanatlar aşağı açılır;
             /// açık ağız (karanlık delik, kuşağın önünde) o an görünür.
             /// </summary>
-            public void TunnelMouth(float x0, float x1, float yMin, float yMax, float walkTop)
+            public CrumbleCover TunnelMouth(float x0, float x1, float yMin, float yMax, float walkTop)
             {
                 var open = new GameObject(Name("TunelAgziAcik"));
                 open.transform.SetParent(decor);
@@ -1194,18 +1252,20 @@ namespace DesertGecko.EditorTools
                     leaf.sortingOrder = 9;
                     return hinge;
                 }
-                var so = new SerializedObject(cover.AddComponent<CrumbleCover>());
+                var crumble = cover.AddComponent<CrumbleCover>();
+                var so = new SerializedObject(crumble);
                 so.FindProperty("reveal").objectReferenceValue = open;
                 so.FindProperty("leftLeaf").objectReferenceValue = Leaf("SolKanat", x0, 1);
                 so.FindProperty("rightLeaf").objectReferenceValue = Leaf("SagKanat", x1, -1);
                 so.ApplyModifiedPropertiesWithoutUndo();
+                return crumble;
             }
 
             /// <summary>
             /// Kestirme tünelin kuyusunun kapağı: odanın zemininin bir parçası gibi (taş temel ve döşeme), çarpışmalı;
-            /// SealTunnel mühür yarısı alınınca onu kapatır.
+            /// SealTunnel mühür yarısı alınınca onu açar (yarının ara sahnesi), tünelin ağzını (mouth) da açar.
             /// </summary>
-            public void SealTunnelCover(float x0, float x1, float bottom, float top, SealHalf half)
+            public void SealTunnelCover(float x0, float x1, float bottom, float top, SealHalf half, CrumbleCover mouth)
             {
                 var cover = new GameObject(Name("TunelKapagi"));
                 cover.transform.SetParent(geometry);
@@ -1216,9 +1276,17 @@ namespace DesertGecko.EditorTools
                 TileProp("misir_dolgu", x0, x1, bottom, top - 0.5f, 3).transform.SetParent(cover.transform, true);
                 if (TestSceneBuilder.Prop("misir_zemin") is Sprite slab)
                     TileProp("misir_zemin", x0, x1, top - slab.bounds.size.y + 0.14f, top + 0.14f, 4).transform.SetParent(cover.transform, true);
-                var so = new SerializedObject(cover.AddComponent<SealTunnel>());
+                var tunnel = cover.AddComponent<SealTunnel>();
+                var so = new SerializedObject(tunnel);
                 so.FindProperty("half").objectReferenceValue = half;
+                so.FindProperty("mouth").objectReferenceValue = mouth;
                 so.ApplyModifiedPropertiesWithoutUndo();
+                if (half != null)
+                {
+                    var hso = new SerializedObject(half);
+                    hso.FindProperty("shortcut").objectReferenceValue = tunnel;
+                    hso.ApplyModifiedPropertiesWithoutUndo();
+                }
             }
 
             /// <summary>Taşın alt kenarıyla altındaki toprak arasına pürüzlü geçiş (döşemenin altındakiyle aynı).</summary>
@@ -1273,7 +1341,8 @@ namespace DesertGecko.EditorTools
             /// Toprak tavanın altına oturan taş kuşak: blok dolgu, altında hiyeroglifli tavan şeridi, üstünde ince taş
             /// korniş. Uçlar kırık taş kenarla biter. Yalnızca görsel.
             /// </summary>
-            public void StoneBand(float x0, float x1, float yMin, float yMax, bool soilLeft = false)
+            /// <param name="rimTo">Üstteki toprak geçişinin sağ ucu (üstü açık bir tünelin tabanına binmesin).</param>
+            public void StoneBand(float x0, float x1, float yMin, float yMax, bool soilLeft = false, float rimTo = float.NaN)
             {
                 Sprite band = TestSceneBuilder.Prop("misir_tavan"), cornice = TestSceneBuilder.Prop("misir_zemin"),
                     edge = TestSceneBuilder.Prop("misir_kenar");
@@ -1286,7 +1355,7 @@ namespace DesertGecko.EditorTools
                 // Üstündeki toprakla geçiş: toprağın pürüzlü kenarı ters çevrilip kornişe biner (uçlardaki taş kenardan içeride)
                 Sprite rim = LayerArt(RimArt);
                 // soilLeft: sol uç toprağa bakar; üst geçiş uca kadar sürer (ucun dikey yüzünü yandaki StoneEdge çizer)
-                float r0 = soilLeft ? x0 - 0.5f : x0 + 1.5f, r1 = x1 - 1.5f; // soilLeft: yandaki dikey geçişle köşede birleşir
+                float r0 = soilLeft ? x0 - 0.5f : x0 + 1.5f, r1 = float.IsNaN(rimTo) ? x1 - 1.5f : rimTo; // soilLeft: yandaki dikey geçişle köşede birleşir
                 SpriteRenderer edgeRim = TiledArt(decor, Name("KusakUstKenar"), rim, new Vector2((r0 + r1) / 2f + OriginX, yMax - RimRise),
                     new Vector2(r1 - r0, rim.bounds.size.y), 6);
                 edgeRim.flipY = true;

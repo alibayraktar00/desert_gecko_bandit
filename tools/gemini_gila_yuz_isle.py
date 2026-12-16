@@ -1,8 +1,8 @@
 """
 Gila'nın sudaki animasyonlarını (Gemini, tek sıra kareler, düz gri zemin) oyundaki 64x64 karelere çevirir.
 
-  yuz       : _Gelen/gila_yuz8_ham.png     -> Player/Gila/yuz/gila_yuz_0..7.png         (8 karelik kürek döngüsü)
-  sudan_cik : _Gelen/gila_sudan_cik_ham.png -> Player/Gila/sudan_cik/gila_sudan_cik_0..5.png (kıyıya tırmanış)
+  yuz       : _Gelen/gila_yuz24_ham.png    -> Player/Gila/yuz/gila_yuz_0..23.png        (24 karelik kürek döngüsü)
+  sudan_cik : _Gelen/gila_sudan_cik24_ham.png -> Player/Gila/sudan_cik/gila_sudan_cik_0..23.png (kıyıya tırmanış)
 
 Kareler aynı ölçekle küçültülür, ortak palete indirilir ve 64x64 kareye yerleştirilir: yatay ortada, gövdenin altı
 BOTTOM satırında (Gila'nın kareleri ayak hizasından, alttan 16 px yukarıdan pivotlu).
@@ -29,8 +29,8 @@ IDLE_HEIGHT = 34
 
 ANIMS = {
     # ad: (ham dosya, kare sayısı, ölçek kuralı, değer)
-    "yuz": ("gila_yuz8_ham.png", 8, "width", 50),
-    "sudan_cik": ("gila_sudan_cik_ham.png", 6, "last_height", IDLE_HEIGHT),
+    "yuz": ("gila_yuz24_ham.png", 24, "width", 50),
+    "sudan_cik": ("gila_sudan_cik24_ham.png", 24, "last_height", IDLE_HEIGHT),
 }
 
 

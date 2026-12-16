@@ -523,10 +523,10 @@ namespace DesertGecko.EditorTools
             p.RockEdge(27f, 20f, floor1 + 3f, -1); // koridor (vahanın kaya tavanının altı)
             p.DoorFade(27f, -1, 4.5f, floor1, floor1 + 3f);
             // Tavan: Kuru Vaha'daki yıkıntı (y 26..41.9) mesanın içine x 57.3'e kadar uzanır (yıkıntının devamı, Vaha'da çizilir)
-            // Yıkıntının kestirme tüneli (Vaha'da çizilir) bu kayanın içinden geçer: y 21.8..24.6, x 27..34.5; kuyusu 32..34.5
+            // Yıkıntının kestirme tüneli (Vaha'da çizilir) bu kayanın içinden geçer: y 21.8..25.65 (tavanı yıkıntının taş döşemesinin altı), x 27..34.5; kuyusu 32..34.5
             p.RockMass(27f, 66f, roof, 21.8f);
             p.RockMass(34.5f, 66f, 21.8f, 26f);
-            p.RockMass(27f, 32f, 24.6f, 26f);
+            p.RockMass(27f, 32f, 25.65f, 26f);
             p.RockMass(57.3f, 66f, 26f, 41.9f); // yıkıntının son odasının sağ duvarı (Vaha x 120.3)
             p.RockMass(27f, 66f, 41.9f, 60f);
             p.RockMass(63f, 66f, GroundBottom, floor3 - 1f); // kalın sağ duvar, kapı en üst katta bir tünel
@@ -5148,7 +5148,7 @@ namespace DesertGecko.EditorTools
             /// zemin onu tutmaz. Not okunana kadar kapak görünmez (düz zemin); okununca belirir, dille halkasından kaldırılır.
             /// Delik ancak kapak kalkınca görünür. Çağrılmadan önce zemin (CarvedRock) kurulmuş olmalı.
             /// </summary>
-            public void TrapDoor(float x0, float x1, float floorY, float holeDepth, NotePickup note)
+            public TrapDoor TrapDoor(float x0, float x1, float floorY, float holeDepth, NotePickup note)
             {
                 float wx0 = x0 + OriginX, wx1 = x1 + OriginX, width = wx1 - wx0;
                 var root = new GameObject(Name("Kapak")) { layer = LayerMask.NameToLayer("Default") };
@@ -5171,17 +5171,28 @@ namespace DesertGecko.EditorTools
                 if (floor == null)
                     Debug.LogWarning("[DesertGecko] Kapağın altında yol zemini bulunamadı.");
 
-                // Kapak kalkınca görünen delik: altındaki koridorun mağara rengi (siyah değil), yüzeyin toprağının ve
-                // pürüzlü kenarının önünde: açılınca ağızda toprak kalmasın.
+                // Kapak kalkınca görünen geçiş (tools/kapak_delik_yap.py): içi alttaki koridorun mağara rengi, kenarlarda
+                // toprağın kesitinden mağaraya noktalı yumuşak geçiş; altı koridorun tavanına taşıp saydamlaşarak biter.
+                // Yüzeyin toprağının ve pürüzlü kenarının önünde: açılınca ağızda toprak kalmasın.
                 var hole = new GameObject("Delik").AddComponent<SpriteRenderer>();
                 hole.transform.SetParent(root.transform);
                 hole.sortingOrder = 6;
-                hole.sprite = ctx.Solid;
-                hole.color = new Color32(0x2B, 0x1C, 0x1E, 0xFF); // koridorun mağara dolgusunun ortalama rengi
-                Vector2 holeUnit = ctx.Solid.bounds.size;
-                float holeTop = floorY + 0.35f; // kenarın üstüne çıkan pürüzü de örter
-                hole.transform.position = new Vector2((wx0 + wx1) / 2f, (holeTop + floorY - holeDepth - 0.05f) / 2f);
-                hole.transform.localScale = new Vector3(width / holeUnit.x, (holeTop - floorY + holeDepth + 0.05f) / holeUnit.y, 1f);
+                Sprite holeArt = TestSceneBuilder.Prop("kapak_delik");
+                if (holeArt != null)
+                {
+                    const float holeArtWidth = 2f, above = 3f / 32f; // iç genişlik 64 px; üst kenarı zeminin 3 px üstünde
+                    hole.sprite = holeArt;
+                    hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY + above - holeArt.bounds.size.y);
+                    hole.transform.localScale = new Vector3(width / holeArtWidth, 1f, 1f);
+                }
+                else
+                {
+                    hole.sprite = ctx.Solid;
+                    hole.color = CaveWallDark;
+                    Vector2 holeUnit = ctx.Solid.bounds.size;
+                    hole.transform.position = new Vector2((wx0 + wx1) / 2f, floorY - holeDepth / 2f);
+                    hole.transform.localScale = new Vector3(width / holeUnit.x, (holeDepth + 0.1f) / holeUnit.y, 1f);
+                }
 
                 // Menteşe sağ uçta; kapak görseli (menteşesi solda çizilmiş) aynalanıp onun soluna uzanır
                 var hinge = new GameObject("Mentese").transform;
@@ -5212,6 +5223,7 @@ namespace DesertGecko.EditorTools
                 so.FindProperty("requiredNote").objectReferenceValue = note;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 occupied.Add(((wx0 + wx1) / 2f, width / 2f));
+                return door;
             }
 
             // yer_kapak görselinde halkanın menteşeden uzaklığı (genişliğe oran): halka karşı uçta

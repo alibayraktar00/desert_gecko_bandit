@@ -53,6 +53,8 @@ namespace DesertGecko.Environment
         Vector3 hintHome;
         PlayerHealth player;
 
+        /// <summary>Kapak aralandı, altındaki delik açık.</summary>
+        public bool IsHoleOpen => holeIsOpen;
         public bool IsAlive => revealed && !opening && !opened;
         public float TeaseDuration => reachTime + strainTime + liftTime;
 

@@ -30,6 +30,13 @@ namespace DesertGecko.Environment
                 crumbleAt = Time.time + delay;
         }
 
+        /// <summary>Basılmayı beklemeden açılır (kestirme açılınca).</summary>
+        public void OpenNow()
+        {
+            if (crumbleAt < 0f)
+                crumbleAt = Time.time + delay;
+        }
+
         void Update()
         {
             if (openedAt >= 0f)

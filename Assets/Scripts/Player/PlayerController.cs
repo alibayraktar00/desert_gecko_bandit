@@ -52,7 +52,7 @@ namespace DesertGecko.Player
         [SerializeField] float surfaceDepth = 0.08f;
         [Tooltip("Kıyıya doğru yüzerken kıyının üstü yüzeyden en çok bu kadar yüksekse tırmanıp çıkar")]
         [SerializeField] float climbOutReach = 1.3f;
-        [SerializeField] float climbOutTime = 0.5f;
+        [SerializeField] float climbOutTime = 1.1f;
 
         [Header("Duvar")]
         [SerializeField] float wallClimbSpeed = 2.5f;
@@ -164,7 +164,7 @@ namespace DesertGecko.Player
         float thermalUntil, thermalSpeed;
         float waterUntil, waterSurface;
         float climbStart;
-        Vector2 climbFrom, climbTo;
+        Vector2 climbFrom, climbTo, climbFromStart;
 
         Transform swingAnchor;
         float swingLength, swingTargetLength;
@@ -465,26 +465,44 @@ namespace DesertGecko.Player
         }
 
         /// <summary>
-        /// Yüzeyde kıyıya doğru yüzerken: önündeki kıyının üstü yakınsa Gila tutunup sudan çıkar (önce yukarı, sonra
-        /// kıyının üstüne). Çıkış karelerini PlayerVisual oynatır.
+        /// Yüzeyde kıyıya doğru zıplamadan dümdüz yüzerken: Gila kıyının duvarına değdiği an, kıyının üstü erişilecek
+        /// yükseklikteyse köşeye tutunup sudan çıkar. Önce duvara yaslanır, köşe hizasına kalkar, sonra köşenin üstünden
+        /// kıyıya geçer. Space basılıysa bu yol açılmaz (sudan zıplayarak çıkış). Çıkış karelerini PlayerVisual oynatır.
         /// </summary>
         bool TryStartClimbOut()
         {
             float dir = MovementLocked ? 0f : input.Move.x;
             if (Mathf.Abs(dir) < 0.5f || box.bounds.center.y < waterSurface - 0.45f)
                 return false;
+            if (Time.time - lastJumpPressTime <= jumpBufferTime)
+                return false; // zıplama isteği var: HandleJump sudan zıplatır
             int side = dir > 0f ? 1 : -1;
             Bounds b = box.bounds;
-            Vector2 probe = new Vector2(b.center.x + side * (b.extents.x + 0.3f), waterSurface + climbOutReach + 0.1f);
-            RaycastHit2D hit = Physics2D.Raycast(probe, Vector2.down, climbOutReach + 0.6f, groundMask);
-            if (hit.collider == null || hit.collider.isTrigger || hit.point.y < waterSurface - 0.05f || hit.distance < 0.05f)
+
+            // Kıyının duvarı: gövdenin hemen önünde (değiyor ya da neredeyse değiyor)
+            RaycastHit2D wall = Physics2D.BoxCast(b.center, new Vector2(0.05f, b.size.y * 0.6f), 0f, Vector2.right * side,
+                b.extents.x + 0.14f, groundMask);
+            if (wall.collider == null || wall.collider.isTrigger || Mathf.Abs(wall.normal.x) < 0.7f)
                 return false;
-            // Kıyının üstünde Gila'ya yer olmalı
-            Vector2 land = new Vector2(hit.point.x + side * 0.15f, hit.point.y);
-            if (Physics2D.OverlapBox(land + new Vector2(0f, box.offset.y + 0.05f), box.size * 0.9f, 0f, groundMask) != null)
+            float faceX = wall.point.x;
+
+            // Köşe: duvarın hemen arkasındaki kıyı yüzeyi
+            Vector2 probe = new Vector2(faceX + side * 0.12f, waterSurface + climbOutReach + 0.1f);
+            RaycastHit2D top = Physics2D.Raycast(probe, Vector2.down, climbOutReach + 0.6f, groundMask);
+            if (top.collider == null || top.collider.isTrigger || top.distance < 0.05f
+                || top.point.y < waterSurface - 0.05f || top.point.y > waterSurface + climbOutReach)
                 return false;
-            climbFrom = body.position;
+            float cornerY = top.point.y;
+
+            // Kıyının üstünde, köşenin hemen ötesinde Gila'ya yer olmalı
+            float bodyToCenter = b.center.x - body.position.x;
+            Vector2 land = new Vector2(faceX + side * (b.extents.x + 0.06f) - bodyToCenter, cornerY);
+            if (Physics2D.OverlapBox(land + new Vector2(bodyToCenter, box.offset.y + 0.05f), box.size * 0.9f, 0f, groundMask) != null)
+                return false;
+
+            climbFrom = new Vector2(faceX - side * (b.extents.x + 0.01f) - bodyToCenter, body.position.y);
             climbTo = land;
+            climbFromStart = body.position;
             climbStart = Time.time;
             FacingDirection = side;
             State = MoveState.ClimbingOut;
@@ -496,12 +514,15 @@ namespace DesertGecko.Player
         void ClimbOut()
         {
             float k = Mathf.Clamp01((Time.time - climbStart) / climbOutTime);
-            // %60: kıyının kenarına kadar kalkar (suyun içinde, kıyının yanında); kalanında kıyının üstüne sürünür
-            float rise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(k / 0.6f));
-            float over = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((k - 0.5f) / 0.5f));
-            Vector2 at = new Vector2(Mathf.Lerp(climbFrom.x, climbTo.x, over), Mathf.Lerp(climbFrom.y, climbTo.y + 0.06f, rise));
+            // 0-15%: duvara yaslanır. 15-55%: duvar dibinde köşe hizasına kalkar (tutunup çekinme kareleri).
+            // 55-80%: köşenin üstünden kıyıya geçer. Kalanı: kıyıda çömelip doğrulur (sadece kareler).
+            float snap = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(k / 0.15f));
+            float rise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((k - 0.15f) / 0.4f));
+            float over = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((k - 0.55f) / 0.25f));
+            float x = Mathf.Lerp(Mathf.Lerp(climbFromStart.x, climbFrom.x, snap), climbTo.x, over);
+            float y = Mathf.Lerp(climbFromStart.y, climbTo.y + 0.04f, rise);
             body.linearVelocity = Vector2.zero;
-            body.MovePosition(at);
+            body.MovePosition(new Vector2(x, y));
             if (k < 1f)
                 return;
             body.position = climbTo + new Vector2(0f, 0.02f);

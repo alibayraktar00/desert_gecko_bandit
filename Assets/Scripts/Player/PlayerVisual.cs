@@ -37,7 +37,10 @@ namespace DesertGecko.Player
         [Tooltip("Halatta kuyruğundan asılı kayma (Gila/asili). Boşsa zirve karesi")]
         [SerializeField] Sprite[] rideFrames;
         [SerializeField] Sprite[] swimFrames;
-        [SerializeField] float swimFps = 10f;
+        [SerializeField] float swimFps = 24f;
+        [Tooltip("Yüzerken görsel bu kadar yukarıda çizilir: gövde suyun üstünde yüzer (yalnız şapka görünmesin). " +
+                 "Çarpışma kutusu suda kalır; çıkarken yavaşça sıfırlanır.")]
+        [SerializeField] float swimLift = 0.3f;
         [Tooltip("Sudan kıyıya tırmanış: bir kez, çıkışın ilerleyişine göre oynar")]
         [SerializeField] Sprite[] climbOutFrames;
         [SerializeField] float rideFps = 10f;
@@ -121,10 +124,22 @@ namespace DesertGecko.Player
         void Stretch() => squash = jumpStretch;
         void Squash() => squash = landSquash;
 
+        float lift;
+
         void LateUpdate()
         {
             squash = Vector2.Lerp(squash, Vector2.one, squashRecovery * Time.deltaTime);
             transform.localScale = new Vector3(squash.x * controller.FacingDirection, squash.y, 1f);
+            // Suda gövde yüzeye çıkar; kıyıya tırmanırken ve sudan zıplayınca yavaşça yerine iner
+            float liftTarget = controller.State == PlayerController.MoveState.Swimming ? swimLift : 0f;
+            float liftSpeed = controller.State == PlayerController.MoveState.ClimbingOut ? 0.8f : 2f;
+            float nextLift = Mathf.MoveTowards(lift, liftTarget, liftSpeed * Time.deltaTime);
+            if (!Mathf.Approximately(nextLift, lift))
+            {
+                Vector3 lp = transform.localPosition;
+                transform.localPosition = new Vector3(lp.x, lp.y - lift + nextLift, lp.z);
+            }
+            lift = nextLift;
 
             if (poseOverride != null)
             {

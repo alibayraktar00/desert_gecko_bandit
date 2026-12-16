@@ -28,6 +28,40 @@ namespace DesertGecko.EditorTools
             Debug.Log("[DesertGecko] Ekran görüntüsü: " + path);
         }
 
+        /// <summary>
+        /// Köprüden (call SceneCapture.CaptureFromFile): Temp/EditorBridge/cekim.txt'deki her satır "x y boy yol"
+        /// için açık sahnenin o noktasından ekran görüntüsü alır (boy: kameranın orthographicSize'ı).
+        /// </summary>
+        public static string CaptureFromFile()
+        {
+            Camera cam = Camera.main;
+            float savedSize = cam.orthographicSize;
+            int count = 0;
+            foreach (string line in File.ReadAllLines("Temp/EditorBridge/cekim.txt"))
+            {
+                string[] p = line.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
+                if (p.Length < 4)
+                    continue;
+                var inv = System.Globalization.CultureInfo.InvariantCulture;
+                cam.orthographicSize = float.Parse(p[2], inv);
+                // 5. sütun "gizli": sahte kayalar (SecretWall) içerideymiş gibi saydam çekilir
+                var faded = new System.Collections.Generic.List<(SpriteRenderer, Color)>();
+                if (p.Length > 4 && p[4] == "gizli")
+                    foreach (var wall in Object.FindObjectsByType<DesertGecko.Environment.SecretWall>())
+                        foreach (SpriteRenderer sr in wall.GetComponentsInChildren<SpriteRenderer>())
+                        {
+                            faded.Add((sr, sr.color));
+                            sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, 0.12f);
+                        }
+                Capture(p[3], new Vector3(float.Parse(p[0], inv), float.Parse(p[1], inv), cam.transform.position.z));
+                foreach (var (sr, c) in faded)
+                    sr.color = c;
+                count++;
+            }
+            cam.orthographicSize = savedSize;
+            return count + " görüntü";
+        }
+
         static byte[] Render(Vector3 cameraPosition)
         {
             Camera cam = Camera.main;

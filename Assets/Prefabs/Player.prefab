@@ -249,7 +249,24 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 91c053e8b47d4614d981211220c0ed68, type: 3}
   - {fileID: 21300000, guid: c6d832baaf734a649b774cf42b6f4019, type: 3}
   - {fileID: 21300000, guid: 770a1b36f2dc7c34495c5ef5933e05e0, type: 3}
-  swimFps: 10
+  - {fileID: 21300000, guid: e287387c84f9eb247ac19f10d4eddb46, type: 3}
+  - {fileID: 21300000, guid: 1fb90ccbb1b158444ad079233b8744c4, type: 3}
+  - {fileID: 21300000, guid: dfb56dac2b47adc43b2406fa79c75cb4, type: 3}
+  - {fileID: 21300000, guid: 960e2d06d86132e46bf461319f6f9f58, type: 3}
+  - {fileID: 21300000, guid: 110f462bb2575ef4182c2addec1bd89b, type: 3}
+  - {fileID: 21300000, guid: 7e1b40a5e271c174bbf0f991d1ffdb8e, type: 3}
+  - {fileID: 21300000, guid: 5334f2c78924bb04686612f4e86299fd, type: 3}
+  - {fileID: 21300000, guid: 3d4c792ed98a96c46847b3aea6739421, type: 3}
+  - {fileID: 21300000, guid: b8abe71c8be67a3448c3aeb69a954f68, type: 3}
+  - {fileID: 21300000, guid: b5801e9adf639ce4a9622f7e900b43a8, type: 3}
+  - {fileID: 21300000, guid: 1847d7072a85e3a448ec593e8c4185d3, type: 3}
+  - {fileID: 21300000, guid: c4a89bbfb53e73342a6d0b5aaa879d74, type: 3}
+  - {fileID: 21300000, guid: 7b8f5b0d6bd6d204885227c8a9e0d4a0, type: 3}
+  - {fileID: 21300000, guid: 4e485e95b0ed83149bcff1bd29671164, type: 3}
+  - {fileID: 21300000, guid: c05ee36976a306946a7185c975fe8f1b, type: 3}
+  - {fileID: 21300000, guid: 5762ed5a59d63cd47b849b0f1ab23ca6, type: 3}
+  swimFps: 24
+  swimLift: 0.3
   climbOutFrames:
   - {fileID: 21300000, guid: 234647da9c4ebf54691b15760e4eacdd, type: 3}
   - {fileID: 21300000, guid: cd19f64ee9df8f34fa3f3d4a92dce4eb, type: 3}
@@ -257,6 +274,24 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6facfbca2b102934880cc042a3700b17, type: 3}
   - {fileID: 21300000, guid: db8c798c2d56e2d429ca1cc9107d1321, type: 3}
   - {fileID: 21300000, guid: f948e8afc54439d4f8b96946ce913906, type: 3}
+  - {fileID: 21300000, guid: d3b7678894a9ed4498a64cabe8ef4dbe, type: 3}
+  - {fileID: 21300000, guid: a7cd4cd3a70336e49ad54b17d95379e4, type: 3}
+  - {fileID: 21300000, guid: 9f70df781ad25c44a8e700da9bf80e68, type: 3}
+  - {fileID: 21300000, guid: 0f97be5ec9acecf49833249ca7b09f92, type: 3}
+  - {fileID: 21300000, guid: fa9b13f76f840f0418b8ad4698ba9d1d, type: 3}
+  - {fileID: 21300000, guid: a28538cdd4771c040891229528035579, type: 3}
+  - {fileID: 21300000, guid: df68988fda3aa3944a79d0b460d12f69, type: 3}
+  - {fileID: 21300000, guid: 57063a6c4b4219e448f2cd2956075aa4, type: 3}
+  - {fileID: 21300000, guid: c7b52cd2dbb63644a995035f0715b101, type: 3}
+  - {fileID: 21300000, guid: 8c424d7915baace40938905a44231c32, type: 3}
+  - {fileID: 21300000, guid: 1cf2f0b0ce5fa814b8f401d877da4d9e, type: 3}
+  - {fileID: 21300000, guid: 186699e43829b0e43b8f05a209beaf2c, type: 3}
+  - {fileID: 21300000, guid: eee3861bf76f4c341aa8c3a7da4ce4d9, type: 3}
+  - {fileID: 21300000, guid: 6e85c06edee0efd4db96311842dc4f24, type: 3}
+  - {fileID: 21300000, guid: b960ae8fc2d8e3c4899b8ea85fd5c59f, type: 3}
+  - {fileID: 21300000, guid: 388cc543953806045837d17a950e0169, type: 3}
+  - {fileID: 21300000, guid: e0e22881f51c93f45a0bfb41c0afa91b, type: 3}
+  - {fileID: 21300000, guid: a0df88cbc114218449645667b4382a2e, type: 3}
   rideFps: 10
   apexVelocityRange: 2.5
   tailVariants:
@@ -717,7 +752,7 @@ MonoBehaviour:
   swimDrag: 12
   surfaceDepth: 0.08
   climbOutReach: 1.3
-  climbOutTime: 0.5
+  climbOutTime: 1.1
   wallClimbSpeed: 2.5
   minClingHeight: 1.1
   wallSlideSpeed: 0

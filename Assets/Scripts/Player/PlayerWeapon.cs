@@ -113,7 +113,7 @@ namespace DesertGecko.Player
             var back = new GameObject("BeldekiSilah");
             back.transform.SetParent(visualRoot, false);
             back.transform.localPosition = HolsterOffset;
-            back.transform.localEulerAngles = new Vector3(0f, 0f, 8f);
+            back.transform.localEulerAngles = new Vector3(0f, 0f, -4f); // gövdeyle aynı doğrultuda, namlu geriye
             back.transform.localScale = Vector3.one * 0.7f;
             holster = back.AddComponent<SpriteRenderer>();
             holster.sortingLayerID = overlay.sortingLayerID;
@@ -122,8 +122,8 @@ namespace DesertGecko.Player
             holster.enabled = false;
         }
 
-        // Yüzme karelerinde sırtın üstü (görselin yerel birimi, sağa bakarken)
-        static readonly Vector3 HolsterOffset = new Vector3(-0.1f, 0.62f, 0f);
+        // Yüzme karelerinde bel (kalça) hizası (görselin yerel birimi, sağa bakarken): silah gövdeye takılı durur
+        static readonly Vector3 HolsterOffset = new Vector3(-0.16f, 0.25f, 0f);
 
         void Update()
         {

@@ -226,8 +226,23 @@ namespace DesertGecko.Player
                 StartCoroutine(MagnetRoutine(magnet));
                 return true;
             }
+            bool enemyAhead = EnemyInTongueReach(mouth, aim);
+            // Yanındaki Akbaba Mührü yarısı: odadaki düşmanlar ölmüşse dille alınır (ara sahne), yoksa uyarır
+            SealHalf seal = enemyAhead ? null : SealHalf.FindNear(mouth);
+            if (seal != null && !WallBetween(mouth, seal.Center))
+            {
+                if (seal.GuardsDown)
+                {
+                    readyAt = Time.time + cooldown;
+                    Attacked?.Invoke();
+                    seal.BeginTongueScene(health, this);
+                    return true;
+                }
+                if (!seal.GuardsDown)
+                    seal.NoteGuards();
+            }
             // Dilin önünde düşman yoksa yerdeki silaha uzanır: uzaktaki silahı almak için.
-            WeaponPickup pickup = EnemyInTongueReach(mouth, aim) ? null : FindPickupTarget(mouth, aim);
+            WeaponPickup pickup = enemyAhead ? null : FindPickupTarget(mouth, aim);
             StartCoroutine(pickup != null ? PullRoutine(pickup) : AttackRoutine(aim));
             return true;
         }
