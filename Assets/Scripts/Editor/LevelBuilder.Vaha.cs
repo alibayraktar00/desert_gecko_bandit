@@ -123,22 +123,28 @@ namespace DesertGecko.EditorTools
             // içinden sola tünel, meydanın üstünde aşağı ağız (x 66.2..68.2); kapağın sağına düşülür. Tünelin tavanı
             // doğrudan yıkıntının taş döşemesinin altı (arada toprak şerit yok: içeriden toprak görünmesin)
             const float tunnelY0 = 21.8f, tunnelY1 = ruinFloor - 0.95f, exitX0 = 66.2f, exitX1 = 68.2f, wellX0 = 95f, wellX1 = 97.5f;
-            p.RockMass(61f, exitX0, slabBottom, tunnelY1);
+            // Ağzın solu da oda (içeriden toprak görünmesin): yalnız uçtaki taş kenarın arkası kaya
+            const float tunnelX0 = 61.75f;
+            p.RockMass(61f, 61.6f, slabBottom, tunnelY1);
+            p.RockMass(61.6f, exitX0, slabBottom, tunnelY0);
             p.RockMass(exitX1, 90f, slabBottom, tunnelY0);
             // Tünelin ve kuyunun içi tapınak taşı (toprak değil): dışarıdan gizli toprak örter, girince taş duvar görünür
-            p.DarkBack(exitX0, wellX1, tunnelY0, tunnelY1);
+            p.DarkBack(61.5f, wellX1, tunnelY0, tunnelY1);
             p.DarkBack(exitX0, exitX1, slabBottom, tunnelY0);
             p.DarkBack(wellX0, wellX1, tunnelY1, shrineFloorY);
-            p.ShrineWall(exitX0, wellX1, tunnelY0, tunnelY1);
+            p.ShrineWall(61.5f, wellX1, tunnelY0, tunnelY1);
             p.ShrineWall(wellX0, wellX1, tunnelY1, shrineFloorY);
             // Tünelin içi ve örtüsü düz toprak: saçak ve katmanlı alt yüz yok (sert zemin gibi duruyordu)
             p.NoFringe.Add(W(exitX0, 130f, tunnelY1 - 0.1f, tunnelY1 + 0.5f));
             p.NoFringe.Add(W(97f, 130f, tunnelY0 - 0.1f, tunnelY0 + 0.6f));
-            p.SoilSecret(exitX0, wellX1, tunnelY0, tunnelY1);   // dışarıdan düz toprak, Gila girince saydamlaşır (kuyunun altı dahil)
+            p.StoneSides.Add(W(tunnelX0 - 0.5f, tunnelX0 + 0.5f, slabBottom, ruinFloor)); // sol ucu taş kenara yaslanır: kayanın yan yüzü çizilmesin
+            p.SoilSecret(tunnelX0, wellX1, tunnelY0, tunnelY1);   // dışarıdan düz toprak, Gila girince saydamlaşır (kuyunun altı dahil)
             // Tünelin tabanı: taş döşeme ve zemin katmanında yürünen yüzey (kayalar Default katmanında: Gila üstlerinde
             // havada sayılıp yürüyemiyordu).
             p.StoneFloor(exitX1, wellX1, tunnelY0, rim: false);
             p.WalkFloor(exitX1, wellX1, tunnelY0);
+            p.StoneFloor(61.5f, exitX0, tunnelY0, rim: false);
+            p.WalkFloor(61f, exitX0, tunnelY0);
             p.Slab(61f, 93.3f, ruinFloor, ruinFloor - tunnelY1, fringe: false, surface: false); // taş döşemenin arkası; altı tünelin tavanı
             // Ev mantığı: tavan kayası toprak, revakın tavanı onun altına oturan taş kuşak (hiyeroglifli şerit)
             // Tek parça: tünelin ağzı başta hiç görünmez. Üst kenarındaki toprak geçişi tünelin tabanına binmesin
@@ -150,6 +156,7 @@ namespace DesertGecko.EditorTools
             p.StoneFloor(60.5f, 93.9f, ruinFloor, rimFrom: 62.2f, rimTo: exitX0);
             p.StoneSides.Add(new Rect(p.OriginX + 60.5f, slabBottom - 0.1f, 1f, ruinFloor - slabBottom + 0.2f)); // dünya x
             p.StoneEdge(60.5f, slabBottom + 1.2f, ruinFloor - 0.3f);
+            p.HideSoilRims(W(61f, exitX0 + 0.1f, slabBottom, ruinFloor)); // tünelin solundaki toprak geçişleri: girince toprakla birlikte kaybolur
             SealGate gate = p.SealGateAt(80f, top, -1f, slabBottom);
             // Kapı bölgesi baştan sona tapınak girişi: tavanın altı revak, kapının arkası salon, iniş tuğla temel
             p.TemplePorch(70f, 84f, 90f, top, 3f, slabBottom); // kapağın sağından başlar
@@ -1199,6 +1206,27 @@ namespace DesertGecko.EditorTools
                 go.transform.SetParent(geometry);
                 go.transform.position = new Vector3((x0 + x1) / 2f + OriginX, top - thickness / 2f, 0f);
                 go.AddComponent<BoxCollider2D>().size = new Vector2(x1 - x0, thickness);
+            }
+
+            /// <summary>
+            /// Bölgedeki (dünya x) taş-toprak geçişlerini son gizli toprağa bağlar: dışarıdan aynı görünürler, Gila içeri
+            /// girince toprakla birlikte saydamlaşırlar.
+            /// </summary>
+            public void HideSoilRims(Rect area)
+            {
+                Transform rock = secretRocks[secretRocks.Count - 1].rock;
+                Sprite rim = LayerArt(RimArt), side = TestSceneBuilder.Prop("misir_toprak_dikey");
+                foreach (SpriteRenderer sr in decor.GetComponentsInChildren<SpriteRenderer>()
+                    .Concat(geometry.GetComponentsInChildren<SpriteRenderer>()).ToList())
+                {
+                    if (sr.sprite == null || (sr.sprite != rim && sr.sprite != side))
+                        continue;
+                    Bounds b = sr.bounds;
+                    if (!area.Contains((Vector2)b.center) || b.min.x < area.xMin || b.max.x > area.xMax)
+                        continue;
+                    sr.transform.SetParent(rock, true);
+                    sr.sortingOrder = SecretOrder + 1;
+                }
             }
 
             /// <summary>Gizli toprak (SecretRock) saçaksız ve alt yüzsüz: yalnız düz toprak ve çatlaklar.</summary>

@@ -131,16 +131,17 @@ namespace DesertGecko.Tests
         }
 
         [UnityTest]
-        public IEnumerator Ucurum_CaniAzaltir_VeCheckpointeDondurur()
+        public IEnumerator Ucurum_Oldurur_VeCheckpointteTamCanlaDogurur()
         {
             Ground(-10f, 10f);
             PlayerHealth health = Player(new Vector2(0f, 0.05f));
             yield return null;
 
             health.SetCheckpoint(new Vector2(-4f, 0.1f));
-            health.FallIntoPit(2);
-            Assert.IsTrue(health.IsAlive);
-            Assert.AreEqual(4, health.CurrentHealth);
+            health.Kill();
+            Assert.IsFalse(health.IsAlive);
+            yield return new WaitForSeconds(1.2f);
+            Assert.AreEqual(health.MaxHealth, health.CurrentHealth);
             Assert.That(health.transform.position.x, Is.EqualTo(-4f).Within(0.01f));
         }
 

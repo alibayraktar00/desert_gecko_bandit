@@ -151,6 +151,7 @@ namespace DesertGecko.Environment
             CinematicOverlay.Bars(false, 0.5f);
             ShowGhost();
             pc.MovementLocked = false;
+            player.EndShield();
             busy = false;
         }
 

@@ -13,7 +13,6 @@ namespace DesertGecko.DevTools
         [SerializeField] PlayerController player;
         [SerializeField] CameraFollow cameraFollow;
         [SerializeField] float killY = -12f;
-        [SerializeField] int pitDamage = 2;
         [SerializeField] bool showHelp = true;
 
         PlayerHealth health;
@@ -44,10 +43,7 @@ namespace DesertGecko.DevTools
 
             if (health != null)
             {
-                bool wasAlive = health.IsAlive;
-                health.FallIntoPit(pitDamage);
-                if (wasAlive && health.IsAlive)
-                    SnapCamera();
+                health.Kill();
             }
             else
             {

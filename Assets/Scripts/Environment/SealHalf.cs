@@ -360,6 +360,7 @@ namespace DesertGecko.Environment
             CinematicOverlay.Bars(false, 0.45f);
             pc.Frozen = false;
             pc.MovementLocked = false;
+            by.EndShield();
             holder = by.transform;
             transform.rotation = Quaternion.identity;
             phase = Phase.ToHud;

@@ -18,7 +18,6 @@ namespace DesertGecko.Levels
         [SerializeField] LevelCompleteUI completeUI;
         [Tooltip("Oyuncu bu yüksekliğin altına düşerse uçuruma düşmüş sayılır")]
         [SerializeField] float killY = -14f;
-        [SerializeField] int pitDamage = 2;
 
         public static LevelManager Current { get; private set; }
 
@@ -74,16 +73,13 @@ namespace DesertGecko.Levels
                 PlayerFell();
         }
 
-        /// <summary>Oyuncu uçuruma düştü: can yakar, ölmediyse son checkpoint'e döner.</summary>
+        /// <summary>Oyuncu uçuruma düştü: bütün canı gider, son checkpoint'te tam canla yeniden doğar (kamerayı Respawned getirir).</summary>
         public void PlayerFell()
         {
             if (IsComplete || player == null || health == null)
                 return;
 
-            bool wasAlive = health.IsAlive;
-            health.FallIntoPit(pitDamage);
-            if (wasAlive && health.IsAlive)
-                SnapCamera();
+            health.Kill();
         }
 
         /// <summary>Bitiş noktasına ulaşıldı: oyuncuyu durdur, kaydet, level sonu ekranını göster.</summary>

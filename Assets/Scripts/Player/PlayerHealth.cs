@@ -38,7 +38,7 @@ namespace DesertGecko.Player
         public int MaxHealth => maxHealth;
         public int CurrentHealth { get; private set; }
         public bool IsAlive => CurrentHealth > 0;
-        public bool IsInvincible => Time.time < invincibleUntil;
+        public bool IsInvincible => Time.time < Mathf.Max(invincibleUntil, shieldUntil);
         public Vector2 CheckpointPosition { get; private set; }
 
         public event Action<int> Damaged;
@@ -46,7 +46,7 @@ namespace DesertGecko.Player
         public event Action Died;
         public event Action Respawned;
 
-        /// <summary>Oyuncu checkpoint'e döndü (ölüm ya da uçurum). Yükselen çamur, fırtına gibi kovalayanlar kendini sıfırlar.</summary>
+        /// <summary>Oyuncu ölüp checkpoint'e döndü. Yükselen çamur, fırtına gibi kovalayanlar kendini sıfırlar.</summary>
         public event Action ReturnedToCheckpoint;
 
         /// <summary>Oyuncu öldükten sonra yeniden doğunca. Düşmanlar buna bakıp kendini sıfırlar.</summary>
@@ -57,6 +57,7 @@ namespace DesertGecko.Player
 
         PlayerController controller;
         float invincibleUntil;
+        float shieldUntil; // ara sahne koruması: yanıp sönmeyi uzatmasın diye ayrı tutulur
         Coroutine blinkRoutine;
         Collider2D bodyCollider;
         bool separationPending; // hasar başına bir itme: düşmanın içinde durarak hasardan kaçılmasın
@@ -133,21 +134,7 @@ namespace DesertGecko.Player
             separationPending = bodyCollider != null;
         }
 
-        /// <summary>Uçuruma düşünce: hasar al, ölmediysen son checkpoint'e dön.</summary>
-        public void FallIntoPit(int damage)
-        {
-            if (!IsAlive)
-                return;
-
-            if (damage > 0 && LoseHealth(damage))
-                return;
-
-            controller.Teleport(CheckpointPosition);
-            StartInvincibility(invincibleDuration);
-            ReturnedToCheckpoint?.Invoke();
-        }
-
-        /// <summary>Dikenli sarmaşık, lav gibi öldürücü tehlikeler: dokunulmazlığa bakmadan bütün can gider.</summary>
+        /// <summary>Uçurum, dikenli sarmaşık, lav gibi öldürücü tehlikeler: dokunulmazlığa bakmadan bütün can gider.</summary>
         public void Kill()
         {
             if (IsAlive)
@@ -208,7 +195,15 @@ namespace DesertGecko.Player
         }
 
         /// <summary>Ara sahne: Gila bu süre boyunca hasar almaz (yanıp sönmeden).</summary>
-        public void Shield(float seconds) => invincibleUntil = Mathf.Max(invincibleUntil, Time.time + seconds);
+        public void Shield(float seconds)
+        {
+            shieldUntil = Mathf.Max(shieldUntil, Time.time + seconds);
+            invincibleUntil = Mathf.Min(invincibleUntil, Time.time); // sahnede yanıp sönme kalmasın
+            StopBlink();
+        }
+
+        /// <summary>Ara sahne bitti: koruma kısa bir paydan sonra kalkar.</summary>
+        public void EndShield(float grace = 0.75f) => shieldUntil = Mathf.Min(shieldUntil, Time.time + grace);
 
         void StartInvincibility(float duration)
         {
@@ -228,7 +223,7 @@ namespace DesertGecko.Player
 
         IEnumerator BlinkRoutine()
         {
-            while (IsInvincible && IsAlive)
+            while (Time.time < invincibleUntil && IsAlive)
             {
                 if (blinkRenderer != null)
                     blinkRenderer.enabled = !blinkRenderer.enabled;

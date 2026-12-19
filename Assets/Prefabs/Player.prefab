@@ -266,7 +266,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c05ee36976a306946a7185c975fe8f1b, type: 3}
   - {fileID: 21300000, guid: 5762ed5a59d63cd47b849b0f1ab23ca6, type: 3}
   swimFps: 24
-  swimLift: 0.3
+  swimLift: 0.15
+  swimTilt: 18
+  swimSway: 2.5
   climbOutFrames:
   - {fileID: 21300000, guid: 234647da9c4ebf54691b15760e4eacdd, type: 3}
   - {fileID: 21300000, guid: cd19f64ee9df8f34fa3f3d4a92dce4eb, type: 3}

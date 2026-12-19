@@ -47,6 +47,8 @@ def process(src, parts):
         sprites.append(downscale(img[y0:y1, x0:x1], fg[y0:y1, x0:x1], width, height))
     pal = palette_of(sprites, 20)  # ortak palet: hepsi aynı taştan görünsün
     for (name, _), sprite in zip(parts, sprites):
+        if name.startswith("akb_donen_sutun"):
+            continue  # artık tools/donen_sutun_tur_yap.py çiziyor
         out = snap(sprite, pal)
         Image.fromarray(out.astype(np.uint8), "RGBA").save(OUT / f"{name}.png")
         print(f"{name}: {out.shape[1]}x{out.shape[0]}, yüzey {surface_depth(out)} px")

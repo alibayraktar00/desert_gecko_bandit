@@ -365,7 +365,7 @@ MonoBehaviour:
   dashCooldown: 2.2
   cornerRoom: 1.8
   vaultLift: 1.9
-  maxDrop: 6
+  glideMaxDrop: 6
   wavePrefab: {fileID: 5958670797776285335, guid: 4a55e0e20e1816c429f81fb4738cb7e6, type: 3}
   burstWindup: 0.4
   ringsMin: 3

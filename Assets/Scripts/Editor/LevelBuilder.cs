@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DesertGecko.Core;
@@ -392,8 +392,8 @@ namespace DesertGecko.EditorTools
             Dekor_AkbabaGolgesi(p);
 
             p.ShotPoints.AddRange(new[] { new Vector2(138f, 8f), new Vector2(156f, 3f), new Vector2(VahaX + 10f, 11f), new Vector2(VahaX + 64f, 10f), new Vector2(VahaX + 66f, 23f), new Vector2(VahaX + 78f, 32f), new Vector2(VahaX + 92f, 34f), new Vector2(VahaX + 111f, 31f), new Vector2(VahaX + 64f, 29f), new Vector2(VahaX + 90f, 40f), new Vector2(VahaX + 80f, 23f), new Vector2(VahaX + 67f, 19f), new Vector2(VahaX + 96f, 26f), new Vector2(VahaX + 111f, 37f), new Vector2(VahaX + 75f, 36f), new Vector2(VahaX + 30f, 9f), new Vector2(VahaX + 40f, 1f), new Vector2(VahaX + 13f, 3.5f),
-                new Vector2(VahaX + 76f, 17f), new Vector2(VahaX + 75f, 31f), new Vector2(VahaX + 62f, 16f), new Vector2(403f, 11f), new Vector2(370f, 8f), new Vector2(491f, 25f),
-                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(503f, 25f), new Vector2(AkbabaX + 90f, 22f), new Vector2(AkbabaX + 124f, 25f) });
+                new Vector2(VahaX + 76f, 17f), new Vector2(VahaX + 75f, 31f), new Vector2(VahaX + 62f, 16f), new Vector2(403f, 11f), new Vector2(370f, 8f), new Vector2(491f, 28f),
+                new Vector2(22f, 3f), new Vector2(34f, 4f), new Vector2(62f, 9f), new Vector2(82f, 14f), new Vector2(205f, 4f), new Vector2(503f, 28f), new Vector2(AkbabaX + 90f, 24f), new Vector2(AkbabaX + 124f, 28f) });
         }
 
         // İlk Adımlar: her mekaniği tabelayla tek tek öğreten eğitim bölümü.
@@ -571,42 +571,43 @@ namespace DesertGecko.EditorTools
             // baca gibi yukarı. Yüzüne yapışınca sütun yarım tur döner, Gila'yı öbür yüzüne taşır; karşı sıraya
             // duvar zıplamasıyla geçilir. Sıralar arası 4-4.5 birim. Aşağısı uçurum: düşen ölür.
             p.MechanicPassage(83f, 110f); // sütunlar menzil kontrolünün bilmediği bir geçiş
-            p.SpinColumn(87.5f, 13.5f, "akb_donen_sutun_kisa");   // ilk sütun: düzlükten zıplanır
-            p.SpinColumn(93f, 17f, "akb_donen_sutun_kisa");       // karşı sıra
-            p.SpinColumn(87.5f, 20.5f, "akb_donen_sutun_kisa");
-            p.SpinColumn(84f, 23.5f, "akb_donen_sutun_orta");     // sol yandaki
-            p.SpinColumn(88f, 27f, "akb_donen_sutun_orta");
-            p.SpinColumn(93f, 28.5f, "akb_donen_sutun_kisa");
-            p.SpinColumn(98.5f, 29f, "akb_donen_sutun");          // son sütun: buradan süzülünür
-            p.CrystalArc(83.5f, 11f, 86.5f, 13.5f, 3);
-            p.Crystal(90.2f, 16.5f);
-            p.Crystal(90.2f, 19.5f);
-            p.Crystal(85.8f, 22.5f);
-            p.Crystal(90.5f, 28f);
-            p.Crystal(95.7f, 29.8f);
+            // Biri dışında hepsi uzun davul (3.8 birim): üst üste gelenlerin arasında ~0.8 birim boşluk kalır.
+            p.SpinColumn(87.5f, 14f);       // ilk sütun: düzlükten zıplanır
+            p.SpinColumn(92.7f, 18.5f);     // karşı sıra
+            p.SpinColumn(87.5f, 23f);
+            p.SpinColumn(84f, 26.8f);       // sol yandaki
+            p.SpinColumn(88f, 30.8f, "akb_donen_sutun_kisa"); // tek kısa olan
+            p.SpinColumn(92.7f, 32f);
+            p.SpinColumn(98f, 32.5f);       // son sütun: buradan süzülünür
+            p.CrystalArc(83.5f, 11f, 86.3f, 13.8f, 3);
+            p.Crystal(90.1f, 17.5f);
+            p.Crystal(90.1f, 21.5f);
+            p.Crystal(85.7f, 25.4f);
+            p.Crystal(90.3f, 31.8f);
+            p.Crystal(95.4f, 33.4f);
 
             // Tepesi dikenli kaya kulesi: son sütunun altında, üstünden süzülerek geçilir.
-            p.Ground(96.5f, 102.5f, 23.5f, climbable: false);
-            p.ThornTop(96.5f, 102.5f, 23.5f);
-            p.CrystalArc(100.5f, 31.5f, 109.5f, 23f, 6);
+            p.Ground(96.5f, 102.5f, 27f, climbable: false);
+            p.ThornTop(96.5f, 102.5f, 27f);
+            p.CrystalArc(100.5f, 35f, 109.5f, 26.5f, 6);
 
             // Çimenli iniş yeri: nefes alma, checkpoint.
-            p.Ground(110f, 116.5f, 21.5f, climbable: false);
-            p.Checkpoint(111.5f, 21.5f);
-            p.Sign(113.5f, 21.5f, "Kemikli kuleye tutunulmaz:\nüstüne in");
-            p.Bug(115.8f, 22.8f);
+            p.Ground(110f, 116.5f, 25f, climbable: false);
+            p.Checkpoint(111.5f, 25f);
+            p.Sign(113.5f, 25f, "Kemikli kuleye tutunulmaz:\nüstüne in");
+            p.Bug(115.8f, 26.3f);
 
             // --- Uçan sütunlar (sayfa 6): yüzlerine yapışılır; aradaki kemikli kuleye tutunulmaz, üstüne inilir.
             p.MechanicPassage(116.5f, 126f); // uçan sütuna yapışarak çıkılır
-            p.FloatingColumn(120.5f, 27f, "akb_ucan_sutun_uzun");
-            p.Crystal(120.5f, 28f);
-            p.Ground(126f, 128.5f, 21.3f, climbable: false);       // tutunmak yok
-            p.Deco("akb_heykel_kucuk", 127.2f, 21.3f);
-            p.FloatingColumn(133f, 25.2f, "akb_ucan_sutun_uzun");
-            p.Crystal(133f, 26.2f);
+            p.FloatingColumn(120.5f, 30.5f, "akb_ucan_sutun_uzun", crumbles: true); // dokununca dökülür: oyalanma
+            p.Crystal(120.5f, 31.5f);
+            p.Ground(126f, 128.5f, 24.8f, climbable: false);       // tutunmak yok
+            p.Deco("akb_heykel_kucuk", 127.2f, 24.8f);
+            p.FloatingColumn(133f, 28.7f, "akb_ucan_sutun_uzun", crumbles: true);
+            p.Crystal(133f, 29.7f);
 
             // Son düzlük ve akrep sürüsü: yüzüne tutunulmaz.
-            const float finalY = 22.5f;
+            const float finalY = 26f;
             p.Ground(138f, 170f, finalY, climbable: false);
             p.Checkpoint(141f, finalY);
             p.Plant("kaktus_17", 144f, finalY);
@@ -620,7 +621,7 @@ namespace DesertGecko.EditorTools
 
             // Botun izlediği yol; test bu noktaları sırayla gezer.
             p.Route(58f, floor1 + 2.5f, 54.5f, floor2, 38.5f, floor2 + 2.5f, 41.5f, floor3, 66f, floor3, 75f, 9f,
-                111.5f, 21.5f, 120.5f, 27f, 127.2f, 21.3f, 133f, 25.2f, 166f, finalY);
+                111.5f, 25f, 120.5f, 30.5f, 127.2f, 24.8f, 133f, 28.7f, 166f, finalY);
         }
 
         // Level 2: Terk Edilmiş Maden. Orta zorluk. Her bölümün kendine ait bir fikri var, tekrar eden geçiş yok:
@@ -1821,8 +1822,8 @@ namespace DesertGecko.EditorTools
 
         static void Dekor_AkbabaGolgesi(LevelPainter p)
         {
-            p.Deco("yuz_cadir", 151.5f, 22.5f);
-            p.Deco("yuz_aranan_kavanoz", 162.5f, 22.5f);
+            p.Deco("yuz_cadir", 151.5f, 26f);
+            p.Deco("yuz_aranan_kavanoz", 162.5f, 26f);
         }
 
         // =====================================================================
@@ -3563,7 +3564,7 @@ namespace DesertGecko.EditorTools
             /// Havada asılı kaya sütunu: üstünde durulur, climbable ise yüzüne yapışılır. Sivri dibi çarpışmaz.
             /// top: yürünen yüzey.
             /// </summary>
-            public void FloatingColumn(float centerX, float top, string sprite, bool climbable = true)
+            public void FloatingColumn(float centerX, float top, string sprite, bool climbable = true, bool crumbles = false)
             {
                 float wx = centerX + OriginX;
                 Sprite art = TestSceneBuilder.Prop(sprite);
@@ -3592,6 +3593,8 @@ namespace DesertGecko.EditorTools
                 {
                     go.AddComponent<NoClimbSurface>();
                 }
+                if (crumbles)
+                    go.AddComponent<CrumblingColumn>(); // dokunulunca alttan yukarı dökülür, sonra yerine gelir
                 platforms.Add((wx - size.x / 2f, wx + size.x / 2f, top));
             }
 
@@ -4934,7 +4937,7 @@ namespace DesertGecko.EditorTools
                 return sr.gameObject;
             }
 
-            /// <summary>Görünmez düşüş bölgesi: top'un altına düşen uçuruma düşmüş sayılır (can yakar, checkpoint'e döner).
+            /// <summary>Görünmez düşüş bölgesi: top'un altına düşen uçuruma düşmüş sayılır (ölür, checkpoint'te doğar).
             /// Uçurum karanlığı çizilmez: arka plan görünür kalır.</summary>
             public void FallZone(float xMin, float xMax, float top) =>
                 PitKillZone(xMin + OriginX, xMax + OriginX, top + 4.5f);

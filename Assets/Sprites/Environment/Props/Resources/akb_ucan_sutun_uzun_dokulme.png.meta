@@ -1,0 +1,5232 @@
+fileFormatVersion: 2
+guid: 9d3248edd1094bc42a61591736c97d34
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5920331378627282046
+    second: akb_ucan_sutun_uzun_dokulme_0
+  - first:
+      213: -110261744494040966
+    second: akb_ucan_sutun_uzun_dokulme_1
+  - first:
+      213: 6833874027685554645
+    second: akb_ucan_sutun_uzun_dokulme_2
+  - first:
+      213: 9087335060146941765
+    second: akb_ucan_sutun_uzun_dokulme_3
+  - first:
+      213: -4116301761217147225
+    second: akb_ucan_sutun_uzun_dokulme_4
+  - first:
+      213: -3467993360927108066
+    second: akb_ucan_sutun_uzun_dokulme_5
+  - first:
+      213: 9104610287924541640
+    second: akb_ucan_sutun_uzun_dokulme_6
+  - first:
+      213: -3753832741810954498
+    second: akb_ucan_sutun_uzun_dokulme_7
+  - first:
+      213: 934894520869854023
+    second: akb_ucan_sutun_uzun_dokulme_8
+  - first:
+      213: -6862770393680447688
+    second: akb_ucan_sutun_uzun_dokulme_9
+  - first:
+      213: 5491591577795253014
+    second: akb_ucan_sutun_uzun_dokulme_10
+  - first:
+      213: 762329717403685845
+    second: akb_ucan_sutun_uzun_dokulme_11
+  - first:
+      213: 2439782336456124145
+    second: akb_ucan_sutun_uzun_dokulme_12
+  - first:
+      213: -5300116244701701119
+    second: akb_ucan_sutun_uzun_dokulme_13
+  - first:
+      213: -4062312184620783046
+    second: akb_ucan_sutun_uzun_dokulme_14
+  - first:
+      213: -3613773795813500437
+    second: akb_ucan_sutun_uzun_dokulme_15
+  - first:
+      213: -8161931008610455590
+    second: akb_ucan_sutun_uzun_dokulme_16
+  - first:
+      213: 3411445891269738357
+    second: akb_ucan_sutun_uzun_dokulme_17
+  - first:
+      213: -8268690373866720744
+    second: akb_ucan_sutun_uzun_dokulme_18
+  - first:
+      213: -1921573602068518861
+    second: akb_ucan_sutun_uzun_dokulme_19
+  - first:
+      213: 658569869860302345
+    second: akb_ucan_sutun_uzun_dokulme_20
+  - first:
+      213: 4832339896119379675
+    second: akb_ucan_sutun_uzun_dokulme_21
+  - first:
+      213: -1334856212619721744
+    second: akb_ucan_sutun_uzun_dokulme_22
+  - first:
+      213: -7285036762882988567
+    second: akb_ucan_sutun_uzun_dokulme_23
+  - first:
+      213: 367065057105898974
+    second: akb_ucan_sutun_uzun_dokulme_24
+  - first:
+      213: -7345691769014891502
+    second: akb_ucan_sutun_uzun_dokulme_25
+  - first:
+      213: 2250630332509913762
+    second: akb_ucan_sutun_uzun_dokulme_26
+  - first:
+      213: -805695213757475380
+    second: akb_ucan_sutun_uzun_dokulme_27
+  - first:
+      213: -7328276735559746038
+    second: akb_ucan_sutun_uzun_dokulme_28
+  - first:
+      213: -4802345965963486492
+    second: akb_ucan_sutun_uzun_dokulme_29
+  - first:
+      213: 153950371762740928
+    second: akb_ucan_sutun_uzun_dokulme_30
+  - first:
+      213: 2375173153322890656
+    second: akb_ucan_sutun_uzun_dokulme_31
+  - first:
+      213: -1625963072714218965
+    second: akb_ucan_sutun_uzun_dokulme_32
+  - first:
+      213: 6465408776016827823
+    second: akb_ucan_sutun_uzun_dokulme_33
+  - first:
+      213: -515806456170429134
+    second: akb_ucan_sutun_uzun_dokulme_34
+  - first:
+      213: 7310512818485612472
+    second: akb_ucan_sutun_uzun_dokulme_35
+  - first:
+      213: -2019985426444069286
+    second: akb_ucan_sutun_uzun_dokulme_36
+  - first:
+      213: 4277121419305087387
+    second: akb_ucan_sutun_uzun_dokulme_37
+  - first:
+      213: -7636741951225031179
+    second: akb_ucan_sutun_uzun_dokulme_38
+  - first:
+      213: 7300353580129101514
+    second: akb_ucan_sutun_uzun_dokulme_39
+  - first:
+      213: -8809480585392143108
+    second: akb_ucan_sutun_uzun_dokulme_40
+  - first:
+      213: 4003174703116525104
+    second: akb_ucan_sutun_uzun_dokulme_41
+  - first:
+      213: 2365524576167964203
+    second: akb_ucan_sutun_uzun_dokulme_42
+  - first:
+      213: -4816391041597671397
+    second: akb_ucan_sutun_uzun_dokulme_43
+  - first:
+      213: -3114592833049020202
+    second: akb_ucan_sutun_uzun_dokulme_44
+  - first:
+      213: -4116531540630708977
+    second: akb_ucan_sutun_uzun_dokulme_45
+  - first:
+      213: 3147461339881593181
+    second: akb_ucan_sutun_uzun_dokulme_46
+  - first:
+      213: -4574693638324473966
+    second: akb_ucan_sutun_uzun_dokulme_47
+  - first:
+      213: 1113543652939051347
+    second: akb_ucan_sutun_uzun_dokulme_48
+  - first:
+      213: -3821771996973354139
+    second: akb_ucan_sutun_uzun_dokulme_49
+  - first:
+      213: 9078804264664781929
+    second: akb_ucan_sutun_uzun_dokulme_50
+  - first:
+      213: -6432847739759735451
+    second: akb_ucan_sutun_uzun_dokulme_51
+  - first:
+      213: -5032784210026217388
+    second: akb_ucan_sutun_uzun_dokulme_52
+  - first:
+      213: -2115835468736663468
+    second: akb_ucan_sutun_uzun_dokulme_53
+  - first:
+      213: 549462685247891501
+    second: akb_ucan_sutun_uzun_dokulme_54
+  - first:
+      213: 822120675560580918
+    second: akb_ucan_sutun_uzun_dokulme_55
+  - first:
+      213: -5954022009150324977
+    second: akb_ucan_sutun_uzun_dokulme_56
+  - first:
+      213: 2505505756771652345
+    second: akb_ucan_sutun_uzun_dokulme_57
+  - first:
+      213: -8186732777292523508
+    second: akb_ucan_sutun_uzun_dokulme_58
+  - first:
+      213: 1137596646257123802
+    second: akb_ucan_sutun_uzun_dokulme_59
+  - first:
+      213: 5576143567683994514
+    second: akb_ucan_sutun_uzun_dokulme_60
+  - first:
+      213: -2062508267338079648
+    second: akb_ucan_sutun_uzun_dokulme_61
+  - first:
+      213: -44382312251715575
+    second: akb_ucan_sutun_uzun_dokulme_62
+  - first:
+      213: 5387040442302804820
+    second: akb_ucan_sutun_uzun_dokulme_63
+  - first:
+      213: 5686647861888428093
+    second: akb_ucan_sutun_uzun_dokulme_64
+  - first:
+      213: 3546113958957907612
+    second: akb_ucan_sutun_uzun_dokulme_65
+  - first:
+      213: 4295765372813970522
+    second: akb_ucan_sutun_uzun_dokulme_66
+  - first:
+      213: 7164609505972277306
+    second: akb_ucan_sutun_uzun_dokulme_67
+  - first:
+      213: 4419512121035202182
+    second: akb_ucan_sutun_uzun_dokulme_68
+  - first:
+      213: -5581751200273485450
+    second: akb_ucan_sutun_uzun_dokulme_69
+  - first:
+      213: 334155525419355218
+    second: akb_ucan_sutun_uzun_dokulme_70
+  - first:
+      213: 860098876004745567
+    second: akb_ucan_sutun_uzun_dokulme_71
+  - first:
+      213: 7768697726255714509
+    second: akb_ucan_sutun_uzun_dokulme_72
+  - first:
+      213: 955031728888602904
+    second: akb_ucan_sutun_uzun_dokulme_73
+  - first:
+      213: -939878310497968105
+    second: akb_ucan_sutun_uzun_dokulme_74
+  - first:
+      213: -6304899916933085266
+    second: akb_ucan_sutun_uzun_dokulme_75
+  - first:
+      213: -2362413330366995503
+    second: akb_ucan_sutun_uzun_dokulme_76
+  - first:
+      213: -8561157158363725737
+    second: akb_ucan_sutun_uzun_dokulme_77
+  - first:
+      213: -7521993165345796902
+    second: akb_ucan_sutun_uzun_dokulme_78
+  - first:
+      213: 4131873931948122855
+    second: akb_ucan_sutun_uzun_dokulme_79
+  - first:
+      213: 4259314074705044063
+    second: akb_ucan_sutun_uzun_dokulme_80
+  - first:
+      213: -7789218199105512135
+    second: akb_ucan_sutun_uzun_dokulme_81
+  - first:
+      213: 6190063355506186114
+    second: akb_ucan_sutun_uzun_dokulme_82
+  - first:
+      213: 7597046200339258345
+    second: akb_ucan_sutun_uzun_dokulme_83
+  - first:
+      213: 3387385473344355325
+    second: akb_ucan_sutun_uzun_dokulme_84
+  - first:
+      213: 1888547084917487325
+    second: akb_ucan_sutun_uzun_dokulme_85
+  - first:
+      213: -7133706866041145635
+    second: akb_ucan_sutun_uzun_dokulme_86
+  - first:
+      213: 7957904733410940461
+    second: akb_ucan_sutun_uzun_dokulme_87
+  - first:
+      213: 560658514449798017
+    second: akb_ucan_sutun_uzun_dokulme_88
+  - first:
+      213: -226382871817882546
+    second: akb_ucan_sutun_uzun_dokulme_89
+  - first:
+      213: -8097353359764013330
+    second: akb_ucan_sutun_uzun_dokulme_90
+  - first:
+      213: -340943392590340382
+    second: akb_ucan_sutun_uzun_dokulme_91
+  - first:
+      213: -7311376487079577405
+    second: akb_ucan_sutun_uzun_dokulme_92
+  - first:
+      213: 1521581653584214285
+    second: akb_ucan_sutun_uzun_dokulme_93
+  - first:
+      213: 4054430416090782839
+    second: akb_ucan_sutun_uzun_dokulme_94
+  - first:
+      213: -6673812820932740878
+    second: akb_ucan_sutun_uzun_dokulme_95
+  - first:
+      213: 5035291347856966688
+    second: akb_ucan_sutun_uzun_dokulme_96
+  - first:
+      213: 9166678742700072996
+    second: akb_ucan_sutun_uzun_dokulme_97
+  - first:
+      213: -2475275245032976652
+    second: akb_ucan_sutun_uzun_dokulme_98
+  - first:
+      213: 7210758399281308743
+    second: akb_ucan_sutun_uzun_dokulme_99
+  - first:
+      213: -330250185030650488
+    second: akb_ucan_sutun_uzun_dokulme_100
+  - first:
+      213: 1577602185137259595
+    second: akb_ucan_sutun_uzun_dokulme_101
+  - first:
+      213: 5340265091359303486
+    second: akb_ucan_sutun_uzun_dokulme_102
+  - first:
+      213: 2680345466279032524
+    second: akb_ucan_sutun_uzun_dokulme_103
+  - first:
+      213: 5260774696188692738
+    second: akb_ucan_sutun_uzun_dokulme_104
+  - first:
+      213: -9190212077339902181
+    second: akb_ucan_sutun_uzun_dokulme_105
+  - first:
+      213: 3225796900414088713
+    second: akb_ucan_sutun_uzun_dokulme_106
+  - first:
+      213: -7978994387103592926
+    second: akb_ucan_sutun_uzun_dokulme_107
+  - first:
+      213: 2027464448027089268
+    second: akb_ucan_sutun_uzun_dokulme_108
+  - first:
+      213: -7696972430954096091
+    second: akb_ucan_sutun_uzun_dokulme_109
+  - first:
+      213: -4475813604514868293
+    second: akb_ucan_sutun_uzun_dokulme_110
+  - first:
+      213: -3201831293823655783
+    second: akb_ucan_sutun_uzun_dokulme_111
+  - first:
+      213: 7790099448284106997
+    second: akb_ucan_sutun_uzun_dokulme_112
+  - first:
+      213: 2099204035031570101
+    second: akb_ucan_sutun_uzun_dokulme_113
+  - first:
+      213: 6151351359594901958
+    second: akb_ucan_sutun_uzun_dokulme_114
+  - first:
+      213: -3992817454036341507
+    second: akb_ucan_sutun_uzun_dokulme_115
+  - first:
+      213: -359619405207581997
+    second: akb_ucan_sutun_uzun_dokulme_116
+  - first:
+      213: -8387008567186388409
+    second: akb_ucan_sutun_uzun_dokulme_117
+  - first:
+      213: -7121467181264308547
+    second: akb_ucan_sutun_uzun_dokulme_118
+  - first:
+      213: -2878514921415953926
+    second: akb_ucan_sutun_uzun_dokulme_119
+  - first:
+      213: 2789526698895680900
+    second: akb_ucan_sutun_uzun_dokulme_120
+  - first:
+      213: -8944800194545830629
+    second: akb_ucan_sutun_uzun_dokulme_121
+  - first:
+      213: 8067055925225382795
+    second: akb_ucan_sutun_uzun_dokulme_122
+  - first:
+      213: 170463067467590590
+    second: akb_ucan_sutun_uzun_dokulme_123
+  - first:
+      213: -21286081733463267
+    second: akb_ucan_sutun_uzun_dokulme_124
+  - first:
+      213: -5766502419231111684
+    second: akb_ucan_sutun_uzun_dokulme_125
+  - first:
+      213: 1698609597996019215
+    second: akb_ucan_sutun_uzun_dokulme_126
+  - first:
+      213: -3660466773278624725
+    second: akb_ucan_sutun_uzun_dokulme_127
+  - first:
+      213: 3309879681359856349
+    second: akb_ucan_sutun_uzun_dokulme_128
+  - first:
+      213: 646275440874309470
+    second: akb_ucan_sutun_uzun_dokulme_129
+  - first:
+      213: 972411363608450608
+    second: akb_ucan_sutun_uzun_dokulme_130
+  - first:
+      213: 969553449623127908
+    second: akb_ucan_sutun_uzun_dokulme_131
+  - first:
+      213: -4591660902699140644
+    second: akb_ucan_sutun_uzun_dokulme_132
+  - first:
+      213: -6499502789647894267
+    second: akb_ucan_sutun_uzun_dokulme_133
+  - first:
+      213: -8922424611614137896
+    second: akb_ucan_sutun_uzun_dokulme_134
+  - first:
+      213: -3062521040024967396
+    second: akb_ucan_sutun_uzun_dokulme_135
+  - first:
+      213: -7577681977441675061
+    second: akb_ucan_sutun_uzun_dokulme_136
+  - first:
+      213: 1767961589353862211
+    second: akb_ucan_sutun_uzun_dokulme_137
+  - first:
+      213: 8084572100512198031
+    second: akb_ucan_sutun_uzun_dokulme_138
+  - first:
+      213: 8358961664408778259
+    second: akb_ucan_sutun_uzun_dokulme_139
+  - first:
+      213: -5457610476166777327
+    second: akb_ucan_sutun_uzun_dokulme_140
+  - first:
+      213: 6597677330511101178
+    second: akb_ucan_sutun_uzun_dokulme_141
+  - first:
+      213: 7590842238668062003
+    second: akb_ucan_sutun_uzun_dokulme_142
+  - first:
+      213: 3468805626313336586
+    second: akb_ucan_sutun_uzun_dokulme_143
+  - first:
+      213: -3296161068011765452
+    second: akb_ucan_sutun_uzun_dokulme_144
+  - first:
+      213: 1708079307060112234
+    second: akb_ucan_sutun_uzun_dokulme_145
+  - first:
+      213: 7912746346068045237
+    second: akb_ucan_sutun_uzun_dokulme_146
+  - first:
+      213: -3162928205883104377
+    second: akb_ucan_sutun_uzun_dokulme_147
+  - first:
+      213: 6684655972838383554
+    second: akb_ucan_sutun_uzun_dokulme_148
+  - first:
+      213: -4841685536018723657
+    second: akb_ucan_sutun_uzun_dokulme_149
+  - first:
+      213: 6814621341135018413
+    second: akb_ucan_sutun_uzun_dokulme_150
+  - first:
+      213: -5799348494122159044
+    second: akb_ucan_sutun_uzun_dokulme_151
+  - first:
+      213: 9076333261080043553
+    second: akb_ucan_sutun_uzun_dokulme_152
+  - first:
+      213: -7653853270562721411
+    second: akb_ucan_sutun_uzun_dokulme_153
+  - first:
+      213: -8796137361869407432
+    second: akb_ucan_sutun_uzun_dokulme_154
+  - first:
+      213: -5354892195344301837
+    second: akb_ucan_sutun_uzun_dokulme_155
+  - first:
+      213: -4135451120381090872
+    second: akb_ucan_sutun_uzun_dokulme_156
+  - first:
+      213: -6254565002469730584
+    second: akb_ucan_sutun_uzun_dokulme_157
+  - first:
+      213: -48172984155430427
+    second: akb_ucan_sutun_uzun_dokulme_158
+  - first:
+      213: 4246578523908547628
+    second: akb_ucan_sutun_uzun_dokulme_159
+  - first:
+      213: 5072265214603977558
+    second: akb_ucan_sutun_uzun_dokulme_160
+  - first:
+      213: -5242123659519294188
+    second: akb_ucan_sutun_uzun_dokulme_161
+  - first:
+      213: -8969322745626886870
+    second: akb_ucan_sutun_uzun_dokulme_162
+  - first:
+      213: 8298807450038031641
+    second: akb_ucan_sutun_uzun_dokulme_163
+  - first:
+      213: 2586939943364166604
+    second: akb_ucan_sutun_uzun_dokulme_164
+  - first:
+      213: 6696535314160266115
+    second: akb_ucan_sutun_uzun_dokulme_165
+  - first:
+      213: -8751523106212953501
+    second: akb_ucan_sutun_uzun_dokulme_166
+  - first:
+      213: -5796194418066295521
+    second: akb_ucan_sutun_uzun_dokulme_167
+  - first:
+      213: -4761845899124298083
+    second: akb_ucan_sutun_uzun_dokulme_168
+  - first:
+      213: 2738876319965913941
+    second: akb_ucan_sutun_uzun_dokulme_169
+  - first:
+      213: 8125459298780362348
+    second: akb_ucan_sutun_uzun_dokulme_170
+  - first:
+      213: 1297291089038698963
+    second: akb_ucan_sutun_uzun_dokulme_171
+  - first:
+      213: -6197676269390092586
+    second: akb_ucan_sutun_uzun_dokulme_172
+  - first:
+      213: -5080625021694456084
+    second: akb_ucan_sutun_uzun_dokulme_173
+  - first:
+      213: -2985069552494930621
+    second: akb_ucan_sutun_uzun_dokulme_174
+  - first:
+      213: 3681518000770459224
+    second: akb_ucan_sutun_uzun_dokulme_175
+  - first:
+      213: -3814764719743801134
+    second: akb_ucan_sutun_uzun_dokulme_176
+  - first:
+      213: -4441796417899826597
+    second: akb_ucan_sutun_uzun_dokulme_177
+  - first:
+      213: 5164838506663920260
+    second: akb_ucan_sutun_uzun_dokulme_178
+  - first:
+      213: -9184506940482492818
+    second: akb_ucan_sutun_uzun_dokulme_179
+  - first:
+      213: 7759417559115670080
+    second: akb_ucan_sutun_uzun_dokulme_180
+  - first:
+      213: -6405179956491351926
+    second: akb_ucan_sutun_uzun_dokulme_181
+  - first:
+      213: 1559961259436437674
+    second: akb_ucan_sutun_uzun_dokulme_182
+  - first:
+      213: -315583585059000881
+    second: akb_ucan_sutun_uzun_dokulme_183
+  - first:
+      213: -4141704590726491398
+    second: akb_ucan_sutun_uzun_dokulme_184
+  - first:
+      213: -7643511449470546838
+    second: akb_ucan_sutun_uzun_dokulme_185
+  - first:
+      213: 5376524714157031854
+    second: akb_ucan_sutun_uzun_dokulme_186
+  - first:
+      213: -1739026774935129861
+    second: akb_ucan_sutun_uzun_dokulme_187
+  - first:
+      213: -5209872080464645194
+    second: akb_ucan_sutun_uzun_dokulme_188
+  - first:
+      213: -6799796874930412078
+    second: akb_ucan_sutun_uzun_dokulme_189
+  - first:
+      213: 5530585981199664764
+    second: akb_ucan_sutun_uzun_dokulme_190
+  - first:
+      213: 6164272530255819941
+    second: akb_ucan_sutun_uzun_dokulme_191
+  - first:
+      213: 5702808771201226722
+    second: akb_ucan_sutun_uzun_dokulme_192
+  - first:
+      213: 1738496713864796244
+    second: akb_ucan_sutun_uzun_dokulme_193
+  - first:
+      213: 1023646755927823770
+    second: akb_ucan_sutun_uzun_dokulme_194
+  - first:
+      213: -5575223047258985996
+    second: akb_ucan_sutun_uzun_dokulme_195
+  - first:
+      213: -5440974492101092014
+    second: akb_ucan_sutun_uzun_dokulme_196
+  - first:
+      213: -8330667192961451630
+    second: akb_ucan_sutun_uzun_dokulme_197
+  - first:
+      213: -6574755794116750019
+    second: akb_ucan_sutun_uzun_dokulme_198
+  - first:
+      213: 3884441084923659925
+    second: akb_ucan_sutun_uzun_dokulme_199
+  - first:
+      213: 814722174521085235
+    second: akb_ucan_sutun_uzun_dokulme_200
+  - first:
+      213: 666399428488340646
+    second: akb_ucan_sutun_uzun_dokulme_201
+  - first:
+      213: -1528551534689551455
+    second: akb_ucan_sutun_uzun_dokulme_202
+  - first:
+      213: -3738576631878795660
+    second: akb_ucan_sutun_uzun_dokulme_203
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 69
+        width: 48
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b72587af1c6dda0800000000000000
+      internalID: -5920331378627282046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 62
+        width: 48
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a782e1f0785487ef0800000000000000
+      internalID: -110261744494040966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 67
+        width: 48
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d927f3883cc6de50800000000000000
+      internalID: 6833874027685554645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_3
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 69
+        width: 48
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fe2072713bc1e70800000000000000
+      internalID: 9087335060146941765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 65
+        width: 48
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae46567b55ffd6c0800000000000000
+      internalID: -4116301761217147225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_5
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 83
+        width: 48
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14d68699663fdfc0800000000000000
+      internalID: -3467993360927108066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_6
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 83
+        width: 48
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8fb1e81d21a5e70800000000000000
+      internalID: 9104610287924541640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_7
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 80
+        width: 49
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe902e8205b7ebc0800000000000000
+      internalID: -3753832741810954498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_8
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 92
+        width: 47
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b18ea0d9969fc00800000000000000
+      internalID: 934894520869854023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_9
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 103
+        width: 47
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837fb9dffaa82c0a0800000000000000
+      internalID: -6862770393680447688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_10
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 96
+        width: 48
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613530eb17d063c40800000000000000
+      internalID: 5491591577795253014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_11
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 105
+        width: 48
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d31297c6d6549a00800000000000000
+      internalID: 762329717403685845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_12
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 110
+        width: 48
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f66db5cb19dbd120800000000000000
+      internalID: 2439782336456124145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_13
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 128
+        width: 47
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c174e4b543276b0800000000000000
+      internalID: -5300116244701701119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_14
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 126
+        width: 48
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3aefe45794cf97c0800000000000000
+      internalID: -4062312184620783046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_15
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 140
+        width: 47
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9dbe911eb49ddc0800000000000000
+      internalID: -3613773795813500437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_16
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 151
+        width: 47
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf278ecdfefabe80800000000000000
+      internalID: -8161931008610455590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_17
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 150
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f3997a6f3e75f20800000000000000
+      internalID: 3411445891269738357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_18
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 146
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8127bf31ae5bf3d80800000000000000
+      internalID: -8268690373866720744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_19
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 164
+        width: 47
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33820f66df23555e0800000000000000
+      internalID: -1921573602068518861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_20
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 148
+        width: 35
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e6cc0bec5b32900800000000000000
+      internalID: 658569869860302345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_21
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 186
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6c42e588bef0340800000000000000
+      internalID: 4832339896119379675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_22
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 163
+        width: 47
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f30494d853a97de0800000000000000
+      internalID: -1334856212619721744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_23
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 160
+        width: 50
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5a2b479a956ea90800000000000000
+      internalID: -7285036762882988567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_24
+      rect:
+        serializedVersion: 2
+        x: 1413
+        y: 157
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd614289b3181500800000000000000
+      internalID: 367065057105898974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_25
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 175
+        width: 47
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c4b56514cde0a90800000000000000
+      internalID: -7345691769014891502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_26
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 151
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a209f1fc58db3f10800000000000000
+      internalID: 2250630332509913762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_27
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 170
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5d0cac87891d4f0800000000000000
+      internalID: -805695213757475380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_28
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 173
+        width: 47
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0eb339c22bbc4a90800000000000000
+      internalID: -7328276735559746038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_29
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 121
+        width: 50
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea5732b9c3aa5db0800000000000000
+      internalID: -4802345965963486492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_30
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 135
+        width: 37
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce15f52c01f22200800000000000000
+      internalID: 153950371762740928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_31
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 127
+        width: 38
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5fad3166f46f020800000000000000
+      internalID: 2375173153322890656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_32
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 145
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2267f8333b6f69e0800000000000000
+      internalID: -1625963072714218965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_33
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 139
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa51d2ec60fb9b950800000000000000
+      internalID: 6465408776016827823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_34
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 138
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235cb1fc2cc77d8f0800000000000000
+      internalID: -515806456170429134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_35
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 140
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf46c7fca8247560800000000000000
+      internalID: 7310512818485612472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_36
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 147
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56d55df4f197f3e0800000000000000
+      internalID: -2019985426444069286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_37
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 131
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91f4ea05436b5b30800000000000000
+      internalID: 4277121419305087387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_38
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 139
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f598e318a7d40690800000000000000
+      internalID: -7636741951225031179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_39
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 151
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac6a856f6e0105560800000000000000
+      internalID: 7300353580129101514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_40
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 139
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4400c05107eb580800000000000000
+      internalID: -8809480585392143108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_41
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 149
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e1719ce222e8730800000000000000
+      internalID: 4003174703116525104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_42
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 112
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ea2f5a11804d020800000000000000
+      internalID: 2365524576167964203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_43
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 103
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b187232bdddb82db0800000000000000
+      internalID: -4816391041597671397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_44
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 113
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8b226f15eb6c4d0800000000000000
+      internalID: -3114592833049020202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_45
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 104
+        width: 47
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0dd306cf542fd6c0800000000000000
+      internalID: -4116531540630708977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_46
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 117
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d59dae3a9670eab20800000000000000
+      internalID: 3147461339881593181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_47
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 118
+        width: 41
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29f2e6baf5c6380c0800000000000000
+      internalID: -4574693638324473966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_48
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 106
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351b2537d0a147f00800000000000000
+      internalID: 1113543652939051347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_49
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 130
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5633edb0e9656fac0800000000000000
+      internalID: -3821771996973354139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_50
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 130
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96455ac80646efd70800000000000000
+      internalID: 9078804264664781929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_51
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 118
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d4279301fe9b6a0800000000000000
+      internalID: -6432847739759735451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_52
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 118
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45041320d65f72ab0800000000000000
+      internalID: -5032784210026217388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_53
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 119
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45077c2f9da03a2e0800000000000000
+      internalID: -2115835468736663468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_54
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 129
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28688ba66510a700800000000000000
+      internalID: 549462685247891501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_55
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 105
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637ea4d0662c86b00800000000000000
+      internalID: 822120675560580918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_56
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 115
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0fbcb747801f5da0800000000000000
+      internalID: -5954022009150324977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_57
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 101
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f21217063855c220800000000000000
+      internalID: 2505505756771652345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_58
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 99
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c089e6a0ae1e26e80800000000000000
+      internalID: -8186732777292523508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_59
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 103
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1e4dd5f1e89cf00800000000000000
+      internalID: 1137596646257123802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_60
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 104
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2934268f701726d40800000000000000
+      internalID: 5576143567683994514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_61
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 112
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062e10398af7063e0800000000000000
+      internalID: -2062508267338079648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_62
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 105
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9001deba582526ff0800000000000000
+      internalID: -44382312251715575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_63
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 95
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4533f129dbc92ca40800000000000000
+      internalID: 5387040442302804820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_64
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 107
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d38289ae9180bee40800000000000000
+      internalID: 5686647861888428093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_65
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 119
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e7db88bd3563130800000000000000
+      internalID: 3546113958957907612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_66
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 104
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c000db8df9d9b30800000000000000
+      internalID: 4295765372813970522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_67
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 105
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a305dddc26ecd6360800000000000000
+      internalID: 7164609505972277306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_68
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 87
+        width: 48
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e16d6cbd2455d30800000000000000
+      internalID: 4419512121035202182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_69
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 89
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671b6135bd2a982b0800000000000000
+      internalID: -5581751200273485450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_70
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 94
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25cca501ea823a400800000000000000
+      internalID: 334155525419355218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_71
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 91
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51c9f7ee5fafeb00800000000000000
+      internalID: 860098876004745567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_72
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 94
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc05bd4fb65ffcb60800000000000000
+      internalID: 7768697726255714509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_73
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 93
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811e1a52c44f04d00800000000000000
+      internalID: 955031728888602904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_74
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 93
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710aca208a1e4f2f0800000000000000
+      internalID: -939878310497968105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_75
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 97
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea740da2eee7088a0800000000000000
+      internalID: -6304899916933085266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_76
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 91
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3e3d6b795073fd0800000000000000
+      internalID: -2362413330366995503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_77
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 80
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75000756ce8a03980800000000000000
+      internalID: -8561157158363725737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_78
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 95
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcc5a0c1138c9790800000000000000
+      internalID: -7521993165345796902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_79
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 91
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2e672137d575930800000000000000
+      internalID: 4131873931948122855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_80
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 107
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52ad99859f1c1b30800000000000000
+      internalID: 4259314074705044063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_81
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 103
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93dde44215327e390800000000000000
+      internalID: -7789218199105512135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_82
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 72
+        width: 47
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 287db1253d587e550800000000000000
+      internalID: 6190063355506186114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_83
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ebd371b4412e6960800000000000000
+      internalID: 7597046200339258345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_84
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 79
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb32001429620f20800000000000000
+      internalID: 3387385473344355325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_85
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 83
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd63b1a5197753a10800000000000000
+      internalID: 1888547084917487325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_86
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 83
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd63addb66bfffc90800000000000000
+      internalID: -7133706866041145635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_87
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 73
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26db573138207e60800000000000000
+      internalID: 7957904733410940461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_88
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 79
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183141ac2fbd7c700800000000000000
+      internalID: 560658514449798017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_89
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 84
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44ff0e3af9bbdcf0800000000000000
+      internalID: -226382871817882546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_90
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 86
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee337a550c60af80800000000000000
+      internalID: -8097353359764013330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_91
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 81
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eed2247ac9b44bf0800000000000000
+      internalID: -340943392590340382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_92
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 83
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c87a7482d5c88a90800000000000000
+      internalID: -7311376487079577405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_93
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 83
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0973a6c37ebd1510800000000000000
+      internalID: 1521581653584214285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_94
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 82
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c51ad6bfa344830800000000000000
+      internalID: 4054430416090782839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_95
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 85
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f83bd6499ad163a0800000000000000
+      internalID: -6673812820932740878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_96
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 76
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024cc918dc2f0e540800000000000000
+      internalID: 5035291347856966688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_97
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 82
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42023c4dfb5963f70800000000000000
+      internalID: 9166678742700072996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_98
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 88
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fecd7a774e06add0800000000000000
+      internalID: -2475275245032976652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_99
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744a3565f82c11460800000000000000
+      internalID: 7210758399281308743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_100
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 89
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885bd3ad437ba6bf0800000000000000
+      internalID: -330250185030650488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_101
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 88
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b448cf134d4c4e510800000000000000
+      internalID: 1577602185137259595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_102
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 66
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37e3e08ece6c1a40800000000000000
+      internalID: 5340265091359303486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_103
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 63
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6f3e02000823520800000000000000
+      internalID: 2680345466279032524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_104
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 65
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209c0b1a6b6020940800000000000000
+      internalID: 5260774696188692738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_105
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 56
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f76a7becec57080800000000000000
+      internalID: -9190212077339902181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_106
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 59
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906ecbe903554cc20800000000000000
+      internalID: 3225796900414088713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_107
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 52
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ecad321eae44190800000000000000
+      internalID: -7978994387103592926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_108
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 62
+        width: 49
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479536b6c20032c10800000000000000
+      internalID: 2027464448027089268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_109
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 59
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a9107ba5cde2590800000000000000
+      internalID: -7696972430954096091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_110
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 69
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3d7069d37b2e1c0800000000000000
+      internalID: -4475813604514868293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_111
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 74
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99069ecf66fc093d0800000000000000
+      internalID: -3201831293823655783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_112
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 60
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0d0fbac2efb1c60800000000000000
+      internalID: 7790099448284106997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_113
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 62
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b69f13a2fed12d10800000000000000
+      internalID: 2099204035031570101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_114
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 69
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c13545687dfd5550800000000000000
+      internalID: 6151351359594901958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_115
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 72
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc2f2f2ea9a698c0800000000000000
+      internalID: -3992817454036341507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_116
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 73
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dac34a6e00620bf0800000000000000
+      internalID: -359619405207581997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_117
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 69
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a82b8f42c5b9b80800000000000000
+      internalID: -8387008567186388409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_118
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 70
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db6732d64577b2d90800000000000000
+      internalID: -7121467181264308547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_119
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 59
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af137541ee57d08d0800000000000000
+      internalID: -2878514921415953926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_120
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 68
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485252bc0c366b620800000000000000
+      internalID: 2789526698895680900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_121
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 66
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1530495d9fadd380800000000000000
+      internalID: -8944800194545830629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_122
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 70
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83e4467f90f3ff60800000000000000
+      internalID: 8067055925225382795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_123
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 58
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebbaab7b14b9d5200800000000000000
+      internalID: 170463067467590590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_124
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 76
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13fd93eb6064bff0800000000000000
+      internalID: -21286081733463267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_125
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 65
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf58c491a9449ffa0800000000000000
+      internalID: -5766502419231111684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_126
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 71
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e2f940e6ca29710800000000000000
+      internalID: 1698609597996019215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_127
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 73
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b247b9a1dd8633dc0800000000000000
+      internalID: -3660466773278624725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_128
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 63
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd2ccb0a80e0fed20800000000000000
+      internalID: 3309879681359856349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_129
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 60
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e574f50e61808f800800000000000000
+      internalID: 646275440874309470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_130
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 56
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0365f6fabf2be7d00800000000000000
+      internalID: 972411363608450608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_131
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 45
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4678a8bb9bb847d00800000000000000
+      internalID: 969553449623127908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_132
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 51
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd971959cb42740c0800000000000000
+      internalID: -4591660902699140644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_133
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 50
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509706e06a02dc5a0800000000000000
+      internalID: -6499502789647894267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_134
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 51
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d16989b61e2d2480800000000000000
+      internalID: -8922424611614137896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_135
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 47
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17e62c075dbf75d0800000000000000
+      internalID: -3062521040024967396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_136
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 56
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc895b9c36aa6d690800000000000000
+      internalID: -7577681977441675061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_137
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 62
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 344d8fdc2bf098810800000000000000
+      internalID: 1767961589353862211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_138
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 54
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d2014dd7b223070800000000000000
+      internalID: 8084572100512198031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_139
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 56
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316713a985ff00470800000000000000
+      internalID: 8358961664408778259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_140
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 54
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 116f0a5003ca244b0800000000000000
+      internalID: -5457610476166777327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_141
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 52
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afcf2cb7398af8b50800000000000000
+      internalID: 6597677330511101178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_142
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 51
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d37dd4cc6185960800000000000000
+      internalID: 7590842238668062003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_143
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 48
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a07684fa65ca32030800000000000000
+      internalID: 3468805626313336586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_144
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 55
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431cfa2f8fea142d0800000000000000
+      internalID: -3296161068011765452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_145
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 38
+        width: 44
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b6389741154b710800000000000000
+      internalID: 1708079307060112234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_146
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 57
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bde723d0e8bfcd60800000000000000
+      internalID: 7912746346068045237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_147
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 51
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783264efd850b14d0800000000000000
+      internalID: -3162928205883104377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_148
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 53
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf99b2c03ba4cc50800000000000000
+      internalID: 6684655972838383554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_149
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 49
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc057748a0eeccb0800000000000000
+      internalID: -4841685536018723657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_150
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 32
+        width: 30
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9162d1106629e50800000000000000
+      internalID: 6814621341135018413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_151
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 41
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34f6275543948fa0800000000000000
+      internalID: -5799348494122159044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_152
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 29
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1202db1330d95fd70800000000000000
+      internalID: 9076333261080043553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_153
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 36
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71b525900d08c590800000000000000
+      internalID: -7653853270562721411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_154
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 34
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83b7b3e5ca7dde580800000000000000
+      internalID: -8796137361869407432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_155
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 40
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f0cdf57be99fa5b0800000000000000
+      internalID: -5354892195344301837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_156
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 45
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3a1b7dd1deb96c0800000000000000
+      internalID: -4135451120381090872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_157
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 46
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e69333b4425339a0800000000000000
+      internalID: -6254565002469730584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_158
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 46
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e125a71dead45ff0800000000000000
+      internalID: -48172984155430427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_159
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 36
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c242f5c0ba0eeea30800000000000000
+      internalID: 4246578523908547628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_160
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 39
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6536a03b65e446640800000000000000
+      internalID: 5072265214603977558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_161
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 43
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4158ead3e4c3047b0800000000000000
+      internalID: -5242123659519294188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_162
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 35
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2df31ffb70968380800000000000000
+      internalID: -8969322745626886870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_163
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 33
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915d1e628694b2370800000000000000
+      internalID: 8298807450038031641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_164
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 15
+        width: 46
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc38d7b1c28a6e320800000000000000
+      internalID: 2586939943364166604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_165
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 47
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ba162736fdeec50800000000000000
+      internalID: 6696535314160266115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_166
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 35
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362cd8a3a185c8680800000000000000
+      internalID: -8751523106212953501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_167
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 39
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f157e06e2e7cf8fa0800000000000000
+      internalID: -5796194418066295521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_168
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 23
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9eab8352668aedb0800000000000000
+      internalID: -4761845899124298083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_169
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 27
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5532c477081720620800000000000000
+      internalID: 2738876319965913941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_170
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 29
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c66b2b48e2e63c070800000000000000
+      internalID: 8125459298780362348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_171
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 27
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d96e644f57e00210800000000000000
+      internalID: 1297291089038698963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_172
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 20
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6a22a054e6df9a0800000000000000
+      internalID: -6197676269390092586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_173
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 38
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceec0f8067efd79b0800000000000000
+      internalID: -5080625021694456084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_174
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 24
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34594bdbe07e296d0800000000000000
+      internalID: -2985069552494930621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_175
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 28
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856212ebd11671330800000000000000
+      internalID: 3681518000770459224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_176
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 36
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d86af9e2bb3f0bc0800000000000000
+      internalID: -3814764719743801134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_177
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 26
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b527a7a01b19b52c0800000000000000
+      internalID: -4441796417899826597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_178
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 0
+        width: 58
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48246ffd1413da740800000000000000
+      internalID: 5164838506663920260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_179
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 15
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e666e6769931a8080800000000000000
+      internalID: -9184506940482492818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_180
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 19
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042a40ba82dfeab60800000000000000
+      internalID: 7759417559115670080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_181
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 20
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8881e204ca3c17a0800000000000000
+      internalID: -6405179956491351926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_182
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 17
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa0741c108816a510800000000000000
+      internalID: 1559961259436437674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_183
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 9
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd2d93c662de9bf0800000000000000
+      internalID: -315583585059000881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_184
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 16
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af294215e95b586c0800000000000000
+      internalID: -4141704590726491398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_185
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 19
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c4da175dacce590800000000000000
+      internalID: -7643511449470546838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_186
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 13
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea14071ddb04d9a40800000000000000
+      internalID: 5376524714157031854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_187
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 12
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf03919ac5cbdd7e0800000000000000
+      internalID: -1739026774935129861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_188
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 0
+        width: 56
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3fda622f0d2b7b0800000000000000
+      internalID: -5209872080464645194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_189
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 26
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d526f4e4c442a1a0800000000000000
+      internalID: -6799796874930412078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_190
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 12
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c764929c5a690cc40800000000000000
+      internalID: 5530585981199664764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_191
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 0
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4b890e435eb8550800000000000000
+      internalID: 6164272530255819941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_192
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 0
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e75e65dc52742f40800000000000000
+      internalID: 5702808771201226722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_193
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 0
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4585811ec81602810800000000000000
+      internalID: 1738496713864796244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_194
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 0
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a951f8e0d49b43e00800000000000000
+      internalID: 1023646755927823770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_195
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 3
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f9ae846d24d0a2b0800000000000000
+      internalID: -5575223047258985996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_196
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 9
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d5a56e686cd74b0800000000000000
+      internalID: -5440974492101092014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_197
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 0
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29938856356836c80800000000000000
+      internalID: -8330667192961451630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_198
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 0
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35dab69076c1c4a0800000000000000
+      internalID: -6574755794116750019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_199
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 4
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596cec9069e48e530800000000000000
+      internalID: 3884441084923659925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_200
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 0
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d86fa40897e4b00800000000000000
+      internalID: 814722174521085235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_201
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 14
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a4229ddfb68f3900800000000000000
+      internalID: 666399428488340646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_202
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 0
+        width: 29
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab73f15a7e79cae0800000000000000
+      internalID: -1528551534689551455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akb_ucan_sutun_uzun_dokulme_203
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 0
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47eb9437c58ed1cc0800000000000000
+      internalID: -3738576631878795660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

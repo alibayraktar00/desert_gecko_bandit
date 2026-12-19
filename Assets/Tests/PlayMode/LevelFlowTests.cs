@@ -173,12 +173,14 @@ namespace DesertGecko.Tests
             for (int i = 0; i < 5; i++)
                 yield return new WaitForFixedUpdate();
 
-            Assert.AreEqual(health.MaxHealth - 2, health.CurrentHealth, "düşmüş sayılmalı");
+            Assert.IsFalse(health.IsAlive, "düşen ölmeli");
+            yield return new WaitForSeconds(1.2f);
+            Assert.AreEqual(health.MaxHealth, health.CurrentHealth, "tam canla doğmalı");
             Assert.Less(Vector2.Distance(player.transform.position, health.CheckpointPosition), 1f, "checkpoint'e dönmeli");
         }
 
         [UnityTest]
-        public IEnumerator Ucuruma_Dusmek_CaniAzaltir_VeCheckpointeDondurur()
+        public IEnumerator Ucuruma_Dusmek_Oldurur_VeCheckpointeDondurur()
         {
             yield return SceneManager.LoadSceneAsync(LevelCatalog.Levels[0].Scene);
             yield return new WaitForFixedUpdate();
@@ -190,7 +192,9 @@ namespace DesertGecko.Tests
             yield return null;
             yield return null;
 
-            Assert.AreEqual(health.MaxHealth - 2, health.CurrentHealth);
+            Assert.IsFalse(health.IsAlive, "düşen ölmeli");
+            yield return new WaitForSeconds(1.2f);
+            Assert.AreEqual(health.MaxHealth, health.CurrentHealth);
             Assert.That(player.transform.position.y, Is.GreaterThan(-5f), "checkpoint'e dönmeli");
         }
     }

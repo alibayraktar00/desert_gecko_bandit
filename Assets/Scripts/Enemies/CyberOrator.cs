@@ -60,7 +60,7 @@ namespace DesertGecko.Enemies
         [Tooltip("Gila'nın üstünden aşarken bu kadar yükselir")]
         [SerializeField] float vaultLift = 1.9f;
         [Tooltip("Kenardan en fazla bu kadar aşağıdaki zemine iner; daha derini (çukur) köşe sayılır")]
-        [SerializeField] float maxDrop = 6f;
+        [SerializeField] float glideMaxDrop = 6f;
 
         [Header("Hızlı monolog (ses halkaları)")]
         [SerializeField] SoundWave wavePrefab;
@@ -511,7 +511,7 @@ namespace DesertGecko.Enemies
             float? best = null;
             foreach (float x in new[] { b.min.x + 0.05f, b.center.x, b.max.x - 0.05f })
             {
-                float? top = ProbeGround(x, from, maxDrop + 1f);
+                float? top = ProbeGround(x, from, glideMaxDrop + 1f);
                 if (top.HasValue && (!best.HasValue || top.Value > best.Value))
                     best = top;
             }
@@ -538,7 +538,7 @@ namespace DesertGecko.Enemies
 
         /// <summary>
         /// Bu yöne bu kadar gidebilir mi: önünde duvar yok, yuva sınırı içinde ve gideceği yerin altında en fazla
-        /// maxDrop aşağıda zemin var (kenardan aşağı süzülebilir, dipsiz çukura gitmez).
+        /// glideMaxDrop aşağıda zemin var (kenardan aşağı süzülebilir, dipsiz çukura gitmez).
         /// </summary>
         bool CanMove(int dir, float distance)
         {
@@ -548,8 +548,8 @@ namespace DesertGecko.Enemies
             float x = b.center.x + dir * (b.extents.x + distance);
             if (Mathf.Abs(x - home.x) > leashRange)
                 return false;
-            float? top = ProbeGround(x, body.position.y + 0.6f, maxDrop + 1f);
-            return top.HasValue && groundY - top.Value <= maxDrop;
+            float? top = ProbeGround(x, body.position.y + 0.6f, glideMaxDrop + 1f);
+            return top.HasValue && groundY - top.Value <= glideMaxDrop;
         }
 
         /// <summary>Altındaki zeminin üstü (tek yönlü platformlar dahil); yoksa null.</summary>

@@ -40,7 +40,11 @@ namespace DesertGecko.Player
         [SerializeField] float swimFps = 24f;
         [Tooltip("Yüzerken görsel bu kadar yukarıda çizilir: gövde suyun üstünde yüzer (yalnız şapka görünmesin). " +
                  "Çarpışma kutusu suda kalır; çıkarken yavaşça sıfırlanır.")]
-        [SerializeField] float swimLift = 0.3f;
+        [SerializeField] float swimLift = 0.15f;
+        [Tooltip("Yüzerken timsah duruşu: burun bu kadar derece yukarıda, kuyruk suyun içinde")]
+        [SerializeField] float swimTilt = 18f;
+        [Tooltip("Yüzerken gövdenin salınımı (derece)")]
+        [SerializeField] float swimSway = 2.5f;
         [Tooltip("Sudan kıyıya tırmanış: bir kez, çıkışın ilerleyişine göre oynar")]
         [SerializeField] Sprite[] climbOutFrames;
         [SerializeField] float rideFps = 10f;
@@ -71,6 +75,19 @@ namespace DesertGecko.Player
 
         public void SetPose(Sprite pose) => poseOverride = pose;
         public void ClearPose() => poseOverride = null;
+
+        Sprite[] wallOverride;
+
+        /// <summary>Özel tırmanma kareleri (havadaki dönen sütun): doluyken duvar karelerinin yerine oynar. noTail: kuyruksuz halleri.</summary>
+        public void SetWallFrames(Sprite[] frames, Sprite[] noTail)
+        {
+            wallOverride = frames;
+            for (int i = 0; noTail != null && i < frames.Length; i++)
+                if (frames[i] != null && noTail[i] != null)
+                    variantsByFrame[frames[i]] = new[] { noTail[i] };
+        }
+
+        public void ClearWallFrames() => wallOverride = null;
 
         Vector2 squash = Vector2.one;
         Sprite[] currentFrames;
@@ -124,7 +141,9 @@ namespace DesertGecko.Player
         void Stretch() => squash = jumpStretch;
         void Squash() => squash = landSquash;
 
-        float lift;
+        float lift, tilt;
+        Vector2 tiltOffset;
+        const float SwimBodyCenter = 0.4f; // yüzme karesinde gövdenin ortası (pivotun üstünde, birim)
 
         void LateUpdate()
         {
@@ -140,6 +159,7 @@ namespace DesertGecko.Player
                 transform.localPosition = new Vector3(lp.x, lp.y - lift + nextLift, lp.z);
             }
             lift = nextLift;
+            TiltInWater();
 
             if (poseOverride != null)
             {
@@ -160,6 +180,22 @@ namespace DesertGecko.Player
                     _ => groundedColor,
                 };
             }
+        }
+
+        // Timsah duruşu: gövde kendi ortasından eğilir; dalarken burun aşağı iner, sudan çıkınca düzelir.
+        void TiltInWater()
+        {
+            float target = 0f;
+            if (controller.State == PlayerController.MoveState.Swimming)
+                target = swimTilt + Mathf.Min(0f, controller.LocalVelocity.y + 0.5f) * 12f + Mathf.Sin(Time.time * 4f) * swimSway;
+            tilt = Mathf.MoveTowards(tilt, target, 140f * Time.deltaTime);
+            float angle = tilt * controller.FacingDirection * Mathf.Deg2Rad;
+            var offset = new Vector2(Mathf.Sin(angle), 1f - Mathf.Cos(angle)) * SwimBodyCenter;
+            if (tilt == 0f && tiltOffset == Vector2.zero)
+                return;
+            transform.localPosition += (Vector3)(offset - tiltOffset);
+            tiltOffset = offset;
+            transform.localRotation = Quaternion.Euler(0f, 0f, angle * Mathf.Rad2Deg);
         }
 
         void Animate()
@@ -184,7 +220,7 @@ namespace DesertGecko.Player
                     break;
 
                 case PlayerController.MoveState.WallCling:
-                    frames = HasFrames(wallFrames) ? wallFrames : idleFrames;
+                    frames = HasFrames(wallOverride) ? wallOverride : HasFrames(wallFrames) ? wallFrames : idleFrames;
                     // Sadece tırmanırken oynat (inerken geriye doğru), dururken o karede kal.
                     fps = Mathf.Abs(v.y) > 0.1f ? wallFps * Mathf.Sign(v.y) : 0f;
                     break;
